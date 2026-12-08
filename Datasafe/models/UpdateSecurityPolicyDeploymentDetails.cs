@@ -34,6 +34,13 @@ namespace Oci.DatasafeService.Models
         public string Description { get; set; }
         
         /// <value>
+        /// Specifies the policy conditions that can be overridden on the target during deployment.
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "overridePolicyConditions", ItemConverterType = typeof(StringEnumConverter))]
+        public System.Collections.Generic.List<SecurityPolicyDeploymentOverridePolicyCondition> OverridePolicyConditions { get; set; }
+        
+        /// <value>
         /// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)
         /// <br/>
         /// Example: {&quot;Department&quot;: &quot;Finance&quot;}

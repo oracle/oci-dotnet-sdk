@@ -48,6 +48,12 @@ namespace Oci.BdsService.Models
         public string SecretId { get; set; }
         
         /// <value>
+        /// Shape to be used for node replacement
+        /// </value>
+        [JsonProperty(PropertyName = "shape")]
+        public string Shape { get; set; }
+        
+        /// <value>
         /// Type of compute instance health metric to use for node replacement
         /// </value>
         /// <remarks>

@@ -78,6 +78,12 @@ namespace Oci.DatasafeService.Models
         public System.Collections.Generic.List<Summary> Summary { get; set; }
         
         /// <value>
+        /// Ordered attestation statements to persist with the report definition.
+        /// </value>
+        [JsonProperty(PropertyName = "attestations")]
+        public System.Collections.Generic.List<ReportDefinitionAttestation> Attestations { get; set; }
+        
+        /// <value>
         /// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)
         /// <br/>
         /// Example: {&quot;Department&quot;: &quot;Finance&quot;}

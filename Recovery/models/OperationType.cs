@@ -50,6 +50,12 @@ namespace Oci.RecoveryService.Models
       [EnumMember(Value = "UPDATE_LONG_TERM_BACKUP")]
       UpdateLongTermBackup,
       [EnumMember(Value = "CANCEL_LONG_TERM_BACKUP")]
-      CancelLongTermBackup
+      CancelLongTermBackup,
+      [EnumMember(Value = "CREATE_PROTECTED_DATABASE_REPLICA")]
+      CreateProtectedDatabaseReplica,
+      [EnumMember(Value = "UPDATE_PROTECTED_DATABASE_REPLICA")]
+      UpdateProtectedDatabaseReplica,
+      [EnumMember(Value = "DELETE_PROTECTED_DATABASE_REPLICA")]
+      DeleteProtectedDatabaseReplica
   }
 }

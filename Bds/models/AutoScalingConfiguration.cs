@@ -48,6 +48,12 @@ namespace Oci.BdsService.Models
         public string SecretId { get; set; }
         
         /// <value>
+        /// Shape to be used for autoscale
+        /// </value>
+        [JsonProperty(PropertyName = "shape")]
+        public string Shape { get; set; }
+        
+        /// <value>
         /// A node type that is managed by an autoscale configuration. The only supported types are WORKER and COMPUTE_ONLY_WORKER.
         /// </value>
         /// <remarks>

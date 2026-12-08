@@ -105,7 +105,7 @@ namespace Oci.DatasafeService.Models
         public string CompartmentId { get; set; }
         
         /// <value>
-        /// The OCID of the Data Safe target for which the audit trail is created.
+        /// The OCID of the target database or target database group for which the audit trail is created.
         /// </value>
         /// <remarks>
         /// Required
@@ -113,6 +113,13 @@ namespace Oci.DatasafeService.Models
         [Required(ErrorMessage = "TargetId is required.")]
         [JsonProperty(PropertyName = "targetId")]
         public string TargetId { get; set; }
+        
+        /// <value>
+        /// The resource type that is represented by the audit trail.
+        /// </value>
+        [JsonProperty(PropertyName = "targetType")]
+        [JsonConverter(typeof(Oci.Common.Utils.ResponseEnumConverter))]
+        public System.Nullable<AuditTrail.TargetTypeEnum> TargetType { get; set; }
         
         /// <value>
         /// The current state of the audit trail.

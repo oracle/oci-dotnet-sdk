@@ -22,6 +22,9 @@ namespace Oci.DatabaseService.Models
     public class CreateAutonomousDatabaseDetails : CreateAutonomousDatabaseBase
     {
         
+        [JsonProperty(PropertyName = "vectorUserConfig")]
+        public VectorUserConfig VectorUserConfig { get; set; }
+        
         [JsonProperty(PropertyName = "source")]
         private readonly string source = "NONE";
     }

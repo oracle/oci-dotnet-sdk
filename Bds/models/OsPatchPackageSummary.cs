@@ -89,7 +89,11 @@ namespace Oci.BdsService.Models
             [EnumMember(Value = "PIP3")]
             Pip3,
             [EnumMember(Value = "PIP3_8")]
-            Pip38
+            Pip38,
+            [EnumMember(Value = "PIP3_9")]
+            Pip39,
+            [EnumMember(Value = "PIP3_12")]
+            Pip312
         };
 
         /// <value>

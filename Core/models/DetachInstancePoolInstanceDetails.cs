@@ -48,6 +48,30 @@ namespace Oci.CoreService.Models
         /// </value>
         [JsonProperty(PropertyName = "isAutoTerminate")]
         public System.Nullable<bool> IsAutoTerminate { get; set; }
+                ///
+        /// <value>
+        /// The detach mode. `STANDARD` preserves the existing detach behavior. `RECOVERY` permits
+        /// recovery detach for an enabled tenancy and an eligible non-running pool instance.
+        /// Default is `STANDARD`.
+        /// 
+        /// </value>
+        ///
+        public enum DetachModeEnum {
+            [EnumMember(Value = "STANDARD")]
+            Standard,
+            [EnumMember(Value = "RECOVERY")]
+            Recovery
+        };
+
+        /// <value>
+        /// The detach mode. `STANDARD` preserves the existing detach behavior. `RECOVERY` permits
+        /// recovery detach for an enabled tenancy and an eligible non-running pool instance.
+        /// Default is `STANDARD`.
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "detachMode")]
+        [JsonConverter(typeof(StringEnumConverter))]
+        public System.Nullable<DetachModeEnum> DetachMode { get; set; }
         
     }
 }

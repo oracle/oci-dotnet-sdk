@@ -223,7 +223,7 @@ namespace Oci.CloudmigrationsService.Models
         public System.Nullable<bool> IsUpdateInProgress { get; set; }
         
         /// <value>
-        /// If an upgrade is in progress, the upgrade???s reported percent complete.
+        /// If an upgrade is in progress, the upgrade\u2019s reported percent complete.
         /// </value>
         [JsonProperty(PropertyName = "upgradePercentComplete")]
         public System.Nullable<int> UpgradePercentComplete { get; set; }

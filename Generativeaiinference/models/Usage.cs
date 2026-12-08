@@ -16,19 +16,21 @@ using Newtonsoft.Json.Converters;
 namespace Oci.GenerativeaiinferenceService.Models
 {
     /// <summary>
-    /// Usage statistics for the completion request.
+    /// Token usage statistics for a model inference request. Token counts can represent text
+    /// or media, depending on the model.
+    /// 
     /// </summary>
     public class Usage 
     {
         
         /// <value>
-        /// Number of tokens in the generated completion.
+        /// Number of tokens in the generated completion, including text and media tokens when reported by the model.
         /// </value>
         [JsonProperty(PropertyName = "completionTokens")]
         public System.Nullable<int> CompletionTokens { get; set; }
         
         /// <value>
-        /// Number of tokens in the prompt.
+        /// Number of tokens in the prompt, including text and media tokens when reported by the model.
         /// </value>
         [JsonProperty(PropertyName = "promptTokens")]
         public System.Nullable<int> PromptTokens { get; set; }

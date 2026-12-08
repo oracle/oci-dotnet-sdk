@@ -43,5 +43,11 @@ namespace Oci.BdsService.Models
         [JsonProperty(PropertyName = "durationInMinutes")]
         public System.Nullable<int> DurationInMinutes { get; set; }
         
+        /// <value>
+        /// Shape to be used for node replacement
+        /// </value>
+        [JsonProperty(PropertyName = "shape")]
+        public string Shape { get; set; }
+        
     }
 }

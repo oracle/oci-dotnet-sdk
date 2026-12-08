@@ -44,5 +44,11 @@ namespace Oci.GenerativeaiinferenceService.Requests
         /// </value>
         [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Header, "opc-request-id")]
         public string OpcRequestId { get; set; }
+        
+        /// <value>
+        /// Optional JSON metadata used to select a Guardrails system version, for example `{\"guardrailVersion\":\"1.1.2\"}`.
+        /// </value>
+        [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Header, "opc-guardrail-metadata")]
+        public string OpcGuardrailMetadata { get; set; }
     }
 }

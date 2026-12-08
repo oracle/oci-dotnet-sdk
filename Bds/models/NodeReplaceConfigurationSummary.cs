@@ -70,6 +70,12 @@ namespace Oci.BdsService.Models
         public System.Nullable<NodeReplaceConfiguration.LifecycleStateEnum> LifecycleState { get; set; }
         
         /// <value>
+        /// Shape to be used for node replacement
+        /// </value>
+        [JsonProperty(PropertyName = "shape")]
+        public string Shape { get; set; }
+        
+        /// <value>
         /// The time the NodeReplaceConfiguration was created, shown as an RFC 3339 formatted datetime string.
         /// </value>
         /// <remarks>
