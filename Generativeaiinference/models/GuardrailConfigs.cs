@@ -30,5 +30,8 @@ namespace Oci.GenerativeaiinferenceService.Models
         [JsonProperty(PropertyName = "promptInjectionConfig")]
         public PromptInjectionConfiguration PromptInjectionConfig { get; set; }
         
+        [JsonProperty(PropertyName = "topicConfig")]
+        public TopicConfiguration TopicConfig { get; set; }
+        
     }
 }

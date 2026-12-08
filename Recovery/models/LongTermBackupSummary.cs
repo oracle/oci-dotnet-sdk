@@ -23,7 +23,7 @@ namespace Oci.RecoveryService.Models
     {
         
         /// <value>
-        /// The Long Term Backup OCID.
+        /// The OCID of the long-term backup.
         /// </value>
         /// <remarks>
         /// Required
@@ -33,13 +33,13 @@ namespace Oci.RecoveryService.Models
         public string Id { get; set; }
         
         /// <value>
-        /// The long term backup name. You can change the displayName. Avoid entering confidential information.
+        /// The user-provided name for the long-term backup.
         /// </value>
         [JsonProperty(PropertyName = "displayName")]
         public string DisplayName { get; set; }
         
         /// <value>
-        /// The OCID of the compartment that contains the long term backup.
+        /// The OCID of the compartment containing the long-term backup.
         /// </value>
         /// <remarks>
         /// Required
@@ -49,7 +49,7 @@ namespace Oci.RecoveryService.Models
         public string CompartmentId { get; set; }
         
         /// <value>
-        /// The protected database ocid.
+        /// The OCID of the protected database associated with the long-term backup.
         /// </value>
         /// <remarks>
         /// Required
@@ -59,31 +59,31 @@ namespace Oci.RecoveryService.Models
         public string ProtectedDatabaseId { get; set; }
         
         /// <value>
-        /// System Change Number (SCN) to which backup is consistent.
+        /// The unique system change number (SCN) or the target point in the database until which the long-term backup is consistent.
         /// </value>
         [JsonProperty(PropertyName = "retentionScn")]
         public System.Nullable<int> RetentionScn { get; set; }
         
         /// <value>
-        /// An RFC3339 formatted datetime string that indicates the time for a long term backup to be initiated.
+        /// An RFC3339 formatted datetime string that indicates the target point in time until which the long-term backup is consistent. For Example: '2020-05-22T21:10:29.600Z'.
         /// </value>
         [JsonProperty(PropertyName = "retentionPointInTime")]
         public System.Nullable<System.DateTime> RetentionPointInTime { get; set; }
         
         /// <value>
-        /// An RFC3339 formatted datetime string that indicates the time when the backup was actually taken. For example '2020-05-22T21:10:29.600Z'
+        /// An RFC3339 formatted datetime string that indicates the time when the long-term backup was created. For example '2020-05-22T21:10:29.600Z'
         /// </value>
         [JsonProperty(PropertyName = "timeBackupInitiated")]
         public System.Nullable<System.DateTime> TimeBackupInitiated { get; set; }
         
         /// <value>
-        /// An RFC3339 formatted datetime string that indicates the time when the backup was actually completed. For example '2020-05-22T21:10:29.600Z'
+        /// An RFC3339 formatted datetime string that indicates the time when the long-term backup completed. For example '2020-05-22T21:10:29.600Z'
         /// </value>
         [JsonProperty(PropertyName = "timeBackupCompleted")]
         public System.Nullable<System.DateTime> TimeBackupCompleted { get; set; }
         
         /// <value>
-        /// Retain the long-term backup as per the backup retention period specified
+        /// The maximum number of DAYS or YEARS to store the long-term backup. You can retain a long-term backup for a period ranging from 90-3650 days or 1-10 years.
         /// </value>
         /// <remarks>
         /// Required
@@ -93,7 +93,7 @@ namespace Oci.RecoveryService.Models
         public System.Collections.Generic.List<RetentionPeriodValue> RetentionPeriod { get; set; }
         
         /// <value>
-        /// An RFC3339 formatted datetime string that indicates the time after which the long term backup will be deleted. For example '2020-05-22T21:10:29.600Z'. This timestamp has to be 95 days-10 years from the current timestamp
+        /// Indicates that Recovery Service must retain the backup for the specified long-term retention period.
         /// </value>
         /// <remarks>
         /// Required
@@ -109,19 +109,19 @@ namespace Oci.RecoveryService.Models
         public string DatabaseIdentifier { get; set; }
         
         /// <value>
-        /// Database size
+        /// The size of the Database, in gigabytes.
         /// </value>
         [JsonProperty(PropertyName = "databaseSizeInGBs")]
         public System.Nullable<int> DatabaseSizeInGBs { get; set; }
         
         /// <value>
-        /// An RFC3339 formatted datetime string that indicates the created time for the long term backup. For Example: '2020-05-22T21:10:29.600Z'.
+        /// An RFC3339 formatted datetime string that indicates the time when the long term backup was created. For Example: '2020-05-22T21:10:29.600Z'.
         /// </value>
         [JsonProperty(PropertyName = "timeCreated")]
         public System.Nullable<System.DateTime> TimeCreated { get; set; }
         
         /// <value>
-        /// An RFC3339 formatted datetime string that indicates the updated time for the long term backup. For Example: '2020-05-22T21:10:29.600Z'.
+        /// An RFC3339 formatted datetime string that indicates the time when the long term backup was last updated. For Example: '2020-05-22T21:10:29.600Z'.
         /// </value>
         [JsonProperty(PropertyName = "timeUpdated")]
         public System.Nullable<System.DateTime> TimeUpdated { get; set; }
@@ -147,7 +147,7 @@ namespace Oci.RecoveryService.Models
         public System.Nullable<LongTermBackup.LifecycleSubstateEnum> LifecycleSubstate { get; set; }
         
         /// <value>
-        /// Detailed description about the current lifecycle state of the long term backup. For example, it can be used to provide actionable information for a resource in a Failed state.
+        /// A detailed message about the current lifecycle state of the long-term backup.
         /// </value>
         [JsonProperty(PropertyName = "lifecycleDetails")]
         public string LifecycleDetails { get; set; }
@@ -159,8 +159,8 @@ namespace Oci.RecoveryService.Models
         public string RmanTag { get; set; }
         
         /// <value>
-        /// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only.
-        /// Example: {&quot;bar-key&quot;: &quot;value&quot;}
+        /// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm).
+        /// Example: {&quot;Department&quot;: &quot;Finance&quot;}
         /// </value>
         [JsonProperty(PropertyName = "freeformTags")]
         public System.Collections.Generic.Dictionary<string, string> FreeformTags { get; set; }

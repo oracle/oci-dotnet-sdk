@@ -46,7 +46,7 @@ namespace Oci.DatasafeService.Models
         public string AuditProfileId { get; set; }
         
         /// <value>
-        /// The OCID of the Data Safe target for which the audit trail is created.
+        /// The OCID of the target database or target database group for which the audit trail is created.
         /// </value>
         /// <remarks>
         /// Required
@@ -54,6 +54,27 @@ namespace Oci.DatasafeService.Models
         [Required(ErrorMessage = "TargetId is required.")]
         [JsonProperty(PropertyName = "targetId")]
         public string TargetId { get; set; }
+                ///
+        /// <value>
+        /// The resource type that is represented by the audit trail.
+        /// </value>
+        ///
+        public enum TargetTypeEnum {
+            /// This value is used if a service returns a value for this enum that is not recognized by this version of the SDK.
+            [EnumMember(Value = null)]
+            UnknownEnumValue,
+            [EnumMember(Value = "TARGET_DATABASE")]
+            TargetDatabase,
+            [EnumMember(Value = "TARGET_DATABASE_GROUP")]
+            TargetDatabaseGroup
+        };
+
+        /// <value>
+        /// The resource type that is represented by the audit trail.
+        /// </value>
+        [JsonProperty(PropertyName = "targetType")]
+        [JsonConverter(typeof(Oci.Common.Utils.ResponseEnumConverter))]
+        public System.Nullable<TargetTypeEnum> TargetType { get; set; }
         
         /// <value>
         /// The display name of the audit trail.

@@ -150,6 +150,10 @@ namespace Oci.BdsService.Models
       [EnumMember(Value = "SET_DEFAULT_CERT_CONFIG")]
       SetDefaultCertConfig,
       [EnumMember(Value = "DELETE_CERT_CONFIG")]
-      DeleteCertConfig
+      DeleteCertConfig,
+      [EnumMember(Value = "MOVE_INSTANCES_OUT_OF_CAPACITY_RESERVATION")]
+      MoveInstancesOutOfCapacityReservation,
+      [EnumMember(Value = "MOVE_INSTANCES_INTO_CAPACITY_RESERVATION")]
+      MoveInstancesIntoCapacityReservation
   }
 }

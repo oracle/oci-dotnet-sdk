@@ -39,7 +39,8 @@ namespace Oci.DatasafeService.Models
         
         /// <value>
         /// Indicates whether audit retention settings like online and offline months set at the 
-        /// target level override both the global settings and the target group level audit retention settings.
+        /// target level override both the global settings and the target group level audit retention settings or 
+        /// audit retention settings set at target database group level override the global settings.
         /// 
         /// </value>
         [JsonProperty(PropertyName = "isOverrideGlobalRetentionSetting")]

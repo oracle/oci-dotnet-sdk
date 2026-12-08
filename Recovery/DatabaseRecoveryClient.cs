@@ -73,7 +73,7 @@ namespace Oci.RecoveryService
         }
 
         /// <summary>
-        /// Cancels a long-term backup that is being created or scheduled to be created. You must specify the unique identifier or OCID of the long-term backup that you want to cancel. You can cancel a long-term backup only if the current state of the backup resource is WAITING_FOR_BACKUP_FROM_DB, or SCHEDULED_FOR_ARCHIVAL, or ARCHIVAL_IN_PROGRESS.
+        /// Cancels a long-term backup that is being created or scheduled to be created. You must specify the unique identifier or OCID of the long-term backup that you want to cancel. You can cancel a long-term backup only if the current state of the backup resource is &#x60;WAITING_FOR_BACKUP_FROM_DB&#x60;, or &#x60;SCHEDULED_FOR_ARCHIVAL&#x60;, or &#x60;ARCHIVAL_IN_PROGRESS&#x60;.
         /// </summary>
         /// <param name="request">The request object containing the details to send. Required.</param>
         /// <param name="retryConfiguration">The retry configuration that will be used by to send this request. Optional.</param>
@@ -467,6 +467,12 @@ namespace Oci.RecoveryService
 
         /// <summary>
         /// Creates a new Protected Database.
+        /// &lt;br/&gt;
+        /// When a Protected Database is created using a protection policy that has cross-region replication enabled,
+        /// Recovery Service allocates the Protected Database in the source region and automatically creates a replica
+        /// in the target region. Replication begins automatically.
+        /// &lt;br/&gt;
+        /// If replica creation in the target region fails, the create operation fails.
         /// 
         /// </summary>
         /// <param name="request">The request object containing the details to send. Required.</param>
@@ -637,7 +643,7 @@ namespace Oci.RecoveryService
         }
 
         /// <summary>
-        /// Deletes a long-term backup. You can delete a long-term backup only if the current state of the backup is ACTIVE, FAILED, or CANCELED.
+        /// Deletes a long-term backup. You can delete a long-term backup only if the current state of the backup is &#x60;ACTIVE&#x60;, &#x60;FAILED&#x60;, or &#x60;CANCELED&#x60;.
         /// 
         /// </summary>
         /// <param name="request">The request object containing the details to send. Required.</param>
@@ -1662,7 +1668,77 @@ namespace Oci.RecoveryService
         }
 
         /// <summary>
-        /// Updates the specified long term backup.
+        /// Returns aggregated metrics, grouped by requested dimensions, for protected databases in a specified compartment.
+        /// &lt;br/&gt;
+        /// For example:
+        /// &#x60;{
+        ///   \&quot;items\&quot;: [
+        ///     {
+        ///       \&quot;dimensions\&quot;: { \&quot;protectionPolicyId\&quot;: \&quot;ocid1.policy.silver..\&quot; },
+        ///       \&quot;metricName\&quot;: \&quot;count\&quot;,
+        ///       \&quot;value\&quot;: 21,
+        ///       \&quot;metadata\&quot;: { \&quot;displayName\&quot;: \&quot;Silver\&quot;, \&quot;retentionDays\&quot;: 35, \&quot;isPredefinedPolicy\&quot;: true }
+        ///     },
+        ///     ...
+        ///   ]
+        /// }&#x60;
+        /// 
+        /// </summary>
+        /// <param name="request">The request object containing the details to send. Required.</param>
+        /// <param name="retryConfiguration">The retry configuration that will be used by to send this request. Optional.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel this operation. Optional.</param>
+        /// <param name="completionOption">The completion option for this operation. Optional.</param>
+        /// <returns>A response object containing details about the completed operation</returns>
+        /// <example>Click <a href="https://docs.oracle.com/en-us/iaas/tools/dot-net-examples/latest/recovery/SummarizeProtectedDatabaseAnalytics.cs.html">here</a> to see an example of how to use SummarizeProtectedDatabaseAnalytics API.</example>
+        public async Task<SummarizeProtectedDatabaseAnalyticsResponse> SummarizeProtectedDatabaseAnalytics(SummarizeProtectedDatabaseAnalyticsRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
+        {
+            logger.Trace("Called summarizeProtectedDatabaseAnalytics");
+            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/protectedDatabaseAnalytics".Trim('/')));
+            HttpMethod method = new HttpMethod("GET");
+            HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
+            requestMessage.Headers.Add("Accept", "application/json");
+            GenericRetrier retryingClient = Retrier.GetPreferredRetrier(retryConfiguration, this.retryConfiguration);
+            HttpResponseMessage responseMessage;
+
+            try
+            {
+                Stopwatch stopWatch = new Stopwatch();
+                stopWatch.Start();
+                if (retryingClient != null)
+                {
+                    responseMessage = await retryingClient.MakeRetryingCall(this.restClient.HttpSend, requestMessage, completionOption, cancellationToken).ConfigureAwait(false);
+                }
+                else
+                {
+                    responseMessage = await this.restClient.HttpSend(requestMessage, completionOption: completionOption).ConfigureAwait(false);
+                }
+                stopWatch.Stop();
+                ApiDetails apiDetails = new ApiDetails
+                {
+                    ServiceName = "DatabaseRecovery",
+                    OperationName = "SummarizeProtectedDatabaseAnalytics",
+                    RequestEndpoint = $"{method.Method} {requestMessage.RequestUri}",
+                    ApiReferenceLink = "https://docs.oracle.com/iaas/api/#/en/recovery-service/20210216/ProtectedDatabaseAnalyticsCollection/SummarizeProtectedDatabaseAnalytics",
+                    UserAgent = this.GetUserAgent()
+                };
+                this.restClient.CheckHttpResponseMessage(requestMessage, responseMessage, apiDetails);
+                logger.Debug($"Total Latency for this API call is: {stopWatch.ElapsedMilliseconds} ms");
+                return Converter.FromHttpResponseMessage<SummarizeProtectedDatabaseAnalyticsResponse>(responseMessage);
+            }
+            catch (OciException e)
+            {
+                logger.Error(e);
+                throw;
+            }
+            catch (Exception e)
+            {
+                logger.Error($"SummarizeProtectedDatabaseAnalytics failed with error: {e.Message}");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Performs an update of a specified long-term backup.
         /// </summary>
         /// <param name="request">The request object containing the details to send. Required.</param>
         /// <param name="retryConfiguration">The retry configuration that will be used by to send this request. Optional.</param>
@@ -1718,7 +1794,10 @@ namespace Oci.RecoveryService
         }
 
         /// <summary>
-        /// Updates the Protected Database
+        /// Updates the Protected Database.
+        /// Updating an existing Protected Database from a policy without replication to a policy with replication is supported.
+        /// In that case, a replica is automatically created in the target region and replication begins automatically.
+        /// 
         /// </summary>
         /// <param name="request">The request object containing the details to send. Required.</param>
         /// <param name="retryConfiguration">The retry configuration that will be used by to send this request. Optional.</param>

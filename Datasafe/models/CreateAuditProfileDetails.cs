@@ -100,6 +100,24 @@ namespace Oci.DatasafeService.Models
         public System.Nullable<bool> IsOverrideGlobalPaidUsage { get; set; }
         
         /// <value>
+        /// Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings.
+        /// Target database group level retention settings will only override the target database level retention settings
+        /// if isOverrideGlobalRetentionSetting is not set at target database level.
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "isOverrideGlobalRetentionSetting")]
+        public System.Nullable<bool> IsOverrideGlobalRetentionSetting { get; set; }
+        
+        /// <value>
+        /// Indicates whether audit collection should continue on a target database audit trail
+        /// after the target database is removed from this target database group.
+        /// This property applies only to target database group audit profiles.
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "isAuditTrailCollectionContinuedAfterMemberRemoval")]
+        public System.Nullable<bool> IsAuditTrailCollectionContinuedAfterMemberRemoval { get; set; }
+        
+        /// <value>
         /// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)
         /// <br/>
         /// Example: {&quot;Department&quot;: &quot;Finance&quot;}

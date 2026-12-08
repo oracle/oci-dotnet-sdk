@@ -30,7 +30,13 @@ namespace Oci.GenerativeaiinferenceService.Models
             [EnumMember(Value = "TEXT")]
             Text,
             [EnumMember(Value = "IMAGE")]
-            Image
+            Image,
+            [EnumMember(Value = "VIDEO")]
+            Video,
+            [EnumMember(Value = "AUDIO")]
+            Audio,
+            [EnumMember(Value = "DOCUMENT")]
+            Document
         };
 
         

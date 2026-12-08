@@ -150,7 +150,7 @@ namespace Oci.CloudmigrationsService.Models
         public OlvmStorageDomainProperties StorageDomainLease { get; set; }
         
         /// <value>
-        /// The virtual machine???s memory, in bytes.
+        /// The virtual machine\u2019s memory, in bytes.
         /// </value>
         [JsonProperty(PropertyName = "memoryInBytes")]
         public System.Nullable<long> MemoryInBytes { get; set; }
@@ -214,7 +214,7 @@ namespace Oci.CloudmigrationsService.Models
         public System.Nullable<bool> IsStartPaused { get; set; }
         
         /// <value>
-        /// If true, the virtual machine is stateless - it???s state (disks) are rolled-back after shutdown.
+        /// If true, the virtual machine is stateless - it\u2019s state (disks) are rolled-back after shutdown.
         /// </value>
         [JsonProperty(PropertyName = "isStateless")]
         public System.Nullable<bool> IsStateless { get; set; }

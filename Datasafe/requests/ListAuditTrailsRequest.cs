@@ -89,6 +89,12 @@ namespace Oci.DatasafeService.Requests
         public string TargetDatabaseGroupId { get; set; }
         
         /// <value>
+        /// An optional filter to return audit trails for the specified target type.
+        /// </value>
+        [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Query, "targetType")]
+        public System.Nullable<AuditTrail.TargetTypeEnum> TargetType { get; set; }
+        
+        /// <value>
         /// For list pagination. The maximum number of items to return per page in a paginated \"List\" call. For details about how pagination works, see [List Pagination](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/usingapi.htm#nine).
         /// </value>
         [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Query, "limit")]

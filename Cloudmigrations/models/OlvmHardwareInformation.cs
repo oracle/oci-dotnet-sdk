@@ -22,25 +22,25 @@ namespace Oci.CloudmigrationsService.Models
     {
         
         /// <value>
-        /// Type of host???s CPU.
+        /// Type of host\u2019s CPU.
         /// </value>
         [JsonProperty(PropertyName = "family")]
         public string Family { get; set; }
         
         /// <value>
-        /// Manufacturer of the host???s machine and hardware vendor.
+        /// Manufacturer of the host\u2019s machine and hardware vendor.
         /// </value>
         [JsonProperty(PropertyName = "manufacturer")]
         public string Manufacturer { get; set; }
         
         /// <value>
-        /// Host???s product name (for example RHEV Hypervisor).
+        /// Host\u2019s product name (for example RHEV Hypervisor).
         /// </value>
         [JsonProperty(PropertyName = "productName")]
         public string ProductName { get; set; }
         
         /// <value>
-        /// Unique ID for host???s chassis.
+        /// Unique ID for host\u2019s chassis.
         /// </value>
         [JsonProperty(PropertyName = "serialNumber")]
         public string SerialNumber { get; set; }

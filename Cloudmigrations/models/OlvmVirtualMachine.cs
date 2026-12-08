@@ -171,7 +171,7 @@ namespace Oci.CloudmigrationsService.Models
         public OlvmStorageDomainProperties StorageDomainLease { get; set; }
         
         /// <value>
-        /// The virtual machine???s memory, in bytes.
+        /// The virtual machine\u2019s memory, in bytes.
         /// </value>
         [JsonProperty(PropertyName = "memoryInBytes")]
         public System.Nullable<long> MemoryInBytes { get; set; }
@@ -239,7 +239,7 @@ namespace Oci.CloudmigrationsService.Models
         public OlvmVmPlacementPolicy PlacementPolicy { get; set; }
         
         /// <value>
-        /// If true, the virtual machine has been started using the run once command, meaning it???s configuration might differ from the stored one for the purpose of this single run.
+        /// If true, the virtual machine has been started using the run once command, meaning it\u2019s configuration might differ from the stored one for the purpose of this single run.
         /// </value>
         [JsonProperty(PropertyName = "isRunOnce")]
         public System.Nullable<bool> IsRunOnce { get; set; }
@@ -269,7 +269,7 @@ namespace Oci.CloudmigrationsService.Models
         public System.Nullable<System.DateTime> TimeStart { get; set; }
         
         /// <value>
-        /// If true, the virtual machine is stateless - it???s state (disks) are rolled-back after shutdown.
+        /// If true, the virtual machine is stateless - it\u2019s state (disks) are rolled-back after shutdown.
         /// </value>
         [JsonProperty(PropertyName = "isStateless")]
         public System.Nullable<bool> IsStateless { get; set; }
@@ -340,7 +340,7 @@ namespace Oci.CloudmigrationsService.Models
         public OlvmUsb Usb { get; set; }
         
         /// <value>
-        /// If true, the virtual machine is reconfigured to the latest version of it???s template when it is started.
+        /// If true, the virtual machine is reconfigured to the latest version of it\u2019s template when it is started.
         /// </value>
         [JsonProperty(PropertyName = "isUseLatestTemplateVersion")]
         public System.Nullable<bool> IsUseLatestTemplateVersion { get; set; }

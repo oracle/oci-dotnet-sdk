@@ -32,7 +32,9 @@ namespace Oci.BdsService.Models
             [EnumMember(Value = "BATCHING_BASED")]
             BatchingBased,
             [EnumMember(Value = "DOMAIN_BASED")]
-            DomainBased
+            DomainBased,
+            [EnumMember(Value = "NODE_BASED")]
+            NodeBased
         };
 
         
@@ -63,6 +65,9 @@ namespace Oci.BdsService.Models
                     break;
                 case "DOWNTIME_BASED":
                     obj = new DowntimeBasedPatchingConfigs();
+                    break;
+                case "NODE_BASED":
+                    obj = new NodeBasedPatchingConfigs();
                     break;
                 case "DOMAIN_BASED":
                     obj = new DomainBasedPatchingConfigs();

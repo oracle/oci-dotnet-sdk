@@ -228,6 +228,9 @@ namespace Oci.DatabaseService.Models
         /// </value>
         [JsonProperty(PropertyName = "patchVersion")]
         public string PatchVersion { get; set; }
+        
+        [JsonProperty(PropertyName = "workloadIdentityConfig")]
+        public WorkloadIdentityConfigDetails WorkloadIdentityConfig { get; set; }
                 ///
         /// <value>
         /// The Data Safe status of the pluggable database.
