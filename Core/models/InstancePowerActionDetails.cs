@@ -54,6 +54,9 @@ namespace Oci.CoreService.Models
                 case "softreset":
                     obj = new SoftResetActionDetails();
                     break;
+                case "diagnosticReboot":
+                    obj = new DiagnosticRebootActionDetails();
+                    break;
             }
             serializer.Populate(jsonObject.CreateReader(), obj);
             return obj;

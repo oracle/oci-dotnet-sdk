@@ -92,6 +92,13 @@ namespace Oci.DatasafeService.Models
         public string SecurityPolicyId { get; set; }
         
         /// <value>
+        /// Specifies the policy conditions that can be overridden on the target during deployment.
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "overridePolicyConditions", ItemConverterType = typeof(Oci.Common.Utils.ResponseEnumConverter))]
+        public System.Collections.Generic.List<SecurityPolicyDeploymentOverridePolicyCondition> OverridePolicyConditions { get; set; }
+        
+        /// <value>
         /// The time that the security policy deployment was created, in the format defined by RFC3339.
         /// </value>
         /// <remarks>

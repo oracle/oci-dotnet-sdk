@@ -109,7 +109,9 @@ namespace Oci.BdsService.Models
             [EnumMember(Value = "ODH0_9")]
             Odh09,
             [EnumMember(Value = "ODH2_0")]
-            Odh20
+            Odh20,
+            [EnumMember(Value = "ODH3_0")]
+            Odh30
         };
 
         /// <value>

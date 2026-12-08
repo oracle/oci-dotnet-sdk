@@ -28,13 +28,13 @@ namespace Oci.CloudmigrationsService.Models
         public string Address { get; set; }
         
         /// <value>
-        /// The maximum number of bytes that can be discarded by the logical unit???s underlying storage in a single operation.
+        /// The maximum number of bytes that can be discarded by the logical unit\u2019s underlying storage in a single operation.
         /// </value>
         [JsonProperty(PropertyName = "discardMaxSizeInBytes")]
         public System.Nullable<long> DiscardMaxSizeInBytes { get; set; }
         
         /// <value>
-        /// True, if previously discarded blocks in the logical unit???s underlying storage are read back as zeros.
+        /// True, if previously discarded blocks in the logical unit\u2019s underlying storage are read back as zeros.
         /// </value>
         [JsonProperty(PropertyName = "isDiscardZeroesData")]
         public System.Nullable<bool> IsDiscardZeroesData { get; set; }

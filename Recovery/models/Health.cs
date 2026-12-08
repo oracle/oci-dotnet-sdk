@@ -24,6 +24,8 @@ namespace Oci.RecoveryService.Models
       [EnumMember(Value = "WARNING")]
       Warning,
       [EnumMember(Value = "ALERT")]
-      Alert
+      Alert,
+      [EnumMember(Value = "UNKNOWN")]
+      Unknown
   }
 }

@@ -169,6 +169,13 @@ namespace Oci.LoadbalancerService.Models
         public System.Nullable<bool> IsDeleteProtectionEnabled { get; set; }
         
         /// <value>
+        /// The ICMP ping response configuration for the load balancer.
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "icmpConfig")]
+        public IcmpConfig IcmpConfig { get; set; }
+        
+        /// <value>
         /// Whether or not the load balancer has the Request Id feature enabled for HTTP listeners.
         /// <br/>
         /// If \"true\", the load balancer will attach a unique request id header to every request

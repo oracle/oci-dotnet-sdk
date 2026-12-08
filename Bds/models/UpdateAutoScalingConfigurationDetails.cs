@@ -46,6 +46,12 @@ namespace Oci.BdsService.Models
         [JsonProperty(PropertyName = "secretId")]
         public string SecretId { get; set; }
         
+        /// <value>
+        /// Shape to be used for autoscale
+        /// </value>
+        [JsonProperty(PropertyName = "shape")]
+        public string Shape { get; set; }
+        
         [JsonProperty(PropertyName = "policy")]
         public AutoScalePolicy Policy { get; set; }
         

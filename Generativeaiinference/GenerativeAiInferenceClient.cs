@@ -72,6 +72,10 @@ namespace Oci.GenerativeaiinferenceService
 
         /// <summary>
         /// Applies guardrails to the input content, including content moderation, PII detection, and prompt injection protection.
+        /// Topic moderation evaluates the request against customer-defined topics supplied in &#x60;guardrailConfigs.topicConfig&#x60;. The topic configuration is request-scoped and is not stored as a reusable customer resource.
+        /// When topic moderation is configured, the response contains one classification result for every supplied topic, in the same order as the request.
+        /// When topic moderation is configured, &#x60;input&#x60; must be omitted, &#x60;multimodalInput&#x60; must contain exactly one text item, and &#x60;guardrailVersionConfig.guardrailVersion&#x60; must specify a topic-supported guardrail version. The text item&#39;s &#x60;languageCode&#x60; is optional; when provided, it must be &#x60;en&#x60; or an English regional variant. Images in a mixed request are ignored by topic moderation. Supplying &#x60;input&#x60;, an image-only request, multiple text items, an invalid or non-English language code, or an unsupported guardrail version results in a 400 response.
+        /// Topic validation failures use one of these error codes: &#x60;INVALID_TOPIC&#x60;, &#x60;DUPLICATE_TOPIC&#x60;, &#x60;TOPIC_LIMIT_EXCEEDED&#x60;, &#x60;INVALID_TOPIC_EXAMPLE&#x60;, &#x60;UNSUPPORTED_LANGUAGE&#x60;, or &#x60;UNSUPPORTED_TOPIC_INPUT&#x60;.
         /// Case 1: Use &#x60;input&#x60; when the customer wants simple single-text moderation. Existing
         /// customers can continue to use this field without changing their current integration.
         /// Case 2: Use &#x60;multimodalInput&#x60; when the customer wants moderation over text, image, or a

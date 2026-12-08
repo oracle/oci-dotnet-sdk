@@ -122,6 +122,12 @@ namespace Oci.DatasafeService.Models
         public string ScimFilter { get; set; }
         
         /// <value>
+        /// Ordered attestation statements to persist with the report definition.
+        /// </value>
+        [JsonProperty(PropertyName = "attestations")]
+        public System.Collections.Generic.List<ReportDefinitionAttestation> Attestations { get; set; }
+        
+        /// <value>
         /// An array of column objects in the order (left to right) displayed in the report. A column object stores all information about a column, including the name displayed on the UI, corresponding field name in the data source, data type of the column, and column visibility (if the column is visible to the user).
         /// </value>
         [JsonProperty(PropertyName = "columnInfo")]

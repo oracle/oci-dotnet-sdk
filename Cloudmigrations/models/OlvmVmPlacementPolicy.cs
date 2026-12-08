@@ -16,7 +16,7 @@ using Newtonsoft.Json.Converters;
 namespace Oci.CloudmigrationsService.Models
 {
     /// <summary>
-    /// The configuration of the virtual machine???s placement policy.
+    /// The configuration of the virtual machine\u2019s placement policy.
     /// </summary>
     public class OlvmVmPlacementPolicy 
     {

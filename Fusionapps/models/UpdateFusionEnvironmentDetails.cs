@@ -27,12 +27,6 @@ namespace Oci.FusionappsService.Models
         [JsonProperty(PropertyName = "displayName")]
         public string DisplayName { get; set; }
         
-        /// <value>
-        /// byok kms keyId
-        /// </value>
-        [JsonProperty(PropertyName = "kmsKeyId")]
-        public string KmsKeyId { get; set; }
-        
         [JsonProperty(PropertyName = "maintenancePolicy")]
         public MaintenancePolicy MaintenancePolicy { get; set; }
         

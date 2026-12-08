@@ -22,7 +22,7 @@ namespace Oci.CloudmigrationsService.Models
     {
                 ///
         /// <value>
-        /// Enum representing the boolean value that can be either set, or inherited from a higher level. The inheritance order is virtual machine ??? cluster ??? engine-config.
+        /// Enum representing the boolean value that can be either set, or inherited from a higher level. The inheritance order is virtual machine \u2192 cluster \u2192 engine-config.
         /// </value>
         ///
         public enum AutoConvergeEnum {
@@ -35,7 +35,7 @@ namespace Oci.CloudmigrationsService.Models
         };
 
         /// <value>
-        /// Enum representing the boolean value that can be either set, or inherited from a higher level. The inheritance order is virtual machine ??? cluster ??? engine-config.
+        /// Enum representing the boolean value that can be either set, or inherited from a higher level. The inheritance order is virtual machine \u2192 cluster \u2192 engine-config.
         /// </value>
         [JsonProperty(PropertyName = "autoConverge")]
         [JsonConverter(typeof(StringEnumConverter))]
@@ -45,7 +45,7 @@ namespace Oci.CloudmigrationsService.Models
         public MigrationBandwidth Bandwidth { get; set; }
                 ///
         /// <value>
-        /// Enum representing the boolean value that can be either set, or inherited from a higher level. The inheritance order is virtual machine ??? cluster ??? engine-config.
+        /// Enum representing the boolean value that can be either set, or inherited from a higher level. The inheritance order is virtual machine \u2192 cluster \u2192 engine-config.
         /// </value>
         ///
         public enum CompressedEnum {
@@ -58,7 +58,7 @@ namespace Oci.CloudmigrationsService.Models
         };
 
         /// <value>
-        /// Enum representing the boolean value that can be either set, or inherited from a higher level. The inheritance order is virtual machine ??? cluster ??? engine-config.
+        /// Enum representing the boolean value that can be either set, or inherited from a higher level. The inheritance order is virtual machine \u2192 cluster \u2192 engine-config.
         /// </value>
         [JsonProperty(PropertyName = "compressed")]
         [JsonConverter(typeof(StringEnumConverter))]
@@ -71,7 +71,7 @@ namespace Oci.CloudmigrationsService.Models
         public System.Nullable<int> CustomParallelMigrations { get; set; }
                 ///
         /// <value>
-        /// Enum representing the boolean value that can be either set, or inherited from a higher level. The inheritance order is virtual machine ??? cluster ??? engine-config.
+        /// Enum representing the boolean value that can be either set, or inherited from a higher level. The inheritance order is virtual machine \u2192 cluster \u2192 engine-config.
         /// </value>
         ///
         public enum EncryptedEnum {
@@ -84,7 +84,7 @@ namespace Oci.CloudmigrationsService.Models
         };
 
         /// <value>
-        /// Enum representing the boolean value that can be either set, or inherited from a higher level. The inheritance order is virtual machine ??? cluster ??? engine-config.
+        /// Enum representing the boolean value that can be either set, or inherited from a higher level. The inheritance order is virtual machine \u2192 cluster \u2192 engine-config.
         /// </value>
         [JsonProperty(PropertyName = "encrypted")]
         [JsonConverter(typeof(StringEnumConverter))]

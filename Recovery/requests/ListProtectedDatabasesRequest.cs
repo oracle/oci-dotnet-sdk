@@ -56,6 +56,18 @@ namespace Oci.RecoveryService.Requests
         public string RecoveryServiceSubnetId { get; set; }
         
         /// <value>
+        /// A filter to return only the resources that match the specified health.
+        /// </value>
+        [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Query, "health")]
+        public System.Nullable<Health> Health { get; set; }
+        
+        /// <value>
+        /// Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
+        /// </value>
+        [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Query, "isRedoLogsEnabled")]
+        public System.Nullable<bool> IsRedoLogsEnabled { get; set; }
+        
+        /// <value>
         /// Filter for cloud location of protected database.
         /// </value>
         [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Query, "backupCloudLocation")]
