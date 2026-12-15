@@ -37,7 +37,8 @@ namespace Oci.CapacitymanagementService.Requests
         public string Id { get; set; }
         
         /// <value>
-        /// A query parameter to filter the list of demand signals based on its state.
+        /// Optional query parameter to filter the list of demand signals based on its state.
+        /// If not provided, list results are not filtered by lifecycleDetails.
         /// 
         /// </value>
         [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Query, "lifecycleDetails")]

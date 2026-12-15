@@ -54,9 +54,32 @@ namespace Oci.UsageapiService.Models
         public System.Nullable<System.DateTime> TimeNextRun { get; set; }
         
         /// <value>
+        /// The scheduled report type.
+        /// </value>
+        [JsonProperty(PropertyName = "reportType")]
+        [JsonConverter(typeof(StringEnumConverter))]
+        public System.Nullable<Schedule.ReportTypeEnum> ReportType { get; set; }
+        
+        /// <value>
+        /// The date and time after which no new scheduled runs are created.
+        /// </value>
+        [JsonProperty(PropertyName = "timeScheduleEnded")]
+        public System.Nullable<System.DateTime> TimeScheduleEnded { get; set; }
+        
+        /// <value>
+        /// The scheduled report output file format.
+        /// </value>
+        [JsonProperty(PropertyName = "outputFileFormat")]
+        [JsonConverter(typeof(StringEnumConverter))]
+        public System.Nullable<Schedule.OutputFileFormatEnum> OutputFileFormat { get; set; }
+        
+        [JsonProperty(PropertyName = "outputOptions")]
+        public OutputOptions OutputOptions { get; set; }
+        
+        /// <value>
         /// Specifies the frequency according to when the schedule will be run,
         /// in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10).
-        /// Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+        /// Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
         /// 
         /// </value>
         /// <remarks>

@@ -16,8 +16,9 @@ using Newtonsoft.Json.Linq;
 namespace Oci.UsageapiService.Models
 {
     /// <summary>
-    /// The location where usage or cost CSVs will be uploaded defined by `locationType`,
-    /// which corresponds with type-specific characteristics.
+    /// The destination where generated report files are uploaded.
+    /// The destination type is specified by locationType.
+    /// The report file format is specified by outputFileFormat.
     /// 
     /// </summary>
     [JsonConverter(typeof(ResultLocationModelConverter))]
@@ -25,7 +26,7 @@ namespace Oci.UsageapiService.Models
     {
                 ///
         /// <value>
-        /// Defines the type of location where the usage or cost CSVs will be stored.
+        /// The type of destination where generated report files are stored.
         /// 
         /// </value>
         ///

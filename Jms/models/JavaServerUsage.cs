@@ -70,7 +70,7 @@ namespace Oci.JmsService.Models
         public System.Nullable<int> ServerInstanceCount { get; set; }
         
         /// <value>
-        /// The approximate count of deployed applications in the Java Server.
+        /// The approximate count of deployed applications in the Java Server in the last 24 hours.
         /// 
         /// </value>
         [JsonProperty(PropertyName = "approximateDeployedApplicationCount")]

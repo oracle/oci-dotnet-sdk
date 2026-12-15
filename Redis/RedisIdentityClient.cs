@@ -46,7 +46,8 @@ namespace Oci.RedisService
             {
                 ServiceName = "REDISIDENTITY",
                 ServiceEndpointPrefix = "",
-                ServiceEndpointTemplate = "https://redis.{region}.oci.{secondLevelDomain}"
+                ServiceEndpointTemplate = "https://redis.{region}.{dualStack?ds.:}oci.{secondLevelDomain}",
+                EndpointServiceName = "redis"
             };
 
             ClientConfiguration clientConfigurationToUse = clientConfiguration ?? new ClientConfiguration();
@@ -78,7 +79,8 @@ namespace Oci.RedisService
         public async Task<CreateIdentityTokenResponse> CreateIdentityToken(CreateIdentityTokenRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
         {
             logger.Trace("Called createIdentityToken");
-            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/redisClusters/{redisClusterId}/actions/identityToken".Trim('/')));
+            var requiredParametersDictionary = new System.Collections.Generic.Dictionary<string, object> { { "redisClusterId", request.RedisClusterId } };
+            Uri uri = new Uri(PopulateServiceParametersInEndpointTemplate(this.restClient, requiredParametersDictionary), System.IO.Path.Combine(basePathWithoutHost, "/redisClusters/{redisClusterId}/actions/identityToken".Trim('/')));
             HttpMethod method = new HttpMethod("POST");
             HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
             requestMessage.Headers.Add("Accept", "application/json");

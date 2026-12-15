@@ -245,7 +245,67 @@ namespace Oci.CapacitymanagementService
         }
 
         /// <summary>
-        /// This is a DELETE API which deletes a demand signal with the provided demand signal ocid.
+        /// This is a post API to create occm demand signal notification configuration.
+        /// compartmentId is the immutable owning compartment or tenancy and is used for authorization.
+        /// topicCompartmentId identifies the destination ONS topic&#39;s compartment and does not set ownership.
+        /// 
+        /// </summary>
+        /// <param name="request">The request object containing the details to send. Required.</param>
+        /// <param name="retryConfiguration">The retry configuration that will be used by to send this request. Optional.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel this operation. Optional.</param>
+        /// <param name="completionOption">The completion option for this operation. Optional.</param>
+        /// <returns>A response object containing details about the completed operation</returns>
+        /// <example>Click <a href="https://docs.oracle.com/en-us/iaas/tools/dot-net-examples/latest/capacitymanagement/CreateOccmDemandSignalNotificationConf.cs.html">here</a> to see an example of how to use CreateOccmDemandSignalNotificationConf API.</example>
+        public async Task<CreateOccmDemandSignalNotificationConfResponse> CreateOccmDemandSignalNotificationConf(CreateOccmDemandSignalNotificationConfRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
+        {
+            logger.Trace("Called createOccmDemandSignalNotificationConf");
+            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/occmDemandSignalNotificationConfs".Trim('/')));
+            HttpMethod method = new HttpMethod("POST");
+            HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
+            requestMessage.Headers.Add("Accept", "application/json");
+            GenericRetrier retryingClient = Retrier.GetPreferredRetrier(retryConfiguration, this.retryConfiguration);
+            HttpResponseMessage responseMessage;
+
+            try
+            {
+                Stopwatch stopWatch = new Stopwatch();
+                stopWatch.Start();
+                if (retryingClient != null)
+                {
+                    responseMessage = await retryingClient.MakeRetryingCall(this.restClient.HttpSend, requestMessage, completionOption, cancellationToken).ConfigureAwait(false);
+                }
+                else
+                {
+                    responseMessage = await this.restClient.HttpSend(requestMessage, completionOption: completionOption).ConfigureAwait(false);
+                }
+                stopWatch.Stop();
+                ApiDetails apiDetails = new ApiDetails
+                {
+                    ServiceName = "DemandSignal",
+                    OperationName = "CreateOccmDemandSignalNotificationConf",
+                    RequestEndpoint = $"{method.Method} {requestMessage.RequestUri}",
+                    ApiReferenceLink = "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalNotificationConf/CreateOccmDemandSignalNotificationConf",
+                    UserAgent = this.GetUserAgent()
+                };
+                this.restClient.CheckHttpResponseMessage(requestMessage, responseMessage, apiDetails);
+                logger.Debug($"Total Latency for this API call is: {stopWatch.ElapsedMilliseconds} ms");
+                return Converter.FromHttpResponseMessage<CreateOccmDemandSignalNotificationConfResponse>(responseMessage);
+            }
+            catch (OciException e)
+            {
+                logger.Error(e);
+                throw;
+            }
+            catch (Exception e)
+            {
+                logger.Error($"CreateOccmDemandSignalNotificationConf failed with error: {e.Message}");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Marks the latest demand signal version as deleted. The demand signal, its version history,
+        /// demand signal items, and delivery schedules are retained.
         /// 
         /// </summary>
         /// <param name="request">The request object containing the details to send. Required.</param>
@@ -359,6 +419,178 @@ namespace Oci.CapacitymanagementService
         }
 
         /// <summary>
+        /// Marks the demand signal notification configuration as deleted.
+        /// 
+        /// </summary>
+        /// <param name="request">The request object containing the details to send. Required.</param>
+        /// <param name="retryConfiguration">The retry configuration that will be used by to send this request. Optional.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel this operation. Optional.</param>
+        /// <param name="completionOption">The completion option for this operation. Optional.</param>
+        /// <returns>A response object containing details about the completed operation</returns>
+        /// <example>Click <a href="https://docs.oracle.com/en-us/iaas/tools/dot-net-examples/latest/capacitymanagement/DeleteOccmDemandSignalNotificationConf.cs.html">here</a> to see an example of how to use DeleteOccmDemandSignalNotificationConf API.</example>
+        public async Task<DeleteOccmDemandSignalNotificationConfResponse> DeleteOccmDemandSignalNotificationConf(DeleteOccmDemandSignalNotificationConfRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
+        {
+            logger.Trace("Called deleteOccmDemandSignalNotificationConf");
+            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/occmDemandSignalNotificationConfs/{occmDemandSignalNotificationConfId}".Trim('/')));
+            HttpMethod method = new HttpMethod("DELETE");
+            HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
+            requestMessage.Headers.Add("Accept", "application/json");
+            GenericRetrier retryingClient = Retrier.GetPreferredRetrier(retryConfiguration, this.retryConfiguration);
+            HttpResponseMessage responseMessage;
+
+            try
+            {
+                Stopwatch stopWatch = new Stopwatch();
+                stopWatch.Start();
+                if (retryingClient != null)
+                {
+                    responseMessage = await retryingClient.MakeRetryingCall(this.restClient.HttpSend, requestMessage, completionOption, cancellationToken).ConfigureAwait(false);
+                }
+                else
+                {
+                    responseMessage = await this.restClient.HttpSend(requestMessage, completionOption: completionOption).ConfigureAwait(false);
+                }
+                stopWatch.Stop();
+                ApiDetails apiDetails = new ApiDetails
+                {
+                    ServiceName = "DemandSignal",
+                    OperationName = "DeleteOccmDemandSignalNotificationConf",
+                    RequestEndpoint = $"{method.Method} {requestMessage.RequestUri}",
+                    ApiReferenceLink = "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalNotificationConf/DeleteOccmDemandSignalNotificationConf",
+                    UserAgent = this.GetUserAgent()
+                };
+                this.restClient.CheckHttpResponseMessage(requestMessage, responseMessage, apiDetails);
+                logger.Debug($"Total Latency for this API call is: {stopWatch.ElapsedMilliseconds} ms");
+                return Converter.FromHttpResponseMessage<DeleteOccmDemandSignalNotificationConfResponse>(responseMessage);
+            }
+            catch (OciException e)
+            {
+                logger.Error(e);
+                throw;
+            }
+            catch (Exception e)
+            {
+                logger.Error($"DeleteOccmDemandSignalNotificationConf failed with error: {e.Message}");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Get a saved capacity movement instruction. Confirmed supplied resources are available through the delivery resource LIST filtered by capacityMoveRequestId. Resolve authorization from saved ownership. A missing or unauthorized resource returns NotAuthorizedOrNotFound.
+        /// </summary>
+        /// <param name="request">The request object containing the details to send. Required.</param>
+        /// <param name="retryConfiguration">The retry configuration that will be used by to send this request. Optional.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel this operation. Optional.</param>
+        /// <param name="completionOption">The completion option for this operation. Optional.</param>
+        /// <returns>A response object containing details about the completed operation</returns>
+        /// <example>Click <a href="https://docs.oracle.com/en-us/iaas/tools/dot-net-examples/latest/capacitymanagement/GetOccmCapacityMoveRequest.cs.html">here</a> to see an example of how to use GetOccmCapacityMoveRequest API.</example>
+        public async Task<GetOccmCapacityMoveRequestResponse> GetOccmCapacityMoveRequest(GetOccmCapacityMoveRequestRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
+        {
+            logger.Trace("Called getOccmCapacityMoveRequest");
+            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/occmCapacityMoveRequests/{occmCapacityMoveRequestId}".Trim('/')));
+            HttpMethod method = new HttpMethod("GET");
+            HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
+            requestMessage.Headers.Add("Accept", "application/json");
+            GenericRetrier retryingClient = Retrier.GetPreferredRetrier(retryConfiguration, this.retryConfiguration);
+            HttpResponseMessage responseMessage;
+
+            try
+            {
+                Stopwatch stopWatch = new Stopwatch();
+                stopWatch.Start();
+                if (retryingClient != null)
+                {
+                    responseMessage = await retryingClient.MakeRetryingCall(this.restClient.HttpSend, requestMessage, completionOption, cancellationToken).ConfigureAwait(false);
+                }
+                else
+                {
+                    responseMessage = await this.restClient.HttpSend(requestMessage, completionOption: completionOption).ConfigureAwait(false);
+                }
+                stopWatch.Stop();
+                ApiDetails apiDetails = new ApiDetails
+                {
+                    ServiceName = "DemandSignal",
+                    OperationName = "GetOccmCapacityMoveRequest",
+                    RequestEndpoint = $"{method.Method} {requestMessage.RequestUri}",
+                    ApiReferenceLink = "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmCapacityMoveRequest/GetOccmCapacityMoveRequest",
+                    UserAgent = this.GetUserAgent()
+                };
+                this.restClient.CheckHttpResponseMessage(requestMessage, responseMessage, apiDetails);
+                logger.Debug($"Total Latency for this API call is: {stopWatch.ElapsedMilliseconds} ms");
+                return Converter.FromHttpResponseMessage<GetOccmCapacityMoveRequestResponse>(responseMessage);
+            }
+            catch (OciException e)
+            {
+                logger.Error(e);
+                throw;
+            }
+            catch (Exception e)
+            {
+                logger.Error($"GetOccmCapacityMoveRequest failed with error: {e.Message}");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Gets all configuration entries for the customer group associated with the specified compartment.
+        /// Each top-level key in the stored configuration is returned as a separate item.
+        /// This is a read-only configuration endpoint; the configuration has no separate resource OCID.
+        /// 
+        /// </summary>
+        /// <param name="request">The request object containing the details to send. Required.</param>
+        /// <param name="retryConfiguration">The retry configuration that will be used by to send this request. Optional.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel this operation. Optional.</param>
+        /// <param name="completionOption">The completion option for this operation. Optional.</param>
+        /// <returns>A response object containing details about the completed operation</returns>
+        /// <example>Click <a href="https://docs.oracle.com/en-us/iaas/tools/dot-net-examples/latest/capacitymanagement/GetOccmCustomerGroupConfig.cs.html">here</a> to see an example of how to use GetOccmCustomerGroupConfig API.</example>
+        public async Task<GetOccmCustomerGroupConfigResponse> GetOccmCustomerGroupConfig(GetOccmCustomerGroupConfigRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
+        {
+            logger.Trace("Called getOccmCustomerGroupConfig");
+            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/occmCustomerGroupConfig".Trim('/')));
+            HttpMethod method = new HttpMethod("GET");
+            HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
+            requestMessage.Headers.Add("Accept", "application/json");
+            GenericRetrier retryingClient = Retrier.GetPreferredRetrier(retryConfiguration, this.retryConfiguration);
+            HttpResponseMessage responseMessage;
+
+            try
+            {
+                Stopwatch stopWatch = new Stopwatch();
+                stopWatch.Start();
+                if (retryingClient != null)
+                {
+                    responseMessage = await retryingClient.MakeRetryingCall(this.restClient.HttpSend, requestMessage, completionOption, cancellationToken).ConfigureAwait(false);
+                }
+                else
+                {
+                    responseMessage = await this.restClient.HttpSend(requestMessage, completionOption: completionOption).ConfigureAwait(false);
+                }
+                stopWatch.Stop();
+                ApiDetails apiDetails = new ApiDetails
+                {
+                    ServiceName = "DemandSignal",
+                    OperationName = "GetOccmCustomerGroupConfig",
+                    RequestEndpoint = $"{method.Method} {requestMessage.RequestUri}",
+                    ApiReferenceLink = "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmCustomerGroupConfigCollection/GetOccmCustomerGroupConfig",
+                    UserAgent = this.GetUserAgent()
+                };
+                this.restClient.CheckHttpResponseMessage(requestMessage, responseMessage, apiDetails);
+                logger.Debug($"Total Latency for this API call is: {stopWatch.ElapsedMilliseconds} ms");
+                return Converter.FromHttpResponseMessage<GetOccmCustomerGroupConfigResponse>(responseMessage);
+            }
+            catch (OciException e)
+            {
+                logger.Error(e);
+                throw;
+            }
+            catch (Exception e)
+            {
+                logger.Error($"GetOccmCustomerGroupConfig failed with error: {e.Message}");
+                throw;
+            }
+        }
+
+        /// <summary>
         /// This is a GET API which gets the detailed information about a specific demand signal.
         /// 
         /// </summary>
@@ -416,6 +648,69 @@ namespace Oci.CapacitymanagementService
         }
 
         /// <summary>
+        /// Get the fulfillment summary attributed to this delivery schedule. Schedule quantities are informational; customers initiate movement only against an item.
+        /// Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_READ. Resolve compartment and customer ownership
+        /// from the saved resource identified by the path parameter, never from caller-supplied ownership claims.
+        /// Allow every existing authorized resource. Missing
+        /// and unauthorized resources receive NotAuthorizedOrNotFound. Existing item and delivery
+        /// API contracts are unchanged. Return every summary property with explicit null for an unknown value,
+        /// never N/A or an invented zero. This GET returns one summary; use the corresponding fulfillment LIST for a paginated collection. No resource history or date breakdown is returned.
+        /// 
+        /// </summary>
+        /// <param name="request">The request object containing the details to send. Required.</param>
+        /// <param name="retryConfiguration">The retry configuration that will be used by to send this request. Optional.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel this operation. Optional.</param>
+        /// <param name="completionOption">The completion option for this operation. Optional.</param>
+        /// <returns>A response object containing details about the completed operation</returns>
+        /// <example>Click <a href="https://docs.oracle.com/en-us/iaas/tools/dot-net-examples/latest/capacitymanagement/GetOccmDemandSignalDeliveryFulfillment.cs.html">here</a> to see an example of how to use GetOccmDemandSignalDeliveryFulfillment API.</example>
+        public async Task<GetOccmDemandSignalDeliveryFulfillmentResponse> GetOccmDemandSignalDeliveryFulfillment(GetOccmDemandSignalDeliveryFulfillmentRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
+        {
+            logger.Trace("Called getOccmDemandSignalDeliveryFulfillment");
+            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/occmDemandSignalDeliveryFulfillments/{occmDemandSignalDeliveryId}".Trim('/')));
+            HttpMethod method = new HttpMethod("GET");
+            HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
+            requestMessage.Headers.Add("Accept", "application/json");
+            GenericRetrier retryingClient = Retrier.GetPreferredRetrier(retryConfiguration, this.retryConfiguration);
+            HttpResponseMessage responseMessage;
+
+            try
+            {
+                Stopwatch stopWatch = new Stopwatch();
+                stopWatch.Start();
+                if (retryingClient != null)
+                {
+                    responseMessage = await retryingClient.MakeRetryingCall(this.restClient.HttpSend, requestMessage, completionOption, cancellationToken).ConfigureAwait(false);
+                }
+                else
+                {
+                    responseMessage = await this.restClient.HttpSend(requestMessage, completionOption: completionOption).ConfigureAwait(false);
+                }
+                stopWatch.Stop();
+                ApiDetails apiDetails = new ApiDetails
+                {
+                    ServiceName = "DemandSignal",
+                    OperationName = "GetOccmDemandSignalDeliveryFulfillment",
+                    RequestEndpoint = $"{method.Method} {requestMessage.RequestUri}",
+                    ApiReferenceLink = "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalDeliveryFulfillment/GetOccmDemandSignalDeliveryFulfillment",
+                    UserAgent = this.GetUserAgent()
+                };
+                this.restClient.CheckHttpResponseMessage(requestMessage, responseMessage, apiDetails);
+                logger.Debug($"Total Latency for this API call is: {stopWatch.ElapsedMilliseconds} ms");
+                return Converter.FromHttpResponseMessage<GetOccmDemandSignalDeliveryFulfillmentResponse>(responseMessage);
+            }
+            catch (OciException e)
+            {
+                logger.Error(e);
+                throw;
+            }
+            catch (Exception e)
+            {
+                logger.Error($"GetOccmDemandSignalDeliveryFulfillment failed with error: {e.Message}");
+                throw;
+            }
+        }
+
+        /// <summary>
         /// This is a GET API to get the details of a demand signal item resource representing the details of the resource demanded by you.
         /// 
         /// </summary>
@@ -468,6 +763,204 @@ namespace Oci.CapacitymanagementService
             catch (Exception e)
             {
                 logger.Error($"GetOccmDemandSignalItem failed with error: {e.Message}");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Get the aggregate fulfillment summary for this exact demand signal item version.
+        /// Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_READ. Resolve compartment and customer ownership
+        /// from the saved resource identified by the path parameter, never from caller-supplied ownership claims.
+        /// Allow every existing authorized resource. Missing
+        /// and unauthorized resources receive NotAuthorizedOrNotFound. Existing item and delivery
+        /// API contracts are unchanged. Return every summary property with explicit null for an unknown value,
+        /// never N/A or an invented zero. This GET returns one summary; use the corresponding fulfillment LIST for a paginated collection. No resource history or date breakdown is returned.
+        /// 
+        /// </summary>
+        /// <param name="request">The request object containing the details to send. Required.</param>
+        /// <param name="retryConfiguration">The retry configuration that will be used by to send this request. Optional.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel this operation. Optional.</param>
+        /// <param name="completionOption">The completion option for this operation. Optional.</param>
+        /// <returns>A response object containing details about the completed operation</returns>
+        /// <example>Click <a href="https://docs.oracle.com/en-us/iaas/tools/dot-net-examples/latest/capacitymanagement/GetOccmDemandSignalItemFulfillment.cs.html">here</a> to see an example of how to use GetOccmDemandSignalItemFulfillment API.</example>
+        public async Task<GetOccmDemandSignalItemFulfillmentResponse> GetOccmDemandSignalItemFulfillment(GetOccmDemandSignalItemFulfillmentRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
+        {
+            logger.Trace("Called getOccmDemandSignalItemFulfillment");
+            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/occmDemandSignalItemFulfillments/{occmDemandSignalItemId}".Trim('/')));
+            HttpMethod method = new HttpMethod("GET");
+            HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
+            requestMessage.Headers.Add("Accept", "application/json");
+            GenericRetrier retryingClient = Retrier.GetPreferredRetrier(retryConfiguration, this.retryConfiguration);
+            HttpResponseMessage responseMessage;
+
+            try
+            {
+                Stopwatch stopWatch = new Stopwatch();
+                stopWatch.Start();
+                if (retryingClient != null)
+                {
+                    responseMessage = await retryingClient.MakeRetryingCall(this.restClient.HttpSend, requestMessage, completionOption, cancellationToken).ConfigureAwait(false);
+                }
+                else
+                {
+                    responseMessage = await this.restClient.HttpSend(requestMessage, completionOption: completionOption).ConfigureAwait(false);
+                }
+                stopWatch.Stop();
+                ApiDetails apiDetails = new ApiDetails
+                {
+                    ServiceName = "DemandSignal",
+                    OperationName = "GetOccmDemandSignalItemFulfillment",
+                    RequestEndpoint = $"{method.Method} {requestMessage.RequestUri}",
+                    ApiReferenceLink = "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalItemFulfillment/GetOccmDemandSignalItemFulfillment",
+                    UserAgent = this.GetUserAgent()
+                };
+                this.restClient.CheckHttpResponseMessage(requestMessage, responseMessage, apiDetails);
+                logger.Debug($"Total Latency for this API call is: {stopWatch.ElapsedMilliseconds} ms");
+                return Converter.FromHttpResponseMessage<GetOccmDemandSignalItemFulfillmentResponse>(responseMessage);
+            }
+            catch (OciException e)
+            {
+                logger.Error(e);
+                throw;
+            }
+            catch (Exception e)
+            {
+                logger.Error($"GetOccmDemandSignalItemFulfillment failed with error: {e.Message}");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// This is a GET API which gets the detailed information about a specific demand signal notification configuration.
+        /// 
+        /// </summary>
+        /// <param name="request">The request object containing the details to send. Required.</param>
+        /// <param name="retryConfiguration">The retry configuration that will be used by to send this request. Optional.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel this operation. Optional.</param>
+        /// <param name="completionOption">The completion option for this operation. Optional.</param>
+        /// <returns>A response object containing details about the completed operation</returns>
+        /// <example>Click <a href="https://docs.oracle.com/en-us/iaas/tools/dot-net-examples/latest/capacitymanagement/GetOccmDemandSignalNotificationConf.cs.html">here</a> to see an example of how to use GetOccmDemandSignalNotificationConf API.</example>
+        public async Task<GetOccmDemandSignalNotificationConfResponse> GetOccmDemandSignalNotificationConf(GetOccmDemandSignalNotificationConfRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
+        {
+            logger.Trace("Called getOccmDemandSignalNotificationConf");
+            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/occmDemandSignalNotificationConfs/{occmDemandSignalNotificationConfId}".Trim('/')));
+            HttpMethod method = new HttpMethod("GET");
+            HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
+            requestMessage.Headers.Add("Accept", "application/json");
+            GenericRetrier retryingClient = Retrier.GetPreferredRetrier(retryConfiguration, this.retryConfiguration);
+            HttpResponseMessage responseMessage;
+
+            try
+            {
+                Stopwatch stopWatch = new Stopwatch();
+                stopWatch.Start();
+                if (retryingClient != null)
+                {
+                    responseMessage = await retryingClient.MakeRetryingCall(this.restClient.HttpSend, requestMessage, completionOption, cancellationToken).ConfigureAwait(false);
+                }
+                else
+                {
+                    responseMessage = await this.restClient.HttpSend(requestMessage, completionOption: completionOption).ConfigureAwait(false);
+                }
+                stopWatch.Stop();
+                ApiDetails apiDetails = new ApiDetails
+                {
+                    ServiceName = "DemandSignal",
+                    OperationName = "GetOccmDemandSignalNotificationConf",
+                    RequestEndpoint = $"{method.Method} {requestMessage.RequestUri}",
+                    ApiReferenceLink = "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalNotificationConf/GetOccmDemandSignalNotificationConf",
+                    UserAgent = this.GetUserAgent()
+                };
+                this.restClient.CheckHttpResponseMessage(requestMessage, responseMessage, apiDetails);
+                logger.Debug($"Total Latency for this API call is: {stopWatch.ElapsedMilliseconds} ms");
+                return Converter.FromHttpResponseMessage<GetOccmDemandSignalNotificationConfResponse>(responseMessage);
+            }
+            catch (OciException e)
+            {
+                logger.Error(e);
+                throw;
+            }
+            catch (Exception e)
+            {
+                logger.Error($"GetOccmDemandSignalNotificationConf failed with error: {e.Message}");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// List saved capacity movement instructions and their current progress. Supply compartmentId for collection
+        /// listing, or capacityMoveRequestId for an exact single-request lookup without requiring compartmentId.
+        /// Omitting both parameters returns MissingParameter. Other filters do not replace this scope requirement.
+        /// For collection listing, authorize CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT against the requested
+        /// compartment. For an ID-only lookup, resolve the persisted owning compartment internally and authorize the
+        /// same INSPECT permission there; this ownership lookup does not require the caller&#39;s DELIVERY_READ permission.
+        /// Return only the inspect-safe summary collection, not the full GET representation.
+        /// All supplied filters apply together against persisted customer ownership and saved demand/item relationships.
+        /// When compartmentId is supplied, a request from another compartment does not match. Query filters never grant
+        /// access. Unauthorized scopes receive NotAuthorizedOrNotFound. For ID-only
+        /// lookup, a missing request or unresolvable saved owner also returns NotAuthorizedOrNotFound. Within an authorized
+        /// scope, no matching request returns 200 with an empty items array.
+        /// Apply exact capacityMoveRequestId filtering before pagination, so the first page contains at most one summary
+        /// and has no opc-next-page token. Page tokens bind the complete filter set, including capacityMoveRequestId,
+        /// compartment scope and sort order; reject reuse with changed filters. Page tokens do not reserve capacity.
+        /// Each entry represents one movement request with request-wide quantities, even when the request is fulfilled
+        /// across multiple delivery schedules.
+        /// Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+        /// date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+        /// or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+        /// Apply all filters before pagination and bind each supplied bound to continuation tokens. Unknown values
+        /// do not match an explicit bound; omitting a range preserves the existing view and does not set a default window.
+        /// 
+        /// </summary>
+        /// <param name="request">The request object containing the details to send. Required.</param>
+        /// <param name="retryConfiguration">The retry configuration that will be used by to send this request. Optional.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel this operation. Optional.</param>
+        /// <param name="completionOption">The completion option for this operation. Optional.</param>
+        /// <returns>A response object containing details about the completed operation</returns>
+        /// <example>Click <a href="https://docs.oracle.com/en-us/iaas/tools/dot-net-examples/latest/capacitymanagement/ListOccmCapacityMoveRequests.cs.html">here</a> to see an example of how to use ListOccmCapacityMoveRequests API.</example>
+        public async Task<ListOccmCapacityMoveRequestsResponse> ListOccmCapacityMoveRequests(ListOccmCapacityMoveRequestsRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
+        {
+            logger.Trace("Called listOccmCapacityMoveRequests");
+            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/occmCapacityMoveRequests".Trim('/')));
+            HttpMethod method = new HttpMethod("GET");
+            HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
+            requestMessage.Headers.Add("Accept", "application/json");
+            GenericRetrier retryingClient = Retrier.GetPreferredRetrier(retryConfiguration, this.retryConfiguration);
+            HttpResponseMessage responseMessage;
+
+            try
+            {
+                Stopwatch stopWatch = new Stopwatch();
+                stopWatch.Start();
+                if (retryingClient != null)
+                {
+                    responseMessage = await retryingClient.MakeRetryingCall(this.restClient.HttpSend, requestMessage, completionOption, cancellationToken).ConfigureAwait(false);
+                }
+                else
+                {
+                    responseMessage = await this.restClient.HttpSend(requestMessage, completionOption: completionOption).ConfigureAwait(false);
+                }
+                stopWatch.Stop();
+                ApiDetails apiDetails = new ApiDetails
+                {
+                    ServiceName = "DemandSignal",
+                    OperationName = "ListOccmCapacityMoveRequests",
+                    RequestEndpoint = $"{method.Method} {requestMessage.RequestUri}",
+                    ApiReferenceLink = "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmCapacityMoveRequestCollection/ListOccmCapacityMoveRequests",
+                    UserAgent = this.GetUserAgent()
+                };
+                this.restClient.CheckHttpResponseMessage(requestMessage, responseMessage, apiDetails);
+                logger.Debug($"Total Latency for this API call is: {stopWatch.ElapsedMilliseconds} ms");
+                return Converter.FromHttpResponseMessage<ListOccmCapacityMoveRequestsResponse>(responseMessage);
+            }
+            catch (OciException e)
+            {
+                logger.Error(e);
+                throw;
+            }
+            catch (Exception e)
+            {
+                logger.Error($"ListOccmCapacityMoveRequests failed with error: {e.Message}");
                 throw;
             }
         }
@@ -587,6 +1080,338 @@ namespace Oci.CapacitymanagementService
         }
 
         /// <summary>
+        /// List one coherent current fulfillment summary per matching delivery. Supply compartmentId for
+        /// collection listing, or occmDemandSignalDeliveryId for an exact lookup without requiring compartmentId.
+        /// Omitting both returns MissingParameter; other filters do not replace this scope requirement.
+        /// For an ID-only lookup, resolve the persisted owning compartment internally and authorize
+        /// CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT there. This ownership lookup does not require
+        /// the caller&#39;s DELIVERY_READ permission and returns only an inspect-safe summary collection.
+        /// With no demand, item or delivery ID filter, include only resources from the latest demand signal versions.
+        /// Each supplied ID selects that exact saved version, including historical versions; never substitute an ID
+        /// from a newer version. All filters intersect the saved compartment, customer ownership and relationships.
+        /// Mismatched relationships do not match. An item filter selects all that item&#39;s deliveries; an exact delivery filter returns at most one row.
+        /// Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT.
+        /// Unauthorized scopes receive NotAuthorizedOrNotFound. An ID-only
+        /// lookup for a missing resource or unresolvable saved owner also returns NotAuthorizedOrNotFound.
+        /// When compartmentId is supplied, a resource from another compartment does not match.
+        /// Filters never grant access; an authorized scope with no matches returns 200 with an empty items array.
+        /// An exact delivery filter is applied before pagination and returns at most one summary without
+        /// an opc-next-page token. Continuation tokens bind the complete filter set, scope and sorting; reject
+        /// reuse with changed filters. Default to descending selected resource OCID order (demandSignalItemId for items,
+        /// demandSignalDeliveryId for deliveries). Each row
+        /// is coherent, but pages are not a frozen historical snapshot. Unknown status matches no explicit status
+        /// filter; omitting the filter includes it. Return unknown optional facts as JSON null and known empty
+        /// systemTags as {}. Quantities, attribution and status follow the corresponding exact-version GET.
+        /// Delivery quantities are informational; customers request movement only against an item.
+        /// For resource-ID sorting, each request examines at most 1000 candidates after the cursor
+        /// and stops when the requested limit is reached. A filtered ID-sorted page may contain fewer
+        /// results, including zero, and still include opc-next-page. Continue until that header is absent.
+        /// Quantity sorting calculates and sorts the complete matching result on every request, then
+        /// applies offset pagination. Unknown quantities sort last in both directions; equal quantities
+        /// use resource OCID ascending. This can increase latency for large collections. Pages reflect
+        /// current data rather than a frozen snapshot, so changing quantities may shift rows between pages.
+        /// Tokens bind the filters, sort field and direction; ID and quantity cursors are not interchangeable.
+        /// Optional ociCommittedDateFrom and ociCommittedDateTo select an inclusive YYYY-MM-DD range
+        /// against the latest saved commitment date; timestamps use their UTC calendar date. Either
+        /// bound may be supplied alone. Reject invalid dates or a from bound after the to bound.
+        /// Item lists match if any nondeleted delivery falls within the complete range, without
+        /// narrowing the item&#39;s returned quantities. Delivery lists match the selected delivery only.
+        /// Missing or invalid saved dates do not match an active date filter. Date bounds also bind
+        /// continuation tokens and intersect all existing filters.
+        /// 
+        /// </summary>
+        /// <param name="request">The request object containing the details to send. Required.</param>
+        /// <param name="retryConfiguration">The retry configuration that will be used by to send this request. Optional.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel this operation. Optional.</param>
+        /// <param name="completionOption">The completion option for this operation. Optional.</param>
+        /// <returns>A response object containing details about the completed operation</returns>
+        /// <example>Click <a href="https://docs.oracle.com/en-us/iaas/tools/dot-net-examples/latest/capacitymanagement/ListOccmDemandSignalDeliveryFulfillments.cs.html">here</a> to see an example of how to use ListOccmDemandSignalDeliveryFulfillments API.</example>
+        public async Task<ListOccmDemandSignalDeliveryFulfillmentsResponse> ListOccmDemandSignalDeliveryFulfillments(ListOccmDemandSignalDeliveryFulfillmentsRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
+        {
+            logger.Trace("Called listOccmDemandSignalDeliveryFulfillments");
+            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/occmDemandSignalDeliveryFulfillments".Trim('/')));
+            HttpMethod method = new HttpMethod("GET");
+            HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
+            requestMessage.Headers.Add("Accept", "application/json");
+            GenericRetrier retryingClient = Retrier.GetPreferredRetrier(retryConfiguration, this.retryConfiguration);
+            HttpResponseMessage responseMessage;
+
+            try
+            {
+                Stopwatch stopWatch = new Stopwatch();
+                stopWatch.Start();
+                if (retryingClient != null)
+                {
+                    responseMessage = await retryingClient.MakeRetryingCall(this.restClient.HttpSend, requestMessage, completionOption, cancellationToken).ConfigureAwait(false);
+                }
+                else
+                {
+                    responseMessage = await this.restClient.HttpSend(requestMessage, completionOption: completionOption).ConfigureAwait(false);
+                }
+                stopWatch.Stop();
+                ApiDetails apiDetails = new ApiDetails
+                {
+                    ServiceName = "DemandSignal",
+                    OperationName = "ListOccmDemandSignalDeliveryFulfillments",
+                    RequestEndpoint = $"{method.Method} {requestMessage.RequestUri}",
+                    ApiReferenceLink = "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalDeliveryFulfillmentCollection/ListOccmDemandSignalDeliveryFulfillments",
+                    UserAgent = this.GetUserAgent()
+                };
+                this.restClient.CheckHttpResponseMessage(requestMessage, responseMessage, apiDetails);
+                logger.Debug($"Total Latency for this API call is: {stopWatch.ElapsedMilliseconds} ms");
+                return Converter.FromHttpResponseMessage<ListOccmDemandSignalDeliveryFulfillmentsResponse>(responseMessage);
+            }
+            catch (OciException e)
+            {
+                logger.Error(e);
+                throw;
+            }
+            catch (Exception e)
+            {
+                logger.Error($"ListOccmDemandSignalDeliveryFulfillments failed with error: {e.Message}");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// List physical holding entries with positive holdingQuantity, including expired entries that still
+        /// contain capacity. Pending and requestable balances are provided by fulfillment; customers request
+        /// movement against an item, not a holding entry.
+        /// Read current allocation quantity, physical arrival, source location, reported update time and stored
+        /// expiry from OCCM_PARTNER_ALLOCATION. Read commitment from the associated saved Kiev delivery
+        /// timeDelivered. Derive expiryIntervalInDays as complete elapsed days between the later of arrival
+        /// and commitment and the stored expiry, discarding partial days; missing inputs produce null.
+        /// Return stored expiry directly without applying a 30/45-day formula.
+        /// compartmentId is required. With no item or delivery filter, return all matching entries in that
+        /// compartment. An item filter includes entries across that item&#39;s deliveries; a delivery filter
+        /// selects entries for that delivery. Supplied demand, item and delivery filters all apply together
+        /// to the saved relationships and never grant access. Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT
+        /// and enforce saved customer ownership and server-controlled feature entitlement. Never-enabled
+        /// customer groups receive NotAuthorizedOrNotFound.
+        /// All scopes use the same paginated response. Bind continuation tokens to the authorized scope,
+        /// filters and sort order; tokens do not reserve capacity. Default to timeExpires ASC (earliest expiration first), with
+        /// unknown sort values last and an internal stable tie-breaker. Return unknown optional facts as JSON null.
+        /// Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+        /// date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+        /// or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+        /// Apply all filters before pagination and bind each supplied bound to continuation tokens. Missing physical availability returns 500; unknown optional expiry does not match an explicit bound; omitting a range preserves the existing view and does not set a default window.
+        /// 
+        /// </summary>
+        /// <param name="request">The request object containing the details to send. Required.</param>
+        /// <param name="retryConfiguration">The retry configuration that will be used by to send this request. Optional.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel this operation. Optional.</param>
+        /// <param name="completionOption">The completion option for this operation. Optional.</param>
+        /// <returns>A response object containing details about the completed operation</returns>
+        /// <example>Click <a href="https://docs.oracle.com/en-us/iaas/tools/dot-net-examples/latest/capacitymanagement/ListOccmDemandSignalDeliveryHoldingAvailabilities.cs.html">here</a> to see an example of how to use ListOccmDemandSignalDeliveryHoldingAvailabilities API.</example>
+        public async Task<ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse> ListOccmDemandSignalDeliveryHoldingAvailabilities(ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
+        {
+            logger.Trace("Called listOccmDemandSignalDeliveryHoldingAvailabilities");
+            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/occmDemandSignalDeliveryHoldingAvailabilities".Trim('/')));
+            HttpMethod method = new HttpMethod("GET");
+            HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
+            requestMessage.Headers.Add("Accept", "application/json");
+            GenericRetrier retryingClient = Retrier.GetPreferredRetrier(retryConfiguration, this.retryConfiguration);
+            HttpResponseMessage responseMessage;
+
+            try
+            {
+                Stopwatch stopWatch = new Stopwatch();
+                stopWatch.Start();
+                if (retryingClient != null)
+                {
+                    responseMessage = await retryingClient.MakeRetryingCall(this.restClient.HttpSend, requestMessage, completionOption, cancellationToken).ConfigureAwait(false);
+                }
+                else
+                {
+                    responseMessage = await this.restClient.HttpSend(requestMessage, completionOption: completionOption).ConfigureAwait(false);
+                }
+                stopWatch.Stop();
+                ApiDetails apiDetails = new ApiDetails
+                {
+                    ServiceName = "DemandSignal",
+                    OperationName = "ListOccmDemandSignalDeliveryHoldingAvailabilities",
+                    RequestEndpoint = $"{method.Method} {requestMessage.RequestUri}",
+                    ApiReferenceLink = "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalDeliveryHoldingAvailabilityCollection/ListOccmDemandSignalDeliveryHoldingAvailabilities",
+                    UserAgent = this.GetUserAgent()
+                };
+                this.restClient.CheckHttpResponseMessage(requestMessage, responseMessage, apiDetails);
+                logger.Debug($"Total Latency for this API call is: {stopWatch.ElapsedMilliseconds} ms");
+                return Converter.FromHttpResponseMessage<ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse>(responseMessage);
+            }
+            catch (OciException e)
+            {
+                logger.Error(e);
+                throw;
+            }
+            catch (Exception e)
+            {
+                logger.Error($"ListOccmDemandSignalDeliveryHoldingAvailabilities failed with error: {e.Message}");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// List one historical entry per resource in each confirmed supply event. Resource IDs may repeat across events. Resource-specific details are returned in
+        /// resourceProperties; its keys vary by resource type and are not filterable. Returned resource and location
+        /// details are inspect-safe customer summaries. Filter by demand signal, item, delivery, movement request, region or availability
+        /// domain; all supplied filters apply together against saved ownership and attribution. Results are restricted to
+        /// persisted customer ownership. Query filters never grant access. Never-enabled customer groups receive
+        /// NotAuthorizedOrNotFound. Page tokens bind the query scope and sort order and do not reserve capacity.
+        /// Sort by actual timeSupplied, defaulting to DESC; equal values use a stable internal record tie-breaker.
+        /// Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+        /// date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+        /// or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+        /// Apply all filters before pagination and bind each supplied bound to continuation tokens. Missing saved supply times return 500; omitting a range preserves the existing view and does not set a default window.
+        /// 
+        /// </summary>
+        /// <param name="request">The request object containing the details to send. Required.</param>
+        /// <param name="retryConfiguration">The retry configuration that will be used by to send this request. Optional.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel this operation. Optional.</param>
+        /// <param name="completionOption">The completion option for this operation. Optional.</param>
+        /// <returns>A response object containing details about the completed operation</returns>
+        /// <example>Click <a href="https://docs.oracle.com/en-us/iaas/tools/dot-net-examples/latest/capacitymanagement/ListOccmDemandSignalDeliveryResources.cs.html">here</a> to see an example of how to use ListOccmDemandSignalDeliveryResources API.</example>
+        public async Task<ListOccmDemandSignalDeliveryResourcesResponse> ListOccmDemandSignalDeliveryResources(ListOccmDemandSignalDeliveryResourcesRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
+        {
+            logger.Trace("Called listOccmDemandSignalDeliveryResources");
+            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/occmDemandSignalDeliveryResources".Trim('/')));
+            HttpMethod method = new HttpMethod("GET");
+            HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
+            requestMessage.Headers.Add("Accept", "application/json");
+            GenericRetrier retryingClient = Retrier.GetPreferredRetrier(retryConfiguration, this.retryConfiguration);
+            HttpResponseMessage responseMessage;
+
+            try
+            {
+                Stopwatch stopWatch = new Stopwatch();
+                stopWatch.Start();
+                if (retryingClient != null)
+                {
+                    responseMessage = await retryingClient.MakeRetryingCall(this.restClient.HttpSend, requestMessage, completionOption, cancellationToken).ConfigureAwait(false);
+                }
+                else
+                {
+                    responseMessage = await this.restClient.HttpSend(requestMessage, completionOption: completionOption).ConfigureAwait(false);
+                }
+                stopWatch.Stop();
+                ApiDetails apiDetails = new ApiDetails
+                {
+                    ServiceName = "DemandSignal",
+                    OperationName = "ListOccmDemandSignalDeliveryResources",
+                    RequestEndpoint = $"{method.Method} {requestMessage.RequestUri}",
+                    ApiReferenceLink = "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalDeliveryResourceCollection/ListOccmDemandSignalDeliveryResources",
+                    UserAgent = this.GetUserAgent()
+                };
+                this.restClient.CheckHttpResponseMessage(requestMessage, responseMessage, apiDetails);
+                logger.Debug($"Total Latency for this API call is: {stopWatch.ElapsedMilliseconds} ms");
+                return Converter.FromHttpResponseMessage<ListOccmDemandSignalDeliveryResourcesResponse>(responseMessage);
+            }
+            catch (OciException e)
+            {
+                logger.Error(e);
+                throw;
+            }
+            catch (Exception e)
+            {
+                logger.Error($"ListOccmDemandSignalDeliveryResources failed with error: {e.Message}");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// List one coherent current fulfillment summary per matching item. Supply compartmentId for
+        /// collection listing, or occmDemandSignalItemId for an exact lookup without requiring compartmentId.
+        /// Omitting both returns MissingParameter; other filters do not replace this scope requirement.
+        /// For an ID-only lookup, resolve the persisted owning compartment internally and authorize
+        /// CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT there. This ownership lookup does not require
+        /// the caller&#39;s DELIVERY_READ permission and returns only an inspect-safe summary collection.
+        /// With no demand, item or delivery ID filter, include only resources from the latest demand signal versions.
+        /// Each supplied ID selects that exact saved version, including historical versions; never substitute an ID
+        /// from a newer version. All filters intersect the saved compartment, customer ownership and relationships.
+        /// Mismatched relationships do not match. An exact item filter returns at most one row.
+        /// Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT.
+        /// Unauthorized scopes receive NotAuthorizedOrNotFound. An ID-only
+        /// lookup for a missing resource or unresolvable saved owner also returns NotAuthorizedOrNotFound.
+        /// When compartmentId is supplied, a resource from another compartment does not match.
+        /// Filters never grant access; an authorized scope with no matches returns 200 with an empty items array.
+        /// An exact item filter is applied before pagination and returns at most one summary without
+        /// an opc-next-page token. Continuation tokens bind the complete filter set, scope and sorting; reject
+        /// reuse with changed filters. Default to descending selected resource OCID order (demandSignalItemId for items,
+        /// demandSignalDeliveryId for deliveries). Each row
+        /// is coherent, but pages are not a frozen historical snapshot. Unknown status matches no explicit status
+        /// filter; omitting the filter includes it. Return unknown optional facts as JSON null and known empty
+        /// systemTags as {}. Quantities, attribution and status follow the corresponding exact-version GET.
+        /// Delivery quantities are informational; customers request movement only against an item.
+        /// For resource-ID sorting, each request examines at most 1000 candidates after the cursor
+        /// and stops when the requested limit is reached. A filtered ID-sorted page may contain fewer
+        /// results, including zero, and still include opc-next-page. Continue until that header is absent.
+        /// Quantity sorting calculates and sorts the complete matching result on every request, then
+        /// applies offset pagination. Unknown quantities sort last in both directions; equal quantities
+        /// use resource OCID ascending. This can increase latency for large collections. Pages reflect
+        /// current data rather than a frozen snapshot, so changing quantities may shift rows between pages.
+        /// Tokens bind the filters, sort field and direction; ID and quantity cursors are not interchangeable.
+        /// Optional ociCommittedDateFrom and ociCommittedDateTo select an inclusive YYYY-MM-DD range
+        /// against the latest saved commitment date; timestamps use their UTC calendar date. Either
+        /// bound may be supplied alone. Reject invalid dates or a from bound after the to bound.
+        /// Item lists match if any nondeleted delivery falls within the complete range, without
+        /// narrowing the item&#39;s returned quantities. Delivery lists match the selected delivery only.
+        /// Missing or invalid saved dates do not match an active date filter. Date bounds also bind
+        /// continuation tokens and intersect all existing filters.
+        /// 
+        /// </summary>
+        /// <param name="request">The request object containing the details to send. Required.</param>
+        /// <param name="retryConfiguration">The retry configuration that will be used by to send this request. Optional.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel this operation. Optional.</param>
+        /// <param name="completionOption">The completion option for this operation. Optional.</param>
+        /// <returns>A response object containing details about the completed operation</returns>
+        /// <example>Click <a href="https://docs.oracle.com/en-us/iaas/tools/dot-net-examples/latest/capacitymanagement/ListOccmDemandSignalItemFulfillments.cs.html">here</a> to see an example of how to use ListOccmDemandSignalItemFulfillments API.</example>
+        public async Task<ListOccmDemandSignalItemFulfillmentsResponse> ListOccmDemandSignalItemFulfillments(ListOccmDemandSignalItemFulfillmentsRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
+        {
+            logger.Trace("Called listOccmDemandSignalItemFulfillments");
+            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/occmDemandSignalItemFulfillments".Trim('/')));
+            HttpMethod method = new HttpMethod("GET");
+            HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
+            requestMessage.Headers.Add("Accept", "application/json");
+            GenericRetrier retryingClient = Retrier.GetPreferredRetrier(retryConfiguration, this.retryConfiguration);
+            HttpResponseMessage responseMessage;
+
+            try
+            {
+                Stopwatch stopWatch = new Stopwatch();
+                stopWatch.Start();
+                if (retryingClient != null)
+                {
+                    responseMessage = await retryingClient.MakeRetryingCall(this.restClient.HttpSend, requestMessage, completionOption, cancellationToken).ConfigureAwait(false);
+                }
+                else
+                {
+                    responseMessage = await this.restClient.HttpSend(requestMessage, completionOption: completionOption).ConfigureAwait(false);
+                }
+                stopWatch.Stop();
+                ApiDetails apiDetails = new ApiDetails
+                {
+                    ServiceName = "DemandSignal",
+                    OperationName = "ListOccmDemandSignalItemFulfillments",
+                    RequestEndpoint = $"{method.Method} {requestMessage.RequestUri}",
+                    ApiReferenceLink = "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalItemFulfillmentCollection/ListOccmDemandSignalItemFulfillments",
+                    UserAgent = this.GetUserAgent()
+                };
+                this.restClient.CheckHttpResponseMessage(requestMessage, responseMessage, apiDetails);
+                logger.Debug($"Total Latency for this API call is: {stopWatch.ElapsedMilliseconds} ms");
+                return Converter.FromHttpResponseMessage<ListOccmDemandSignalItemFulfillmentsResponse>(responseMessage);
+            }
+            catch (OciException e)
+            {
+                logger.Error(e);
+                throw;
+            }
+            catch (Exception e)
+            {
+                logger.Error($"ListOccmDemandSignalItemFulfillments failed with error: {e.Message}");
+                throw;
+            }
+        }
+
+        /// <summary>
         /// This API will list the detailed information about the resources demanded as part of the demand signal.
         /// 
         /// </summary>
@@ -644,6 +1469,70 @@ namespace Oci.CapacitymanagementService
         }
 
         /// <summary>
+        /// Lists notification configurations in the required owning compartment or tenancy, compartmentId.
+        /// Authorize INSPECT against compartmentId and return only configurations with that saved ownership.
+        /// Other filters, including topicId, intersect with this scope and do not grant access.
+        /// topicCompartmentId is the destination topic&#39;s compartment, not the configuration&#39;s ownership scope.
+        /// Configurations have no user-assigned name or displayName, so name-based filtering is not exposed.
+        /// Use the topicId filter to select configurations within the required owning compartment.
+        /// notificationType describes the events the configuration publishes.
+        /// Apply filters before pagination and bind continuation tokens to compartmentId and all supplied filters.
+        /// 
+        /// </summary>
+        /// <param name="request">The request object containing the details to send. Required.</param>
+        /// <param name="retryConfiguration">The retry configuration that will be used by to send this request. Optional.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel this operation. Optional.</param>
+        /// <param name="completionOption">The completion option for this operation. Optional.</param>
+        /// <returns>A response object containing details about the completed operation</returns>
+        /// <example>Click <a href="https://docs.oracle.com/en-us/iaas/tools/dot-net-examples/latest/capacitymanagement/ListOccmDemandSignalNotificationConfs.cs.html">here</a> to see an example of how to use ListOccmDemandSignalNotificationConfs API.</example>
+        public async Task<ListOccmDemandSignalNotificationConfsResponse> ListOccmDemandSignalNotificationConfs(ListOccmDemandSignalNotificationConfsRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
+        {
+            logger.Trace("Called listOccmDemandSignalNotificationConfs");
+            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/occmDemandSignalNotificationConfs".Trim('/')));
+            HttpMethod method = new HttpMethod("GET");
+            HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
+            requestMessage.Headers.Add("Accept", "application/json");
+            GenericRetrier retryingClient = Retrier.GetPreferredRetrier(retryConfiguration, this.retryConfiguration);
+            HttpResponseMessage responseMessage;
+
+            try
+            {
+                Stopwatch stopWatch = new Stopwatch();
+                stopWatch.Start();
+                if (retryingClient != null)
+                {
+                    responseMessage = await retryingClient.MakeRetryingCall(this.restClient.HttpSend, requestMessage, completionOption, cancellationToken).ConfigureAwait(false);
+                }
+                else
+                {
+                    responseMessage = await this.restClient.HttpSend(requestMessage, completionOption: completionOption).ConfigureAwait(false);
+                }
+                stopWatch.Stop();
+                ApiDetails apiDetails = new ApiDetails
+                {
+                    ServiceName = "DemandSignal",
+                    OperationName = "ListOccmDemandSignalNotificationConfs",
+                    RequestEndpoint = $"{method.Method} {requestMessage.RequestUri}",
+                    ApiReferenceLink = "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalNotificationConf/ListOccmDemandSignalNotificationConfs",
+                    UserAgent = this.GetUserAgent()
+                };
+                this.restClient.CheckHttpResponseMessage(requestMessage, responseMessage, apiDetails);
+                logger.Debug($"Total Latency for this API call is: {stopWatch.ElapsedMilliseconds} ms");
+                return Converter.FromHttpResponseMessage<ListOccmDemandSignalNotificationConfsResponse>(responseMessage);
+            }
+            catch (OciException e)
+            {
+                logger.Error(e);
+                throw;
+            }
+            catch (Exception e)
+            {
+                logger.Error($"ListOccmDemandSignalNotificationConfs failed with error: {e.Message}");
+                throw;
+            }
+        }
+
+        /// <summary>
         /// This GET call is used to list all demand signals within the compartment passed as a query parameter.
         /// 
         /// </summary>
@@ -696,6 +1585,125 @@ namespace Oci.CapacitymanagementService
             catch (Exception e)
             {
                 logger.Error($"ListOccmDemandSignals failed with error: {e.Message}");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Synchronously create a durable movement instruction for a positive quantity against one existing demand signal item. Atomically persist the immutable instruction, protected claim and recoverable dispatch intent before returning 201. Reconstruct the original creation response from immutable saved facts for equivalent retries. The instruction is fully created and immediately readable through GetOccmCapacityMoveRequest when the response is returned. Return its complete resource representation and absolute resource URI in Location and Content-Location. Creation does not wait for partner acceptance or physical movement, which are subsequent business lifecycle transitions. Use the handover SLA defined in the existing allocation tables. Track business progress using capacityMoveRequestId and the instruction GET API. At admission, recompute the authoritative item-level requestableQuantity using current eligibility, expiry and every saved outstanding claim, including claims awaiting CCMS attribution. Check requestedQuantity against that value and protect it in the same transaction as instruction creation. Raw holdingQuantity totals and only the known delivery requestable totals are not admission limits. Reject excessive requests in full without creating a request or clipping quantity. Saving the claim immediately contributes to the item&#39;s pendingSupplyQuantity and reduces its requestableQuantity, before partner acceptance. Other unclaimed item capacity remains requestable. Same-token equivalent retries return the original 201 response, resource representation, resource URI, ETag, ID and creation time; changed instructions conflict. Echo the current opc-request-id for each attempt. Never release protection on timeout or uncertain outcomes. Persisted ownership and the operation&#39;s authorization are required. Return every response field, using JSON null for unknown optional values. The client cannot choose schedules, PORs, destination overrides or dates.
+        /// </summary>
+        /// <param name="request">The request object containing the details to send. Required.</param>
+        /// <param name="retryConfiguration">The retry configuration that will be used by to send this request. Optional.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel this operation. Optional.</param>
+        /// <param name="completionOption">The completion option for this operation. Optional.</param>
+        /// <returns>A response object containing details about the completed operation</returns>
+        /// <example>Click <a href="https://docs.oracle.com/en-us/iaas/tools/dot-net-examples/latest/capacitymanagement/RequestOccmCapacityMove.cs.html">here</a> to see an example of how to use RequestOccmCapacityMove API.</example>
+        public async Task<RequestOccmCapacityMoveResponse> RequestOccmCapacityMove(RequestOccmCapacityMoveRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
+        {
+            logger.Trace("Called requestOccmCapacityMove");
+            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/occmDemandSignalItems/{occmDemandSignalItemId}/actions/requestCapacityMove".Trim('/')));
+            HttpMethod method = new HttpMethod("POST");
+            HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
+            requestMessage.Headers.Add("Accept", "application/json");
+            GenericRetrier retryingClient = Retrier.GetPreferredRetrier(retryConfiguration, this.retryConfiguration);
+            HttpResponseMessage responseMessage;
+
+            try
+            {
+                Stopwatch stopWatch = new Stopwatch();
+                stopWatch.Start();
+                if (retryingClient != null)
+                {
+                    responseMessage = await retryingClient.MakeRetryingCall(this.restClient.HttpSend, requestMessage, completionOption, cancellationToken).ConfigureAwait(false);
+                }
+                else
+                {
+                    responseMessage = await this.restClient.HttpSend(requestMessage, completionOption: completionOption).ConfigureAwait(false);
+                }
+                stopWatch.Stop();
+                ApiDetails apiDetails = new ApiDetails
+                {
+                    ServiceName = "DemandSignal",
+                    OperationName = "RequestOccmCapacityMove",
+                    RequestEndpoint = $"{method.Method} {requestMessage.RequestUri}",
+                    ApiReferenceLink = "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmCapacityMoveRequest/RequestOccmCapacityMove",
+                    UserAgent = this.GetUserAgent()
+                };
+                this.restClient.CheckHttpResponseMessage(requestMessage, responseMessage, apiDetails);
+                logger.Debug($"Total Latency for this API call is: {stopWatch.ElapsedMilliseconds} ms");
+                return Converter.FromHttpResponseMessage<RequestOccmCapacityMoveResponse>(responseMessage);
+            }
+            catch (OciException e)
+            {
+                logger.Error(e);
+                throw;
+            }
+            catch (Exception e)
+            {
+                logger.Error($"RequestOccmCapacityMove failed with error: {e.Message}");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Sends a test notification to the destination topic saved in the specified notification configuration.
+        /// Requires CONTROL_CENTER_DEMAND_SIGNAL_NOTIFICATION_CONF_READ in the configuration&#39;s saved compartmentId.
+        /// Reads the saved configuration without modifying it; sending a test notification does not require UPDATE permission.
+        /// Resolve ownership internally and check READ against that saved owner.
+        /// Derive the target-tenancyId header from the same saved owner. Request-supplied compartment or topic values
+        /// do not change the authorization scope. A missing configuration or unresolvable owner returns NotAuthorizedOrNotFound.
+        /// Publishing to the configured ONS topic is a downstream service operation, not a cross-tenancy grant to the caller.
+        /// 
+        /// </summary>
+        /// <param name="request">The request object containing the details to send. Required.</param>
+        /// <param name="retryConfiguration">The retry configuration that will be used by to send this request. Optional.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel this operation. Optional.</param>
+        /// <param name="completionOption">The completion option for this operation. Optional.</param>
+        /// <returns>A response object containing details about the completed operation</returns>
+        /// <example>Click <a href="https://docs.oracle.com/en-us/iaas/tools/dot-net-examples/latest/capacitymanagement/SendTestNotification.cs.html">here</a> to see an example of how to use SendTestNotification API.</example>
+        public async Task<SendTestNotificationResponse> SendTestNotification(SendTestNotificationRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
+        {
+            logger.Trace("Called sendTestNotification");
+            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/occmDemandSignalNotificationConfs/actions/sendTestNotification".Trim('/')));
+            HttpMethod method = new HttpMethod("POST");
+            HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
+            requestMessage.Headers.Add("Accept", "application/json");
+            GenericRetrier retryingClient = Retrier.GetPreferredRetrier(retryConfiguration, this.retryConfiguration);
+            HttpResponseMessage responseMessage;
+
+            try
+            {
+                Stopwatch stopWatch = new Stopwatch();
+                stopWatch.Start();
+                if (retryingClient != null)
+                {
+                    responseMessage = await retryingClient.MakeRetryingCall(this.restClient.HttpSend, requestMessage, completionOption, cancellationToken).ConfigureAwait(false);
+                }
+                else
+                {
+                    responseMessage = await this.restClient.HttpSend(requestMessage, completionOption: completionOption).ConfigureAwait(false);
+                }
+                stopWatch.Stop();
+                ApiDetails apiDetails = new ApiDetails
+                {
+                    ServiceName = "DemandSignal",
+                    OperationName = "SendTestNotification",
+                    RequestEndpoint = $"{method.Method} {requestMessage.RequestUri}",
+                    ApiReferenceLink = "https://docs.oracle.com/iaas/api/#/en/occm/20231107/TestNotification/SendTestNotification",
+                    UserAgent = this.GetUserAgent()
+                };
+                this.restClient.CheckHttpResponseMessage(requestMessage, responseMessage, apiDetails);
+                logger.Debug($"Total Latency for this API call is: {stopWatch.ElapsedMilliseconds} ms");
+                return Converter.FromHttpResponseMessage<SendTestNotificationResponse>(responseMessage);
+            }
+            catch (OciException e)
+            {
+                logger.Error(e);
+                throw;
+            }
+            catch (Exception e)
+            {
+                logger.Error($"SendTestNotification failed with error: {e.Message}");
                 throw;
             }
         }
@@ -810,6 +1818,65 @@ namespace Oci.CapacitymanagementService
             catch (Exception e)
             {
                 logger.Error($"UpdateOccmDemandSignalItem failed with error: {e.Message}");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// This is a PUT API which shall be used to update the metadata of the demand signal notification configuration.
+        /// Authorize against the saved compartmentId. The owning compartment or tenancy is immutable.
+        /// Updating the destination topic does not change ownership.
+        /// 
+        /// </summary>
+        /// <param name="request">The request object containing the details to send. Required.</param>
+        /// <param name="retryConfiguration">The retry configuration that will be used by to send this request. Optional.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel this operation. Optional.</param>
+        /// <param name="completionOption">The completion option for this operation. Optional.</param>
+        /// <returns>A response object containing details about the completed operation</returns>
+        /// <example>Click <a href="https://docs.oracle.com/en-us/iaas/tools/dot-net-examples/latest/capacitymanagement/UpdateOccmDemandSignalNotificationConf.cs.html">here</a> to see an example of how to use UpdateOccmDemandSignalNotificationConf API.</example>
+        public async Task<UpdateOccmDemandSignalNotificationConfResponse> UpdateOccmDemandSignalNotificationConf(UpdateOccmDemandSignalNotificationConfRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
+        {
+            logger.Trace("Called updateOccmDemandSignalNotificationConf");
+            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/occmDemandSignalNotificationConfs/{occmDemandSignalNotificationConfId}".Trim('/')));
+            HttpMethod method = new HttpMethod("PUT");
+            HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
+            requestMessage.Headers.Add("Accept", "application/json");
+            GenericRetrier retryingClient = Retrier.GetPreferredRetrier(retryConfiguration, this.retryConfiguration);
+            HttpResponseMessage responseMessage;
+
+            try
+            {
+                Stopwatch stopWatch = new Stopwatch();
+                stopWatch.Start();
+                if (retryingClient != null)
+                {
+                    responseMessage = await retryingClient.MakeRetryingCall(this.restClient.HttpSend, requestMessage, completionOption, cancellationToken).ConfigureAwait(false);
+                }
+                else
+                {
+                    responseMessage = await this.restClient.HttpSend(requestMessage, completionOption: completionOption).ConfigureAwait(false);
+                }
+                stopWatch.Stop();
+                ApiDetails apiDetails = new ApiDetails
+                {
+                    ServiceName = "DemandSignal",
+                    OperationName = "UpdateOccmDemandSignalNotificationConf",
+                    RequestEndpoint = $"{method.Method} {requestMessage.RequestUri}",
+                    ApiReferenceLink = "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalNotificationConf/UpdateOccmDemandSignalNotificationConf",
+                    UserAgent = this.GetUserAgent()
+                };
+                this.restClient.CheckHttpResponseMessage(requestMessage, responseMessage, apiDetails);
+                logger.Debug($"Total Latency for this API call is: {stopWatch.ElapsedMilliseconds} ms");
+                return Converter.FromHttpResponseMessage<UpdateOccmDemandSignalNotificationConfResponse>(responseMessage);
+            }
+            catch (OciException e)
+            {
+                logger.Error(e);
+                throw;
+            }
+            catch (Exception e)
+            {
+                logger.Error($"UpdateOccmDemandSignalNotificationConf failed with error: {e.Message}");
                 throw;
             }
         }

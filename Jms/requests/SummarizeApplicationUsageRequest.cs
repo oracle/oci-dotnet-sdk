@@ -152,5 +152,13 @@ namespace Oci.JmsService.Requests
         /// </value>
         [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Query, "libraryKey")]
         public string LibraryKey { get; set; }
+        
+        /// <value>
+        /// Filter results with labels containing the given value.
+        /// Multiple values are OR-ed.
+        /// 
+        /// </value>
+        [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Query, "labelsContains", Oci.Common.Http.CollectionFormatType.Multi)]
+        public System.Collections.Generic.List<string> LabelsContains { get; set; }
     }
 }

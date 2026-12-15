@@ -32,6 +32,33 @@ namespace Oci.CapacitymanagementService
         /// <param name="request">Request to send.</param>
         /// <param name="targetStates">Desired resource states. If multiple states are provided then the waiter will return once the resource reaches any of the provided states</param>
         /// <returns>a new Oci.common.Waiter instance</returns>
+        public Waiter<GetOccmCapacityMoveRequestRequest, GetOccmCapacityMoveRequestResponse> ForOccmCapacityMoveRequest(GetOccmCapacityMoveRequestRequest request, params OccmCapacityMoveRequest.LifecycleStateEnum[] targetStates)
+        {
+            return this.ForOccmCapacityMoveRequest(request, WaiterConfiguration.DefaultWaiterConfiguration, targetStates);
+        }
+
+        /// <summary>
+        /// Creates a waiter using the provided configuration.
+        /// </summary>
+        /// <param name="request">Request to send.</param>
+        /// <param name="config">Wait Configuration</param>
+        /// <param name="targetStates">Desired resource states. If multiple states are provided then the waiter will return once the resource reaches any of the provided states</param>
+        /// <returns>a new Oci.common.Waiter instance</returns>
+        public Waiter<GetOccmCapacityMoveRequestRequest, GetOccmCapacityMoveRequestResponse> ForOccmCapacityMoveRequest(GetOccmCapacityMoveRequestRequest request, WaiterConfiguration config, params OccmCapacityMoveRequest.LifecycleStateEnum[] targetStates)
+        {
+            var agent = new WaiterAgent<GetOccmCapacityMoveRequestRequest, GetOccmCapacityMoveRequestResponse>(
+                request,
+                request => client.GetOccmCapacityMoveRequest(request),
+                response => targetStates.Contains(response.OccmCapacityMoveRequest.LifecycleState.Value)
+            );
+            return new Waiter<GetOccmCapacityMoveRequestRequest, GetOccmCapacityMoveRequestResponse>(config, agent);
+        }
+        /// <summary>
+        /// Creates a waiter using default wait configuration.
+        /// </summary>
+        /// <param name="request">Request to send.</param>
+        /// <param name="targetStates">Desired resource states. If multiple states are provided then the waiter will return once the resource reaches any of the provided states</param>
+        /// <returns>a new Oci.common.Waiter instance</returns>
         public Waiter<GetOccmDemandSignalRequest, GetOccmDemandSignalResponse> ForOccmDemandSignal(GetOccmDemandSignalRequest request, params OccmDemandSignal.LifecycleStateEnum[] targetStates)
         {
             return this.ForOccmDemandSignal(request, WaiterConfiguration.DefaultWaiterConfiguration, targetStates);
@@ -81,6 +108,34 @@ namespace Oci.CapacitymanagementService
                 targetStates.Contains(OccmDemandSignalItem.LifecycleStateEnum.Deleted)
             );
             return new Waiter<GetOccmDemandSignalItemRequest, GetOccmDemandSignalItemResponse>(config, agent);
+        }
+        /// <summary>
+        /// Creates a waiter using default wait configuration.
+        /// </summary>
+        /// <param name="request">Request to send.</param>
+        /// <param name="targetStates">Desired resource states. If multiple states are provided then the waiter will return once the resource reaches any of the provided states</param>
+        /// <returns>a new Oci.common.Waiter instance</returns>
+        public Waiter<GetOccmDemandSignalNotificationConfRequest, GetOccmDemandSignalNotificationConfResponse> ForOccmDemandSignalNotificationConf(GetOccmDemandSignalNotificationConfRequest request, params OccmDemandSignalNotificationConf.LifecycleStateEnum[] targetStates)
+        {
+            return this.ForOccmDemandSignalNotificationConf(request, WaiterConfiguration.DefaultWaiterConfiguration, targetStates);
+        }
+
+        /// <summary>
+        /// Creates a waiter using the provided configuration.
+        /// </summary>
+        /// <param name="request">Request to send.</param>
+        /// <param name="config">Wait Configuration</param>
+        /// <param name="targetStates">Desired resource states. If multiple states are provided then the waiter will return once the resource reaches any of the provided states</param>
+        /// <returns>a new Oci.common.Waiter instance</returns>
+        public Waiter<GetOccmDemandSignalNotificationConfRequest, GetOccmDemandSignalNotificationConfResponse> ForOccmDemandSignalNotificationConf(GetOccmDemandSignalNotificationConfRequest request, WaiterConfiguration config, params OccmDemandSignalNotificationConf.LifecycleStateEnum[] targetStates)
+        {
+            var agent = new WaiterAgent<GetOccmDemandSignalNotificationConfRequest, GetOccmDemandSignalNotificationConfResponse>(
+                request,
+                request => client.GetOccmDemandSignalNotificationConf(request),
+                response => targetStates.Contains(response.OccmDemandSignalNotificationConf.LifecycleState.Value),
+                targetStates.Contains(OccmDemandSignalNotificationConf.LifecycleStateEnum.Deleted)
+            );
+            return new Waiter<GetOccmDemandSignalNotificationConfRequest, GetOccmDemandSignalNotificationConfResponse>(config, agent);
         }
     }
 }

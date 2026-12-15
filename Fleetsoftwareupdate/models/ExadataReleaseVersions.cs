@@ -52,6 +52,8 @@ namespace Oci.FleetsoftwareupdateService.Models
       [EnumMember(Value = "EXA_OL_8_25_1")]
       ExaOl8251,
       [EnumMember(Value = "EXA_OL_8_25_2")]
-      ExaOl8252
+      ExaOl8252,
+      [EnumMember(Value = "CUSTOM")]
+      Custom
   }
 }

@@ -116,6 +116,7 @@ namespace Oci.CapacitymanagementService.Models
         /// The enum values corresponding to the various states associated with the delivery resource.
         /// <br/>
         /// ACCEPTED -> OCI has accepted your resource request and will deliver the quantity as specified by acceptance quantity of this resource.
+        /// IN_REVIEW -> The operators are waiting on approvals from different teams/folks in this state.
         /// DECLINED -> OCI has declined you resource request.
         /// DELIVERED -> OCI has delivered the accepted quantity to the customers.
         /// <br/>
@@ -129,6 +130,8 @@ namespace Oci.CapacitymanagementService.Models
             UnknownEnumValue,
             [EnumMember(Value = "ACCEPTED")]
             Accepted,
+            [EnumMember(Value = "IN_REVIEW")]
+            InReview,
             [EnumMember(Value = "DECLINED")]
             Declined,
             [EnumMember(Value = "DELIVERED")]
@@ -139,6 +142,7 @@ namespace Oci.CapacitymanagementService.Models
         /// The enum values corresponding to the various states associated with the delivery resource.
         /// <br/>
         /// ACCEPTED -> OCI has accepted your resource request and will deliver the quantity as specified by acceptance quantity of this resource.
+        /// IN_REVIEW -> The operators are waiting on approvals from different teams/folks in this state.
         /// DECLINED -> OCI has declined you resource request.
         /// DELIVERED -> OCI has delivered the accepted quantity to the customers.
         /// <br/>

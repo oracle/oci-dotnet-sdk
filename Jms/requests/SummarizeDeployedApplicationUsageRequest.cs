@@ -78,6 +78,14 @@ namespace Oci.JmsService.Requests
         public string ApplicationName { get; set; }
         
         /// <value>
+        /// Filter results with labels containing the given value.
+        /// Multiple values are OR-ed.
+        /// 
+        /// </value>
+        [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Query, "labelsContains", Oci.Common.Http.CollectionFormatType.Multi)]
+        public System.Collections.Generic.List<string> LabelsContains { get; set; }
+        
+        /// <value>
         /// The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
         /// </value>
         [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Query, "timeStart")]

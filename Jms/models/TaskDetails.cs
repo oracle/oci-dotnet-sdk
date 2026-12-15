@@ -44,7 +44,9 @@ namespace Oci.JmsService.Models
             [EnumMember(Value = "ADD_INSTALLATION_SITE")]
             AddInstallationSite,
             [EnumMember(Value = "REMOVE_INSTALLATION_SITE")]
-            RemoveInstallationSite
+            RemoveInstallationSite,
+            [EnumMember(Value = "EXPORT_DATA")]
+            ExportData
         };
 
         
@@ -79,6 +81,9 @@ namespace Oci.JmsService.Models
                     break;
                 case "CRYPTO":
                     obj = new CryptoTaskDetails();
+                    break;
+                case "EXPORT_DATA":
+                    obj = new ExportDataTaskDetails();
                     break;
                 case "JAVA_MIGRATION":
                     obj = new JavaMigrationTaskDetails();

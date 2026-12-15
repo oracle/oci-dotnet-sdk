@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2020, 2026, Oracle and/or its affiliates. All rights reserved.
  * This software is dual-licensed to you under the Universal Permissive License (UPL) 1.0 as shown at https://oss.oracle.com/licenses/upl or Apache License 2.0 as shown at http://www.apache.org/licenses/LICENSE-2.0. You may choose either license.
  */
@@ -13,17 +13,16 @@ using System.Threading;
 using System.Threading.Tasks;
 using Moq;
 using Moq.Protected;
-using Xunit;
+using Newtonsoft.Json;
+using NLog;
 using Oci.Common.Auth.Internal;
-using Org.BouncyCastle.Crypto.Parameters;
-using Org.BouncyCastle.Math;
 using Oci.Common.Http.Internal;
 using Oci.Common.Http.Signing;
 using Oci.Common.Model;
-using Newtonsoft.Json;
-using Polly.Utilities;
+using Org.BouncyCastle.Crypto.Parameters;
 using Polly.CircuitBreaker;
-using NLog;
+using Polly.Utilities;
+using Xunit;
 
 namespace Oci.Common.Auth
 {
@@ -32,7 +31,7 @@ namespace Oci.Common.Auth
     {
 
         private X509FederationClient x509FederationClient;
-        private readonly Mock<RsaKeyParameters> rsaKeyParamMock;
+        private static readonly RsaKeyParameters privateKey = (RsaKeyParameters)new SessionKey().GetKeyPair().Private;
         private readonly Mock<IFederationRequestSigner> signerMock;
         private static NLog.Logger logger = NLog.LogManager.GetCurrentClassLogger();
 
@@ -41,8 +40,7 @@ namespace Oci.Common.Auth
             var leafCertificateSupplier = new Mock<IX509CertificateSupplier>();
             var certificateKeyPair = new CertificateAndPrivateKeyPair();
             certificateKeyPair.Certificate = new X509Certificate2("cacert.pem");
-            rsaKeyParamMock = new Mock<RsaKeyParameters>(true, new BigInteger("1"), new BigInteger("2"));
-            certificateKeyPair.PrivateKey = rsaKeyParamMock.Object;
+            certificateKeyPair.PrivateKey = privateKey;
 
             leafCertificateSupplier.Setup(p => p.Refresh());
             leafCertificateSupplier.Setup(p => p.GetCertificateAndKeyPair()).Returns(certificateKeyPair);
@@ -269,7 +267,7 @@ namespace Oci.Common.Auth
                    {
                        return badGateWayResponse;
                    }
-                    return serviceUnavailableResponse;
+                   return serviceUnavailableResponse;
                });
 
             x509FederationClient.Client = new HttpClient(handlerMock.Object);
@@ -292,7 +290,7 @@ namespace Oci.Common.Auth
         [Fact]
         [Trait("Category", "Unit")]
         [DisplayTestMethodNameAttribute]
-        public async void TestCircuitBreakerPolicy()
+        public async Task TestCircuitBreakerPolicy()
         {
             var circuitBreakerPolicy = CircuitBreaker.CircuitBreakerFactory.GetCircuitBreakerPolicy(
             exceptionsAllowedBeforeBreaking: Constants.DEFAULT_AUTH_CIRCUIT_BREAKER_THRESHOLD,

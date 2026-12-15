@@ -22,7 +22,7 @@ namespace Oci.CapacitymanagementService.Models
     {
         
         /// <value>
-        /// An array of items containing detailed information about a resource's property dependecies.
+        /// An array of items containing detailed information about a resource's property dependencies.
         /// 
         /// </value>
         /// <remarks>

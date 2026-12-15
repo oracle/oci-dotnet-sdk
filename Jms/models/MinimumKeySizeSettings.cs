@@ -16,7 +16,9 @@ using Newtonsoft.Json.Converters;
 namespace Oci.JmsService.Models
 {
     /// <summary>
-    /// test
+    /// Minimum key size settings are validated by target JDK property bucket.
+    /// EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
+    /// 
     /// </summary>
     public class MinimumKeySizeSettings 
     {
@@ -25,6 +27,7 @@ namespace Oci.JmsService.Models
         /// Updates the minimum key size for the specified encryption algorithm.
         /// The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
         /// - Changing minimum key length for Diffie-Hellman
+        /// - Changing minimum key length for EC
         /// 
         /// </value>
         [JsonProperty(PropertyName = "tls")]
@@ -34,7 +37,6 @@ namespace Oci.JmsService.Models
         /// Updates the minimum key size for the specified encryption algorithm.
         /// The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
         /// - Changing minimum key length for RSA signed jars
-        /// - Changing minimum key length for EC
         /// - Changing minimum key length for DSA
         /// 
         /// </value>

@@ -151,5 +151,8 @@ namespace Oci.OpensearchService.Models
         [JsonProperty(PropertyName = "remoteReindexTrustConfig")]
         public RemoteReindexTrustConfig RemoteReindexTrustConfig { get; set; }
         
+        [JsonProperty(PropertyName = "loggingConfig")]
+        public LoggingConfig LoggingConfig { get; set; }
+        
     }
 }

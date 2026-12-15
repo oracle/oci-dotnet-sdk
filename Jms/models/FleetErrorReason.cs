@@ -22,6 +22,8 @@ namespace Oci.JmsService.Models
       [EnumMember(Value = "NO_MANAGED_INSTANCES")]
       NoManagedInstances,
       [EnumMember(Value = "INVENTORY_LOG")]
-      InventoryLog
+      InventoryLog,
+      [EnumMember(Value = "GENERIC_ERROR")]
+      GenericError
   }
 }

@@ -50,6 +50,55 @@ namespace Oci.CapacitymanagementService
         }
 
         /// <summary>
+        /// Creates a new enumerable which will iterate over the responses received from the ListOccmCapacityMoveRequests operation. This enumerable
+        /// will fetch more data from the server as needed.
+        /// </summary>
+        /// <param name="request">The request object containing the details to send</param>
+        /// <param name="retryConfiguration">The configuration for retrying, may be null</param>
+        /// <param name="cancellationToken">The cancellation token object</param>
+        /// <returns>The enumerator, which supports a simple iteration over a collection of a specified type</returns>
+        public IEnumerable<ListOccmCapacityMoveRequestsResponse> ListOccmCapacityMoveRequestsResponseEnumerator(ListOccmCapacityMoveRequestsRequest request, Common.Retry.RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default)
+        {
+            return new Common.Utils.ResponseEnumerable<ListOccmCapacityMoveRequestsRequest, ListOccmCapacityMoveRequestsResponse>(
+                response => response.OpcNextPage,
+                input =>
+                {
+                    if (!string.IsNullOrEmpty(input))
+                    {
+                        request.Page = input;
+                    }
+                    return request;
+                },
+                request => client.ListOccmCapacityMoveRequests(request, retryConfiguration, cancellationToken)
+            );
+        }
+
+        /// <summary>
+        /// Creates a new enumerable which will iterate over the OccmCapacityMoveRequestSummary objects
+        /// contained in responses from the ListOccmCapacityMoveRequests operation. This enumerable will fetch more data from the server as needed.
+        /// </summary>
+        /// <param name="request">The request object containing the details to send</param>
+        /// <param name="retryConfiguration">The configuration for retrying, may be null</param>
+        /// <param name="cancellationToken">The cancellation token object</param>
+        /// <returns>The enumerator, which supports a simple iteration over a collection of a specified type</returns>
+        public IEnumerable<OccmCapacityMoveRequestSummary> ListOccmCapacityMoveRequestsRecordEnumerator(ListOccmCapacityMoveRequestsRequest request, Common.Retry.RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default)
+        {
+            return new Common.Utils.ResponseRecordEnumerable<ListOccmCapacityMoveRequestsRequest, ListOccmCapacityMoveRequestsResponse, OccmCapacityMoveRequestSummary>(
+                response => response.OpcNextPage,
+                input =>
+                {
+                    if (!string.IsNullOrEmpty(input))
+                    {
+                        request.Page = input;
+                    }
+                    return request;
+                },
+                request => client.ListOccmCapacityMoveRequests(request, retryConfiguration, cancellationToken),
+                response => response.OccmCapacityMoveRequestCollection.Items
+            );
+        }
+
+        /// <summary>
         /// Creates a new enumerable which will iterate over the responses received from the ListOccmDemandSignalCatalogResources operation. This enumerable
         /// will fetch more data from the server as needed.
         /// </summary>
@@ -148,6 +197,202 @@ namespace Oci.CapacitymanagementService
         }
 
         /// <summary>
+        /// Creates a new enumerable which will iterate over the responses received from the ListOccmDemandSignalDeliveryFulfillments operation. This enumerable
+        /// will fetch more data from the server as needed.
+        /// </summary>
+        /// <param name="request">The request object containing the details to send</param>
+        /// <param name="retryConfiguration">The configuration for retrying, may be null</param>
+        /// <param name="cancellationToken">The cancellation token object</param>
+        /// <returns>The enumerator, which supports a simple iteration over a collection of a specified type</returns>
+        public IEnumerable<ListOccmDemandSignalDeliveryFulfillmentsResponse> ListOccmDemandSignalDeliveryFulfillmentsResponseEnumerator(ListOccmDemandSignalDeliveryFulfillmentsRequest request, Common.Retry.RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default)
+        {
+            return new Common.Utils.ResponseEnumerable<ListOccmDemandSignalDeliveryFulfillmentsRequest, ListOccmDemandSignalDeliveryFulfillmentsResponse>(
+                response => response.OpcNextPage,
+                input =>
+                {
+                    if (!string.IsNullOrEmpty(input))
+                    {
+                        request.Page = input;
+                    }
+                    return request;
+                },
+                request => client.ListOccmDemandSignalDeliveryFulfillments(request, retryConfiguration, cancellationToken)
+            );
+        }
+
+        /// <summary>
+        /// Creates a new enumerable which will iterate over the OccmDemandSignalDeliveryFulfillmentSummary objects
+        /// contained in responses from the ListOccmDemandSignalDeliveryFulfillments operation. This enumerable will fetch more data from the server as needed.
+        /// </summary>
+        /// <param name="request">The request object containing the details to send</param>
+        /// <param name="retryConfiguration">The configuration for retrying, may be null</param>
+        /// <param name="cancellationToken">The cancellation token object</param>
+        /// <returns>The enumerator, which supports a simple iteration over a collection of a specified type</returns>
+        public IEnumerable<OccmDemandSignalDeliveryFulfillmentSummary> ListOccmDemandSignalDeliveryFulfillmentsRecordEnumerator(ListOccmDemandSignalDeliveryFulfillmentsRequest request, Common.Retry.RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default)
+        {
+            return new Common.Utils.ResponseRecordEnumerable<ListOccmDemandSignalDeliveryFulfillmentsRequest, ListOccmDemandSignalDeliveryFulfillmentsResponse, OccmDemandSignalDeliveryFulfillmentSummary>(
+                response => response.OpcNextPage,
+                input =>
+                {
+                    if (!string.IsNullOrEmpty(input))
+                    {
+                        request.Page = input;
+                    }
+                    return request;
+                },
+                request => client.ListOccmDemandSignalDeliveryFulfillments(request, retryConfiguration, cancellationToken),
+                response => response.OccmDemandSignalDeliveryFulfillmentCollection.Items
+            );
+        }
+
+        /// <summary>
+        /// Creates a new enumerable which will iterate over the responses received from the ListOccmDemandSignalDeliveryHoldingAvailabilities operation. This enumerable
+        /// will fetch more data from the server as needed.
+        /// </summary>
+        /// <param name="request">The request object containing the details to send</param>
+        /// <param name="retryConfiguration">The configuration for retrying, may be null</param>
+        /// <param name="cancellationToken">The cancellation token object</param>
+        /// <returns>The enumerator, which supports a simple iteration over a collection of a specified type</returns>
+        public IEnumerable<ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse> ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponseEnumerator(ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest request, Common.Retry.RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default)
+        {
+            return new Common.Utils.ResponseEnumerable<ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest, ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse>(
+                response => response.OpcNextPage,
+                input =>
+                {
+                    if (!string.IsNullOrEmpty(input))
+                    {
+                        request.Page = input;
+                    }
+                    return request;
+                },
+                request => client.ListOccmDemandSignalDeliveryHoldingAvailabilities(request, retryConfiguration, cancellationToken)
+            );
+        }
+
+        /// <summary>
+        /// Creates a new enumerable which will iterate over the OccmDemandSignalDeliveryHoldingAvailabilitySummary objects
+        /// contained in responses from the ListOccmDemandSignalDeliveryHoldingAvailabilities operation. This enumerable will fetch more data from the server as needed.
+        /// </summary>
+        /// <param name="request">The request object containing the details to send</param>
+        /// <param name="retryConfiguration">The configuration for retrying, may be null</param>
+        /// <param name="cancellationToken">The cancellation token object</param>
+        /// <returns>The enumerator, which supports a simple iteration over a collection of a specified type</returns>
+        public IEnumerable<OccmDemandSignalDeliveryHoldingAvailabilitySummary> ListOccmDemandSignalDeliveryHoldingAvailabilitiesRecordEnumerator(ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest request, Common.Retry.RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default)
+        {
+            return new Common.Utils.ResponseRecordEnumerable<ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest, ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse, OccmDemandSignalDeliveryHoldingAvailabilitySummary>(
+                response => response.OpcNextPage,
+                input =>
+                {
+                    if (!string.IsNullOrEmpty(input))
+                    {
+                        request.Page = input;
+                    }
+                    return request;
+                },
+                request => client.ListOccmDemandSignalDeliveryHoldingAvailabilities(request, retryConfiguration, cancellationToken),
+                response => response.OccmDemandSignalDeliveryHoldingAvailabilityCollection.Items
+            );
+        }
+
+        /// <summary>
+        /// Creates a new enumerable which will iterate over the responses received from the ListOccmDemandSignalDeliveryResources operation. This enumerable
+        /// will fetch more data from the server as needed.
+        /// </summary>
+        /// <param name="request">The request object containing the details to send</param>
+        /// <param name="retryConfiguration">The configuration for retrying, may be null</param>
+        /// <param name="cancellationToken">The cancellation token object</param>
+        /// <returns>The enumerator, which supports a simple iteration over a collection of a specified type</returns>
+        public IEnumerable<ListOccmDemandSignalDeliveryResourcesResponse> ListOccmDemandSignalDeliveryResourcesResponseEnumerator(ListOccmDemandSignalDeliveryResourcesRequest request, Common.Retry.RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default)
+        {
+            return new Common.Utils.ResponseEnumerable<ListOccmDemandSignalDeliveryResourcesRequest, ListOccmDemandSignalDeliveryResourcesResponse>(
+                response => response.OpcNextPage,
+                input =>
+                {
+                    if (!string.IsNullOrEmpty(input))
+                    {
+                        request.Page = input;
+                    }
+                    return request;
+                },
+                request => client.ListOccmDemandSignalDeliveryResources(request, retryConfiguration, cancellationToken)
+            );
+        }
+
+        /// <summary>
+        /// Creates a new enumerable which will iterate over the OccmDemandSignalDeliveryResourceSummary objects
+        /// contained in responses from the ListOccmDemandSignalDeliveryResources operation. This enumerable will fetch more data from the server as needed.
+        /// </summary>
+        /// <param name="request">The request object containing the details to send</param>
+        /// <param name="retryConfiguration">The configuration for retrying, may be null</param>
+        /// <param name="cancellationToken">The cancellation token object</param>
+        /// <returns>The enumerator, which supports a simple iteration over a collection of a specified type</returns>
+        public IEnumerable<OccmDemandSignalDeliveryResourceSummary> ListOccmDemandSignalDeliveryResourcesRecordEnumerator(ListOccmDemandSignalDeliveryResourcesRequest request, Common.Retry.RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default)
+        {
+            return new Common.Utils.ResponseRecordEnumerable<ListOccmDemandSignalDeliveryResourcesRequest, ListOccmDemandSignalDeliveryResourcesResponse, OccmDemandSignalDeliveryResourceSummary>(
+                response => response.OpcNextPage,
+                input =>
+                {
+                    if (!string.IsNullOrEmpty(input))
+                    {
+                        request.Page = input;
+                    }
+                    return request;
+                },
+                request => client.ListOccmDemandSignalDeliveryResources(request, retryConfiguration, cancellationToken),
+                response => response.OccmDemandSignalDeliveryResourceCollection.Items
+            );
+        }
+
+        /// <summary>
+        /// Creates a new enumerable which will iterate over the responses received from the ListOccmDemandSignalItemFulfillments operation. This enumerable
+        /// will fetch more data from the server as needed.
+        /// </summary>
+        /// <param name="request">The request object containing the details to send</param>
+        /// <param name="retryConfiguration">The configuration for retrying, may be null</param>
+        /// <param name="cancellationToken">The cancellation token object</param>
+        /// <returns>The enumerator, which supports a simple iteration over a collection of a specified type</returns>
+        public IEnumerable<ListOccmDemandSignalItemFulfillmentsResponse> ListOccmDemandSignalItemFulfillmentsResponseEnumerator(ListOccmDemandSignalItemFulfillmentsRequest request, Common.Retry.RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default)
+        {
+            return new Common.Utils.ResponseEnumerable<ListOccmDemandSignalItemFulfillmentsRequest, ListOccmDemandSignalItemFulfillmentsResponse>(
+                response => response.OpcNextPage,
+                input =>
+                {
+                    if (!string.IsNullOrEmpty(input))
+                    {
+                        request.Page = input;
+                    }
+                    return request;
+                },
+                request => client.ListOccmDemandSignalItemFulfillments(request, retryConfiguration, cancellationToken)
+            );
+        }
+
+        /// <summary>
+        /// Creates a new enumerable which will iterate over the OccmDemandSignalItemFulfillmentSummary objects
+        /// contained in responses from the ListOccmDemandSignalItemFulfillments operation. This enumerable will fetch more data from the server as needed.
+        /// </summary>
+        /// <param name="request">The request object containing the details to send</param>
+        /// <param name="retryConfiguration">The configuration for retrying, may be null</param>
+        /// <param name="cancellationToken">The cancellation token object</param>
+        /// <returns>The enumerator, which supports a simple iteration over a collection of a specified type</returns>
+        public IEnumerable<OccmDemandSignalItemFulfillmentSummary> ListOccmDemandSignalItemFulfillmentsRecordEnumerator(ListOccmDemandSignalItemFulfillmentsRequest request, Common.Retry.RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default)
+        {
+            return new Common.Utils.ResponseRecordEnumerable<ListOccmDemandSignalItemFulfillmentsRequest, ListOccmDemandSignalItemFulfillmentsResponse, OccmDemandSignalItemFulfillmentSummary>(
+                response => response.OpcNextPage,
+                input =>
+                {
+                    if (!string.IsNullOrEmpty(input))
+                    {
+                        request.Page = input;
+                    }
+                    return request;
+                },
+                request => client.ListOccmDemandSignalItemFulfillments(request, retryConfiguration, cancellationToken),
+                response => response.OccmDemandSignalItemFulfillmentCollection.Items
+            );
+        }
+
+        /// <summary>
         /// Creates a new enumerable which will iterate over the responses received from the ListOccmDemandSignalItems operation. This enumerable
         /// will fetch more data from the server as needed.
         /// </summary>
@@ -193,6 +438,55 @@ namespace Oci.CapacitymanagementService
                 },
                 request => client.ListOccmDemandSignalItems(request, retryConfiguration, cancellationToken),
                 response => response.OccmDemandSignalItemCollection.Items
+            );
+        }
+
+        /// <summary>
+        /// Creates a new enumerable which will iterate over the responses received from the ListOccmDemandSignalNotificationConfs operation. This enumerable
+        /// will fetch more data from the server as needed.
+        /// </summary>
+        /// <param name="request">The request object containing the details to send</param>
+        /// <param name="retryConfiguration">The configuration for retrying, may be null</param>
+        /// <param name="cancellationToken">The cancellation token object</param>
+        /// <returns>The enumerator, which supports a simple iteration over a collection of a specified type</returns>
+        public IEnumerable<ListOccmDemandSignalNotificationConfsResponse> ListOccmDemandSignalNotificationConfsResponseEnumerator(ListOccmDemandSignalNotificationConfsRequest request, Common.Retry.RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default)
+        {
+            return new Common.Utils.ResponseEnumerable<ListOccmDemandSignalNotificationConfsRequest, ListOccmDemandSignalNotificationConfsResponse>(
+                response => response.OpcNextPage,
+                input =>
+                {
+                    if (!string.IsNullOrEmpty(input))
+                    {
+                        request.Page = input;
+                    }
+                    return request;
+                },
+                request => client.ListOccmDemandSignalNotificationConfs(request, retryConfiguration, cancellationToken)
+            );
+        }
+
+        /// <summary>
+        /// Creates a new enumerable which will iterate over the OccmDemandSignalNotificationConfSummary objects
+        /// contained in responses from the ListOccmDemandSignalNotificationConfs operation. This enumerable will fetch more data from the server as needed.
+        /// </summary>
+        /// <param name="request">The request object containing the details to send</param>
+        /// <param name="retryConfiguration">The configuration for retrying, may be null</param>
+        /// <param name="cancellationToken">The cancellation token object</param>
+        /// <returns>The enumerator, which supports a simple iteration over a collection of a specified type</returns>
+        public IEnumerable<OccmDemandSignalNotificationConfSummary> ListOccmDemandSignalNotificationConfsRecordEnumerator(ListOccmDemandSignalNotificationConfsRequest request, Common.Retry.RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default)
+        {
+            return new Common.Utils.ResponseRecordEnumerable<ListOccmDemandSignalNotificationConfsRequest, ListOccmDemandSignalNotificationConfsResponse, OccmDemandSignalNotificationConfSummary>(
+                response => response.OpcNextPage,
+                input =>
+                {
+                    if (!string.IsNullOrEmpty(input))
+                    {
+                        request.Page = input;
+                    }
+                    return request;
+                },
+                request => client.ListOccmDemandSignalNotificationConfs(request, retryConfiguration, cancellationToken),
+                response => response.OccmDemandSignalNotificationConfCollection.Items
             );
         }
 

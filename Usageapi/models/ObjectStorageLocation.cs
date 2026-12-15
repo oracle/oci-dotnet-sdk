@@ -16,7 +16,7 @@ using Newtonsoft.Json.Converters;
 namespace Oci.UsageapiService.Models
 {
     /// <summary>
-    /// The object storage location where usage or cost CSVs will be uploaded.
+    /// The Object Storage destination where generated report files are uploaded.
     /// </summary>
     public class ObjectStorageLocation : ResultLocation
     {
@@ -42,7 +42,7 @@ namespace Oci.UsageapiService.Models
         public string Namespace { get; set; }
         
         /// <value>
-        /// The bucket name where usage or cost CSVs will be uploaded.
+        /// The name of the bucket where generated report files are uploaded.
         /// </value>
         /// <remarks>
         /// Required

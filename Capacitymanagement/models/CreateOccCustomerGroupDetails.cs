@@ -49,6 +49,12 @@ namespace Oci.CapacitymanagementService.Models
         public string Description { get; set; }
         
         /// <value>
+        /// Configuration values associated with the customer group.
+        /// </value>
+        [JsonProperty(PropertyName = "config")]
+        public System.Collections.Generic.Dictionary<string, System.Object> Config { get; set; }
+        
+        /// <value>
         /// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only.
         /// Example: {&quot;bar-key&quot;: &quot;value&quot;}
         /// </value>

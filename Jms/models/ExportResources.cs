@@ -24,6 +24,10 @@ namespace Oci.JmsService.Models
       [EnumMember(Value = "MANAGED_INSTANCE_PLUS_JAVA_RUNTIME")]
       ManagedInstancePlusJavaRuntime,
       [EnumMember(Value = "MANAGED_INSTANCE_PLUS_JAVA_RUNTIME_PLUS_APPLICATION")]
-      ManagedInstancePlusJavaRuntimePlusApplication
+      ManagedInstancePlusJavaRuntimePlusApplication,
+      [EnumMember(Value = "MANAGED_INSTANCE_JAVA_RUNTIME_APPLICATION_LIBRARY")]
+      ManagedInstanceJavaRuntimeApplicationLibrary,
+      [EnumMember(Value = "UNHEALTHY_MANAGED_INSTANCES")]
+      UnhealthyManagedInstances
   }
 }

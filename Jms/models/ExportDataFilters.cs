@@ -58,10 +58,59 @@ namespace Oci.JmsService.Models
         public System.Collections.Generic.List<string> ApplicationNameContains { get; set; }
         
         /// <value>
+        /// List of application labels to filter by exact match
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "applicationLabels")]
+        public System.Collections.Generic.List<string> ApplicationLabels { get; set; }
+        
+        /// <value>
         /// The security statuses of the Java Runtime
         /// </value>
         [JsonProperty(PropertyName = "securityStatuses", ItemConverterType = typeof(Oci.Common.Utils.ResponseEnumConverter))]
         public System.Collections.Generic.List<JreSecurityStatus> SecurityStatuses { get; set; }
+        
+        /// <value>
+        /// List of library names to filter by exact match
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "libraryNameEqualTo")]
+        public System.Collections.Generic.List<string> LibraryNameEqualTo { get; set; }
+        
+        /// <value>
+        /// List of library names to filter by partial match
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "libraryNameContains")]
+        public System.Collections.Generic.List<string> LibraryNameContains { get; set; }
+        
+        /// <value>
+        /// List of vulnerability keys to filter by exact match
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "vulnerabilityKeyEqualTo")]
+        public System.Collections.Generic.List<string> VulnerabilityKeyEqualTo { get; set; }
+        
+        /// <value>
+        /// List of vulnerability keys to filter by partial match
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "vulnerabilityKeyContains")]
+        public System.Collections.Generic.List<string> VulnerabilityKeyContains { get; set; }
+        
+        /// <value>
+        /// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "cvssScoreGreaterThan")]
+        public System.Nullable<float> CvssScoreGreaterThan { get; set; }
+        
+        /// <value>
+        /// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "cvssScoreLessThan")]
+        public System.Nullable<float> CvssScoreLessThan { get; set; }
         
     }
 }
