@@ -34,6 +34,16 @@ namespace Oci.FleetsoftwareupdateService.Models
         [JsonProperty(PropertyName = "exadataReleases", ItemConverterType = typeof(Oci.Common.Utils.ResponseEnumConverter))]
         public System.Collections.Generic.List<ExadataReleaseVersions> ExadataReleases { get; set; }
         
+        /// <value>
+        /// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates.
+        /// Applicable only when 'exadataReleases' contains CUSTOM.
+        /// Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1.
+        /// Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "customExadataReleases")]
+        public System.Collections.Generic.List<string> CustomExadataReleases { get; set; }
+        
         [JsonProperty(PropertyName = "type")]
         private readonly string type = "EXADATA_RELEASE_VERSION";
     }

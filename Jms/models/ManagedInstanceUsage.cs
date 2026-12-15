@@ -87,19 +87,19 @@ namespace Oci.JmsService.Models
         public ClusterDetails ClusterDetails { get; set; }
         
         /// <value>
-        /// The approximate count of applications reported by this managed instance.
+        /// The approximate count of applications reported by this managed instance in the last 24 hours.
         /// </value>
         [JsonProperty(PropertyName = "approximateApplicationCount")]
         public System.Nullable<int> ApproximateApplicationCount { get; set; }
         
         /// <value>
-        /// The approximate count of installations reported by this managed instance.
+        /// The approximate count of installations reported by this managed instance in the last 24 hours.
         /// </value>
         [JsonProperty(PropertyName = "approximateInstallationCount")]
         public System.Nullable<int> ApproximateInstallationCount { get; set; }
         
         /// <value>
-        /// The approximate count of Java Runtimes reported by this managed instance.
+        /// The approximate count of Java Runtimes reported by this managed instance in the last 24 hours.
         /// </value>
         [JsonProperty(PropertyName = "approximateJreCount")]
         public System.Nullable<int> ApproximateJreCount { get; set; }

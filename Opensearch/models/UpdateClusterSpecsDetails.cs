@@ -151,5 +151,8 @@ namespace Oci.OpensearchService.Models
         [JsonProperty(PropertyName = "clusterPrivateEndpoint")]
         public string ClusterPrivateEndpoint { get; set; }
         
+        [JsonProperty(PropertyName = "customerLoggingDetails")]
+        public CustomerLoggingDetails CustomerLoggingDetails { get; set; }
+        
     }
 }

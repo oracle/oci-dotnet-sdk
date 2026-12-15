@@ -22,6 +22,12 @@ namespace Oci.UsageapiService.Models
     {
         
         /// <value>
+        /// The OCID of the billing invoice when the usage is associated with an invoice.
+        /// </value>
+        [JsonProperty(PropertyName = "invoiceId")]
+        public string InvoiceId { get; set; }
+        
+        /// <value>
         /// The tenancy OCID.
         /// </value>
         [JsonProperty(PropertyName = "tenantId")]

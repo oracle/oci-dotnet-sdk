@@ -22,7 +22,7 @@ namespace Oci.UsageapiService.Models
     {
         
         /// <value>
-        /// The OCID representing a unique shedule.
+        /// The OCID representing a unique schedule.
         /// </value>
         /// <remarks>
         /// Required
@@ -71,6 +71,41 @@ namespace Oci.UsageapiService.Models
         public System.Nullable<System.DateTime> TimeNextRun { get; set; }
                 ///
         /// <value>
+        /// The scheduled report type.
+        /// COST_ANALYSIS generates reports from a saved Cost Analysis report
+        /// or inline query properties.
+        /// INVOICE_RECONCILIATION generates reports using invoice-aware usage data.
+        /// 
+        /// </value>
+        ///
+        public enum ReportTypeEnum {
+            /// This value is used if a service returns a value for this enum that is not recognized by this version of the SDK.
+            [EnumMember(Value = null)]
+            UnknownEnumValue,
+            [EnumMember(Value = "COST_ANALYSIS")]
+            CostAnalysis,
+            [EnumMember(Value = "INVOICE_RECONCILIATION")]
+            InvoiceReconciliation
+        };
+
+        /// <value>
+        /// The scheduled report type.
+        /// COST_ANALYSIS generates reports from a saved Cost Analysis report
+        /// or inline query properties.
+        /// INVOICE_RECONCILIATION generates reports using invoice-aware usage data.
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "reportType")]
+        [JsonConverter(typeof(Oci.Common.Utils.ResponseEnumConverter))]
+        public System.Nullable<ReportTypeEnum> ReportType { get; set; }
+        
+        /// <value>
+        /// The date and time after which no new scheduled runs are created. Defaults to one year after timeScheduled when omitted.
+        /// </value>
+        [JsonProperty(PropertyName = "timeScheduleEnded")]
+        public System.Nullable<System.DateTime> TimeScheduleEnded { get; set; }
+                ///
+        /// <value>
         /// Specifies the supported output file format.
         /// </value>
         ///
@@ -81,7 +116,9 @@ namespace Oci.UsageapiService.Models
             [EnumMember(Value = "CSV")]
             Csv,
             [EnumMember(Value = "PDF")]
-            Pdf
+            Pdf,
+            [EnumMember(Value = "PARQUET")]
+            Parquet
         };
 
         /// <value>
@@ -91,16 +128,29 @@ namespace Oci.UsageapiService.Models
         [JsonConverter(typeof(Oci.Common.Utils.ResponseEnumConverter))]
         public System.Nullable<OutputFileFormatEnum> OutputFileFormat { get; set; }
         
+        [JsonProperty(PropertyName = "outputOptions")]
+        public OutputOptions OutputOptions { get; set; }
+        
         /// <value>
-        /// The saved report ID which can also be used to generate a query.
+        /// The identifier of the saved Cost Analysis report used by this schedule.
+        /// Populated only for schedules created using a saved report.
+        /// 
         /// </value>
         [JsonProperty(PropertyName = "savedReportId")]
         public string SavedReportId { get; set; }
         
         /// <value>
+        /// The OCID of the billing invoice associated with this schedule.
+        /// Populated only for INVOICE_RECONCILIATION schedules with ONETIME recurrence.
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "invoiceId")]
+        public string InvoiceId { get; set; }
+        
+        /// <value>
         /// Specifies the frequency according to when the schedule will be run,
         /// in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10).
-        /// Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+        /// Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
         /// 
         /// </value>
         /// <remarks>

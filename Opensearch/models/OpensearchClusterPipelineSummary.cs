@@ -176,5 +176,8 @@ namespace Oci.OpensearchService.Models
         [JsonProperty(PropertyName = "systemTags")]
         public System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, System.Object>> SystemTags { get; set; }
         
+        [JsonProperty(PropertyName = "loggingConfig")]
+        public LoggingConfig LoggingConfig { get; set; }
+        
     }
 }

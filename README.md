@@ -130,6 +130,9 @@ To use the example code: copy the sample, change the parameter values to values 
 
 ### Build
 
+Install the latest serviced .NET 10 SDK to build the repository and run its tests and examples.
+The published SDK libraries continue to target .NET Standard 2.0.
+
 Building the SDK can be done at the root of the whole solution or at individual project level under it.
 At the root level, to build the whole solution, run with dotnet cli command:
 
@@ -198,3 +201,26 @@ See [CHANGELOG](/CHANGELOG.md)
 ## Known Issues
 
 You can find information on any known issues with the SDK at [Oracle Cloud Infrastructure Known Issues](https://docs.oracle.com/en-us/iaas/Content/knownissues.htm) and under the [Issues](https://github.com/oracle/oci-dotnet-sdk/issues) tab of this project's GitHub repository.
+
+## Cryptography dependency migration
+
+The SDK now uses `BouncyCastle.Cryptography` 2.7.0 instead of `Portable.BouncyCastle`
+1.9.0, and `System.IdentityModel.Tokens.Jwt` 8.23.0 instead of the unsupported 6.x
+series. Consumers that reference IdentityModel packages directly should align them
+with the 8.23.0 dependency family to avoid package downgrades and assembly conflicts.
+
+Bouncy Castle types occur in public authentication and signing APIs, including
+`IBasicAuthenticationDetailsProvider.GetPrivateKey()` and `ISessionKeySupplier`.
+The replacement package uses a different assembly identity. Consumers implementing
+these interfaces or using these types must replace their `Portable.BouncyCastle`
+reference with `BouncyCastle.Cryptography` and recompile. The `Org.BouncyCastle`
+namespaces are retained. Loading assemblies compiled against the old dependency is
+not binary compatible; this is a breaking-change.
+
+Upstream Bouncy Castle advisories addressed by 2.7.0 include
+[CVE-2026-63578](https://github.com/bcgit/bc-csharp/wiki/CVE-2026-63578),
+[CVE-2026-63575](https://github.com/bcgit/bc-csharp/wiki/CVE-2026-63575), and
+[CVE-2026-103600](https://github.com/bcgit/bc-csharp/wiki/CVE-2026-103600).
+Malicious private-key input can reach the SDK's PEM/ASN.1 parsing paths; the updated
+library limits password-derivation iterations and ASN.1 nesting. These limits can
+reject unusually expensive or deeply nested custom key inputs.

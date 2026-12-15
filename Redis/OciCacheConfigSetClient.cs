@@ -50,7 +50,8 @@ namespace Oci.RedisService
             {
                 ServiceName = "OCICACHECONFIGSET",
                 ServiceEndpointPrefix = "",
-                ServiceEndpointTemplate = "https://redis.{region}.oci.{secondLevelDomain}"
+                ServiceEndpointTemplate = "https://redis.{region}.{dualStack?ds.:}oci.{secondLevelDomain}",
+                EndpointServiceName = "redis"
             };
 
             ClientConfiguration clientConfigurationToUse = clientConfiguration ?? new ClientConfiguration();
@@ -84,7 +85,8 @@ namespace Oci.RedisService
         public async Task<ChangeOciCacheConfigSetCompartmentResponse> ChangeOciCacheConfigSetCompartment(ChangeOciCacheConfigSetCompartmentRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
         {
             logger.Trace("Called changeOciCacheConfigSetCompartment");
-            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/ociCacheConfigSets/{ociCacheConfigSetId}/actions/changeCompartment".Trim('/')));
+            var requiredParametersDictionary = new System.Collections.Generic.Dictionary<string, object> { { "ociCacheConfigSetId", request.OciCacheConfigSetId } };
+            Uri uri = new Uri(PopulateServiceParametersInEndpointTemplate(this.restClient, requiredParametersDictionary), System.IO.Path.Combine(basePathWithoutHost, "/ociCacheConfigSets/{ociCacheConfigSetId}/actions/changeCompartment".Trim('/')));
             HttpMethod method = new HttpMethod("POST");
             HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
             requestMessage.Headers.Add("Accept", "application/json");
@@ -141,7 +143,8 @@ namespace Oci.RedisService
         public async Task<CreateOciCacheConfigSetResponse> CreateOciCacheConfigSet(CreateOciCacheConfigSetRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
         {
             logger.Trace("Called createOciCacheConfigSet");
-            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/ociCacheConfigSets".Trim('/')));
+            var requiredParametersDictionary = new System.Collections.Generic.Dictionary<string, object> {  };
+            Uri uri = new Uri(PopulateServiceParametersInEndpointTemplate(this.restClient, requiredParametersDictionary), System.IO.Path.Combine(basePathWithoutHost, "/ociCacheConfigSets".Trim('/')));
             HttpMethod method = new HttpMethod("POST");
             HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
             requestMessage.Headers.Add("Accept", "application/json");
@@ -197,7 +200,8 @@ namespace Oci.RedisService
         public async Task<DeleteOciCacheConfigSetResponse> DeleteOciCacheConfigSet(DeleteOciCacheConfigSetRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
         {
             logger.Trace("Called deleteOciCacheConfigSet");
-            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/ociCacheConfigSets/{ociCacheConfigSetId}".Trim('/')));
+            var requiredParametersDictionary = new System.Collections.Generic.Dictionary<string, object> { { "ociCacheConfigSetId", request.OciCacheConfigSetId } };
+            Uri uri = new Uri(PopulateServiceParametersInEndpointTemplate(this.restClient, requiredParametersDictionary), System.IO.Path.Combine(basePathWithoutHost, "/ociCacheConfigSets/{ociCacheConfigSetId}".Trim('/')));
             HttpMethod method = new HttpMethod("DELETE");
             HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
             requestMessage.Headers.Add("Accept", "application/json");
@@ -253,7 +257,8 @@ namespace Oci.RedisService
         public async Task<GetOciCacheConfigSetResponse> GetOciCacheConfigSet(GetOciCacheConfigSetRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
         {
             logger.Trace("Called getOciCacheConfigSet");
-            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/ociCacheConfigSets/{ociCacheConfigSetId}".Trim('/')));
+            var requiredParametersDictionary = new System.Collections.Generic.Dictionary<string, object> { { "ociCacheConfigSetId", request.OciCacheConfigSetId } };
+            Uri uri = new Uri(PopulateServiceParametersInEndpointTemplate(this.restClient, requiredParametersDictionary), System.IO.Path.Combine(basePathWithoutHost, "/ociCacheConfigSets/{ociCacheConfigSetId}".Trim('/')));
             HttpMethod method = new HttpMethod("GET");
             HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
             requestMessage.Headers.Add("Accept", "application/json");
@@ -310,7 +315,8 @@ namespace Oci.RedisService
         public async Task<ListAssociatedOciCacheClustersResponse> ListAssociatedOciCacheClusters(ListAssociatedOciCacheClustersRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
         {
             logger.Trace("Called listAssociatedOciCacheClusters");
-            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/ociCacheConfigSets/{ociCacheConfigSetId}/actions/listAssociatedOciCacheClusters".Trim('/')));
+            var requiredParametersDictionary = new System.Collections.Generic.Dictionary<string, object> { { "ociCacheConfigSetId", request.OciCacheConfigSetId } };
+            Uri uri = new Uri(PopulateServiceParametersInEndpointTemplate(this.restClient, requiredParametersDictionary), System.IO.Path.Combine(basePathWithoutHost, "/ociCacheConfigSets/{ociCacheConfigSetId}/actions/listAssociatedOciCacheClusters".Trim('/')));
             HttpMethod method = new HttpMethod("POST");
             HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
             requestMessage.Headers.Add("Accept", "application/json");
@@ -367,7 +373,8 @@ namespace Oci.RedisService
         public async Task<ListOciCacheConfigSetsResponse> ListOciCacheConfigSets(ListOciCacheConfigSetsRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
         {
             logger.Trace("Called listOciCacheConfigSets");
-            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/ociCacheConfigSets".Trim('/')));
+            var requiredParametersDictionary = new System.Collections.Generic.Dictionary<string, object> {  };
+            Uri uri = new Uri(PopulateServiceParametersInEndpointTemplate(this.restClient, requiredParametersDictionary), System.IO.Path.Combine(basePathWithoutHost, "/ociCacheConfigSets".Trim('/')));
             HttpMethod method = new HttpMethod("GET");
             HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
             requestMessage.Headers.Add("Accept", "application/json");
@@ -423,7 +430,8 @@ namespace Oci.RedisService
         public async Task<UpdateOciCacheConfigSetResponse> UpdateOciCacheConfigSet(UpdateOciCacheConfigSetRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
         {
             logger.Trace("Called updateOciCacheConfigSet");
-            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/ociCacheConfigSets/{ociCacheConfigSetId}".Trim('/')));
+            var requiredParametersDictionary = new System.Collections.Generic.Dictionary<string, object> { { "ociCacheConfigSetId", request.OciCacheConfigSetId } };
+            Uri uri = new Uri(PopulateServiceParametersInEndpointTemplate(this.restClient, requiredParametersDictionary), System.IO.Path.Combine(basePathWithoutHost, "/ociCacheConfigSets/{ociCacheConfigSetId}".Trim('/')));
             HttpMethod method = new HttpMethod("PUT");
             HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
             requestMessage.Headers.Add("Accept", "application/json");

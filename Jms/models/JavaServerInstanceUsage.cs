@@ -141,7 +141,7 @@ namespace Oci.JmsService.Models
         public System.Nullable<JreSecurityStatus> JvmSecurityStatus { get; set; }
         
         /// <value>
-        /// The approximate count of deployed applications in the Java Server instance.
+        /// The approximate count of deployed applications in the Java Server instance in the last 24 hours.
         /// 
         /// </value>
         [JsonProperty(PropertyName = "approximateDeployedApplicationCount")]

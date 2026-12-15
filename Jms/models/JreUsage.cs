@@ -101,19 +101,19 @@ namespace Oci.JmsService.Models
         public System.Collections.Generic.List<OperatingSystem> OperatingSystems { get; set; }
         
         /// <value>
-        /// The approximate count of installations that are installations of this Java Runtime.
+        /// The approximate count of installations of this Java Runtime in the last 24 hours.
         /// </value>
         [JsonProperty(PropertyName = "approximateInstallationCount")]
         public System.Nullable<int> ApproximateInstallationCount { get; set; }
         
         /// <value>
-        /// The approximate count of the applications running on this Java Runtime.
+        /// The approximate count of applications running on this Java Runtime in the last 24 hours.
         /// </value>
         [JsonProperty(PropertyName = "approximateApplicationCount")]
         public System.Nullable<int> ApproximateApplicationCount { get; set; }
         
         /// <value>
-        /// The approximate count of the managed instances that report this Java Runtime.
+        /// The approximate count of managed instances that report this Java Runtime in the last 24 hours.
         /// </value>
         [JsonProperty(PropertyName = "approximateManagedInstanceCount")]
         public System.Nullable<int> ApproximateManagedInstanceCount { get; set; }

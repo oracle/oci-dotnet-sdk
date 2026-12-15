@@ -82,6 +82,14 @@ namespace Oci.CapacitymanagementService.Models
         public string Description { get; set; }
         
         /// <value>
+        /// Unique serial number assigned to the demand signal.
+        /// Demand signals created for canary/demo customer groups always use serial number 0.
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "serialNumber")]
+        public System.Nullable<long> SerialNumber { get; set; }
+        
+        /// <value>
         /// The current lifecycle state of the demand signal.
         /// 
         /// </value>
@@ -92,6 +100,13 @@ namespace Oci.CapacitymanagementService.Models
         [JsonProperty(PropertyName = "lifecycleState")]
         [JsonConverter(typeof(StringEnumConverter))]
         public System.Nullable<OccmDemandSignal.LifecycleStateEnum> LifecycleState { get; set; }
+        
+        /// <value>
+        /// The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+        /// </value>
+        [JsonProperty(PropertyName = "creationSource")]
+        [JsonConverter(typeof(StringEnumConverter))]
+        public System.Nullable<OccmDemandSignal.CreationSourceEnum> CreationSource { get; set; }
         
         /// <value>
         /// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only.

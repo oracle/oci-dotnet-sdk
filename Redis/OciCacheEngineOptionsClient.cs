@@ -48,7 +48,8 @@ namespace Oci.RedisService
             {
                 ServiceName = "OCICACHEENGINEOPTIONS",
                 ServiceEndpointPrefix = "",
-                ServiceEndpointTemplate = "https://redis.{region}.oci.{secondLevelDomain}"
+                ServiceEndpointTemplate = "https://redis.{region}.{dualStack?ds.:}oci.{secondLevelDomain}",
+                EndpointServiceName = "redis"
             };
 
             ClientConfiguration clientConfigurationToUse = clientConfiguration ?? new ClientConfiguration();
@@ -82,7 +83,8 @@ namespace Oci.RedisService
         public async Task<ListOciCacheEngineOptionsResponse> ListOciCacheEngineOptions(ListOciCacheEngineOptionsRequest request, RetryConfiguration retryConfiguration = null, CancellationToken cancellationToken = default, HttpCompletionOption completionOption = HttpCompletionOption.ResponseContentRead)
         {
             logger.Trace("Called listOciCacheEngineOptions");
-            Uri uri = new Uri(this.restClient.GetEndpoint(), System.IO.Path.Combine(basePathWithoutHost, "/ociCacheEngineOptions".Trim('/')));
+            var requiredParametersDictionary = new System.Collections.Generic.Dictionary<string, object> { { "compartmentId", request.CompartmentId } };
+            Uri uri = new Uri(PopulateServiceParametersInEndpointTemplate(this.restClient, requiredParametersDictionary), System.IO.Path.Combine(basePathWithoutHost, "/ociCacheEngineOptions".Trim('/')));
             HttpMethod method = new HttpMethod("GET");
             HttpRequestMessage requestMessage = Converter.ToHttpRequestMessage(uri, method, request);
             requestMessage.Headers.Add("Accept", "application/json");

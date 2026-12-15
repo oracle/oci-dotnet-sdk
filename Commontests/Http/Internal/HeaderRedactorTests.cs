@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2020, 2026, Oracle and/or its affiliates. All rights reserved.
  * This software is dual-licensed to you under the Universal Permissive License (UPL) 1.0 as shown at https://oss.oracle.com/licenses/upl or Apache License 2.0 as shown at http://www.apache.org/licenses/LICENSE-2.0. You may choose either license.
  */
@@ -99,7 +99,8 @@ namespace Oci.Common
                 Assert.True(response.Content.Headers.TryAddWithoutValidation("Client_Secret", contentSecret));
             });
 
-            Assert.Equal(2, Regex.Matches(diagnostic, "Set-Cookie: REDACTED").Count);
+            // HttpHeaders may combine multiple values into one diagnostic line.
+            Assert.Contains("Set-Cookie: REDACTED", diagnostic);
             Assert.Contains("Client_Secret: REDACTED", diagnostic);
             Assert.DoesNotContain(firstSecret, diagnostic);
             Assert.DoesNotContain(secondSecret, diagnostic);

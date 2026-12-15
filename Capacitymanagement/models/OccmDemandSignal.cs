@@ -110,6 +110,14 @@ namespace Oci.CapacitymanagementService.Models
         /// </value>
         [JsonProperty(PropertyName = "description")]
         public string Description { get; set; }
+        
+        /// <value>
+        /// Unique serial number assigned to the demand signal.
+        /// Demand signals created for canary/demo customer groups always use serial number 0.
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "serialNumber")]
+        public System.Nullable<long> SerialNumber { get; set; }
                 ///
         /// <value>
         /// The current lifecycle state of the resource.
@@ -166,6 +174,27 @@ namespace Oci.CapacitymanagementService.Models
         /// </value>
         [JsonProperty(PropertyName = "systemTags")]
         public System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, System.Object>> SystemTags { get; set; }
+                ///
+        /// <value>
+        /// The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+        /// </value>
+        ///
+        public enum CreationSourceEnum {
+            /// This value is used if a service returns a value for this enum that is not recognized by this version of the SDK.
+            [EnumMember(Value = null)]
+            UnknownEnumValue,
+            [EnumMember(Value = "CUSTOMER")]
+            Customer,
+            [EnumMember(Value = "OBO")]
+            Obo
+        };
+
+        /// <value>
+        /// The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+        /// </value>
+        [JsonProperty(PropertyName = "creationSource")]
+        [JsonConverter(typeof(Oci.Common.Utils.ResponseEnumConverter))]
+        public System.Nullable<CreationSourceEnum> CreationSource { get; set; }
         
         /// <value>
         /// The time when the demand signal was created.

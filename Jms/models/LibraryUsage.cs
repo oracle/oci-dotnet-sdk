@@ -110,28 +110,28 @@ namespace Oci.JmsService.Models
         public System.Nullable<ConfidenceLevel> ConfidenceLevel { get; set; }
         
         /// <value>
-        /// The approximate count of applications using the library.
+        /// The approximate count of applications using the library in the last 24 hours.
         /// 
         /// </value>
         [JsonProperty(PropertyName = "approximateApplicationCount")]
         public System.Nullable<int> ApproximateApplicationCount { get; set; }
         
         /// <value>
-        /// The approximate count of Java Server instances using the library.
+        /// The approximate count of Java Server instances using the library in the last 24 hours.
         /// 
         /// </value>
         [JsonProperty(PropertyName = "approximateJavaServerInstanceCount")]
         public System.Nullable<int> ApproximateJavaServerInstanceCount { get; set; }
         
         /// <value>
-        /// The approximate count of deployed applications using the library.
+        /// The approximate count of deployed applications using the library in the last 24 hours.
         /// 
         /// </value>
         [JsonProperty(PropertyName = "approximateDeployedApplicationCount")]
         public System.Nullable<int> ApproximateDeployedApplicationCount { get; set; }
         
         /// <value>
-        /// The approximate count of managed instances using the library.
+        /// The approximate count of managed instances using the library in the last 24 hours.
         /// 
         /// </value>
         [JsonProperty(PropertyName = "approximateManagedInstanceCount")]

@@ -27,6 +27,19 @@ namespace Oci.UsageapiService.Models
         /// </value>
         [JsonProperty(PropertyName = "description")]
         public string Description { get; set; }
+        
+        /// <value>
+        /// The scheduled report type.
+        /// </value>
+        [JsonProperty(PropertyName = "reportType")]
+        [JsonConverter(typeof(StringEnumConverter))]
+        public System.Nullable<Schedule.ReportTypeEnum> ReportType { get; set; }
+        
+        /// <value>
+        /// The date and time after which no new scheduled runs are created.
+        /// </value>
+        [JsonProperty(PropertyName = "timeScheduleEnded")]
+        public System.Nullable<System.DateTime> TimeScheduleEnded { get; set; }
                 ///
         /// <value>
         /// Specifies the supported output file format.
@@ -36,7 +49,9 @@ namespace Oci.UsageapiService.Models
             [EnumMember(Value = "CSV")]
             Csv,
             [EnumMember(Value = "PDF")]
-            Pdf
+            Pdf,
+            [EnumMember(Value = "PARQUET")]
+            Parquet
         };
 
         /// <value>
@@ -45,6 +60,9 @@ namespace Oci.UsageapiService.Models
         [JsonProperty(PropertyName = "outputFileFormat")]
         [JsonConverter(typeof(StringEnumConverter))]
         public System.Nullable<OutputFileFormatEnum> OutputFileFormat { get; set; }
+        
+        [JsonProperty(PropertyName = "outputOptions")]
+        public OutputOptions OutputOptions { get; set; }
         
         [JsonProperty(PropertyName = "resultLocation")]
         public ResultLocation ResultLocation { get; set; }

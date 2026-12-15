@@ -58,6 +58,12 @@ namespace Oci.CapacitymanagementService.Models
         public string Description { get; set; }
         
         /// <value>
+        /// Configuration values associated with the customer group.
+        /// </value>
+        [JsonProperty(PropertyName = "config")]
+        public System.Collections.Generic.Dictionary<string, System.Object> Config { get; set; }
+        
+        /// <value>
         /// The time when the customer group was created.
         /// </value>
         [JsonProperty(PropertyName = "timeCreated")]

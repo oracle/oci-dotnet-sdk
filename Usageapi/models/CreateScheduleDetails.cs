@@ -46,6 +46,28 @@ namespace Oci.UsageapiService.Models
         /// </value>
         [JsonProperty(PropertyName = "description")]
         public string Description { get; set; }
+        
+        /// <value>
+        /// The scheduled report type. Defaults to COST_ANALYSIS when omitted.
+        /// COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences
+        /// and must not specify invoiceId.
+        /// INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences.
+        /// For INVOICE_RECONCILIATION, invoiceId is required for ONETIME
+        /// and must not be specified for EVERY_INVOICE.
+        /// For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties.
+        /// For INVOICE_RECONCILIATION, queryProperties and savedReportId must not
+        /// be specified. Requests containing either property are rejected.
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "reportType")]
+        [JsonConverter(typeof(StringEnumConverter))]
+        public System.Nullable<Schedule.ReportTypeEnum> ReportType { get; set; }
+        
+        /// <value>
+        /// The date and time after which no new scheduled runs are created.
+        /// </value>
+        [JsonProperty(PropertyName = "timeScheduleEnded")]
+        public System.Nullable<System.DateTime> TimeScheduleEnded { get; set; }
                 ///
         /// <value>
         /// Specifies the supported output file format.
@@ -55,7 +77,9 @@ namespace Oci.UsageapiService.Models
             [EnumMember(Value = "CSV")]
             Csv,
             [EnumMember(Value = "PDF")]
-            Pdf
+            Pdf,
+            [EnumMember(Value = "PARQUET")]
+            Parquet
         };
 
         /// <value>
@@ -65,11 +89,27 @@ namespace Oci.UsageapiService.Models
         [JsonConverter(typeof(StringEnumConverter))]
         public System.Nullable<OutputFileFormatEnum> OutputFileFormat { get; set; }
         
+        [JsonProperty(PropertyName = "outputOptions")]
+        public OutputOptions OutputOptions { get; set; }
+        
         /// <value>
-        /// The saved report ID which can also be used to generate a query.
+        /// The identifier of the saved Cost Analysis report used by this schedule.
+        /// For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties.
+        /// Must not be specified for INVOICE_RECONCILIATION.
+        /// 
         /// </value>
         [JsonProperty(PropertyName = "savedReportId")]
         public string SavedReportId { get; set; }
+        
+        /// <value>
+        /// The OCID of the billing invoice for which to generate the reconciliation report.
+        /// Required when reportType is INVOICE_RECONCILIATION and
+        /// scheduleRecurrences is ONETIME.
+        /// Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "invoiceId")]
+        public string InvoiceId { get; set; }
         
         /// <remarks>
         /// Required
@@ -81,7 +121,7 @@ namespace Oci.UsageapiService.Models
         /// <value>
         /// Specifies the frequency according to when the schedule will be run,
         /// in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10).
-        /// Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+        /// Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
         /// 
         /// </value>
         /// <remarks>

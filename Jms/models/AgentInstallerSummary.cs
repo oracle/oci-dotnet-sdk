@@ -74,7 +74,7 @@ namespace Oci.JmsService.Models
         public System.Nullable<OsFamily> OsFamily { get; set; }
         
         /// <value>
-        /// The target operating system architecture for the installer.
+        /// The target operating system architecture for the installer. Deprecated, X86 enum value.
         /// </value>
         /// <remarks>
         /// Required
@@ -85,7 +85,7 @@ namespace Oci.JmsService.Models
         public System.Nullable<PlatformArchitectureType> PlatformArchitecture { get; set; }
         
         /// <value>
-        /// The package type (typically the file extension) of the agent software included in the installer.
+        /// Deprecated. The package type (typically the file extension) of the agent software included in the installer.
         /// </value>
         /// <remarks>
         /// Required

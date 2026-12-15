@@ -63,6 +63,12 @@ namespace Oci.JmsService.Models
         public string ApplicationType { get; set; }
         
         /// <value>
+        /// The labels assigned to the deployed application, ordered by name.
+        /// </value>
+        [JsonProperty(PropertyName = "labels")]
+        public System.Collections.Generic.List<ApplicationLabel> Labels { get; set; }
+        
+        /// <value>
         /// Whether or not the deployed application is clustered.
         /// 
         /// </value>
@@ -70,14 +76,14 @@ namespace Oci.JmsService.Models
         public System.Nullable<bool> IsClustered { get; set; }
         
         /// <value>
-        /// The approximate count of Java Server instances running the deployed application.
+        /// The approximate count of Java Server instances running the deployed application in the last 24 hours.
         /// 
         /// </value>
         [JsonProperty(PropertyName = "approximateJavaServerInstanceCount")]
         public System.Nullable<int> ApproximateJavaServerInstanceCount { get; set; }
         
         /// <value>
-        /// The approximate count of libraries in the deployed application.
+        /// The approximate count of libraries in the deployed application in the last 24 hours.
         /// 
         /// </value>
         [JsonProperty(PropertyName = "approximateLibraryCount")]

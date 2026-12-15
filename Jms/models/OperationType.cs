@@ -51,6 +51,10 @@ namespace Oci.JmsService.Models
       ScanLibraryDynamicUsage,
       [EnumMember(Value = "EXPORT_DATA_CSV")]
       ExportDataCsv,
+      [EnumMember(Value = "EXPORT_LABELS")]
+      ExportLabels,
+      [EnumMember(Value = "IMPORT_LABELS")]
+      ImportLabels,
       [EnumMember(Value = "CREATE_DRS_FILE")]
       CreateDrsFile,
       [EnumMember(Value = "UPDATE_DRS_FILE")]

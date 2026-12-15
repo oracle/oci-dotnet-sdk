@@ -100,13 +100,13 @@ namespace Oci.JmsService.Models
         public OperatingSystem OperatingSystem { get; set; }
         
         /// <value>
-        /// The approximate count of applications running on this installation
+        /// The approximate count of applications running on this installation in the last 24 hours.
         /// </value>
         [JsonProperty(PropertyName = "approximateApplicationCount")]
         public System.Nullable<int> ApproximateApplicationCount { get; set; }
         
         /// <value>
-        /// The approximate count of managed instances reporting this installation
+        /// The approximate count of managed instances reporting this installation in the last 24 hours.
         /// </value>
         [JsonProperty(PropertyName = "approximateManagedInstanceCount")]
         public System.Nullable<int> ApproximateManagedInstanceCount { get; set; }

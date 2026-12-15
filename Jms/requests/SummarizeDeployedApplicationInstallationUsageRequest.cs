@@ -78,6 +78,14 @@ namespace Oci.JmsService.Requests
         public string ApplicationName { get; set; }
         
         /// <value>
+        /// Filter results with labels containing the given value.
+        /// Multiple values are OR-ed.
+        /// 
+        /// </value>
+        [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Query, "labelsContains", Oci.Common.Http.CollectionFormatType.Multi)]
+        public System.Collections.Generic.List<string> LabelsContains { get; set; }
+        
+        /// <value>
         /// Filter the list with application source path contains the given value.
         /// </value>
         [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Query, "applicationSourcePathContains")]

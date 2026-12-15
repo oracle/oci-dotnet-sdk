@@ -64,7 +64,7 @@ namespace Oci.JmsService.Models
         public string CompartmentId { get; set; }
         
         /// <value>
-        /// The approximate count of all unique Java Runtimes in the Fleet in the past seven days.
+        /// The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours.
         /// This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// 
         /// </value>
@@ -76,7 +76,7 @@ namespace Oci.JmsService.Models
         public System.Nullable<int> ApproximateJreCount { get; set; }
         
         /// <value>
-        /// The approximate count of all unique Java installations in the Fleet in the past seven days.
+        /// The approximate count of all unique Java installations in the Fleet in the last 24 hours.
         /// This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// 
         /// </value>
@@ -88,7 +88,7 @@ namespace Oci.JmsService.Models
         public System.Nullable<int> ApproximateInstallationCount { get; set; }
         
         /// <value>
-        /// The approximate count of all unique applications in the Fleet in the past seven days.
+        /// The approximate count of all unique applications in the Fleet in the last 24 hours.
         /// This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// 
         /// </value>
@@ -100,7 +100,7 @@ namespace Oci.JmsService.Models
         public System.Nullable<int> ApproximateApplicationCount { get; set; }
         
         /// <value>
-        /// The approximate count of all unique managed instances in the Fleet in the past seven days.
+        /// The approximate count of all unique managed instances in the Fleet in the last 24 hours.
         /// This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// 
         /// </value>
@@ -112,7 +112,7 @@ namespace Oci.JmsService.Models
         public System.Nullable<int> ApproximateManagedInstanceCount { get; set; }
         
         /// <value>
-        /// The approximate count of all unique Java servers in the Fleet in the past seven days.
+        /// The approximate count of all unique Java servers in the Fleet in the last 24 hours.
         /// This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// 
         /// </value>
@@ -124,7 +124,7 @@ namespace Oci.JmsService.Models
         public System.Nullable<int> ApproximateJavaServerCount { get; set; }
         
         /// <value>
-        /// The approximate count of all unique libraries in the Fleet in the past seven days.
+        /// The approximate count of all unique libraries in the Fleet in the last 24 hours.
         /// This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// 
         /// </value>
@@ -136,7 +136,7 @@ namespace Oci.JmsService.Models
         public System.Nullable<int> ApproximateLibraryCount { get; set; }
         
         /// <value>
-        /// The approximate count of all unique library vulnerabilities in the Fleet in the past seven days.
+        /// The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours.
         /// This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// 
         /// </value>
@@ -162,6 +162,7 @@ namespace Oci.JmsService.Models
         public System.Nullable<bool> IsAdvancedFeaturesEnabled { get; set; }
         
         /// <value>
+        /// Deprecated
         /// Whether or not export setting is enabled in this Fleet.
         /// 
         /// </value>

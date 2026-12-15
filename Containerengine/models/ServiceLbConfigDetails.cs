@@ -44,5 +44,15 @@ namespace Oci.ContainerengineService.Models
         [JsonProperty(PropertyName = "backendNsgIds")]
         public System.Collections.Generic.List<string> BackendNsgIds { get; set; }
         
+        /// <value>
+        /// Ordered default subnet selections for Kubernetes Service load balancers.
+        /// Allows at most one `PUBLIC` item and one `PRIVATE` item. Each
+        /// item contains one regional subnet or an ordered pair of AD-local subnets;
+        /// the first subnet is used by Network Load Balancers.
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "loadBalancerSubnetSets")]
+        public System.Collections.Generic.List<LoadBalancerSubnetSetDetails> LoadBalancerSubnetSets { get; set; }
+        
     }
 }

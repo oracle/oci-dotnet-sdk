@@ -22,7 +22,10 @@ namespace Oci.ContainerengineService.Models
     {
         
         /// <value>
-        /// The OCIDs of the subnets used for Kubernetes services load balancers.
+        /// The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated,
+        /// use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the
+        /// serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
+        /// 
         /// </value>
         [JsonProperty(PropertyName = "serviceLbSubnetIds")]
         public System.Collections.Generic.List<string> ServiceLbSubnetIds { get; set; }

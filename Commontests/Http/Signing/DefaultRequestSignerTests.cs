@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2020, 2026, Oracle and/or its affiliates. All rights reserved.
  * This software is dual-licensed to you under the Universal Permissive License (UPL) 1.0 as shown at https://oss.oracle.com/licenses/upl or Apache License 2.0 as shown at http://www.apache.org/licenses/LICENSE-2.0. You may choose either license.
  */
@@ -14,7 +14,6 @@ using Oci.Common.Auth;
 using Oci.Common.Http.Signing.Internal;
 using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Parameters;
-using Org.BouncyCastle.Math;
 using Xunit;
 
 namespace Oci.Common.Http.Signing
@@ -25,7 +24,7 @@ namespace Oci.Common.Http.Signing
         private const string OBO_TOKEN = "FakeOBOToken";
         private static readonly NLog.Logger logger = NLog.LogManager.GetCurrentClassLogger();
         private readonly Mock<IBasicAuthenticationDetailsProvider> authProviderMock;
-        private readonly Mock<RsaKeyParameters> rsaKeyParamMock;
+        private static readonly RsaKeyParameters privateKey = (RsaKeyParameters)new SessionKey().GetKeyPair().Private;
         private readonly Mock<ISignatureSigner> signerMock;
 
         public DefaultRequestSignerTests()
@@ -33,8 +32,7 @@ namespace Oci.Common.Http.Signing
             authProviderMock = new Mock<IBasicAuthenticationDetailsProvider>();
             authProviderMock.Setup(p => p.KeyId).Returns("dummy-key-id");
 
-            rsaKeyParamMock = new Mock<RsaKeyParameters>(true, new BigInteger("1"), new BigInteger("2"));
-            authProviderMock.Setup(p => p.GetPrivateKey()).Returns(rsaKeyParamMock.Object);
+            authProviderMock.Setup(p => p.GetPrivateKey()).Returns(privateKey);
 
             signerMock = new Mock<ISignatureSigner>();
 

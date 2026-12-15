@@ -106,6 +106,12 @@ namespace Oci.RedisService.Models
         public string PrimaryEndpointIpAddress { get; set; }
         
         /// <value>
+        /// The private IPv6 address of the API endpoint for the cluster's primary node.
+        /// </value>
+        [JsonProperty(PropertyName = "primaryEndpointIpv6Address")]
+        public string PrimaryEndpointIpv6Address { get; set; }
+        
+        /// <value>
         /// The fully qualified domain name (FQDN) of the API endpoint for the cluster's replica nodes.
         /// </value>
         /// <remarks>
@@ -126,6 +132,12 @@ namespace Oci.RedisService.Models
         public string ReplicasEndpointIpAddress { get; set; }
         
         /// <value>
+        /// The private IPv6 address of the API endpoint for the cluster's replica nodes.
+        /// </value>
+        [JsonProperty(PropertyName = "replicasEndpointIpv6Address")]
+        public string ReplicasEndpointIpv6Address { get; set; }
+        
+        /// <value>
         /// The fully qualified domain name (FQDN) of the API endpoint for sharded cluster discovery.
         /// </value>
         [JsonProperty(PropertyName = "discoveryFqdn")]
@@ -136,6 +148,12 @@ namespace Oci.RedisService.Models
         /// </value>
         [JsonProperty(PropertyName = "discoveryEndpointIpAddress")]
         public string DiscoveryEndpointIpAddress { get; set; }
+        
+        /// <value>
+        /// The private IPv6 address of the API endpoint for sharded cluster discovery.
+        /// </value>
+        [JsonProperty(PropertyName = "discoveryEndpointIpv6Address")]
+        public string DiscoveryEndpointIpv6Address { get; set; }
         
         /// <value>
         /// The OCI Cache engine version that the cluster is running.

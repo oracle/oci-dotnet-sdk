@@ -67,6 +67,18 @@ namespace Oci.JmsService.Models
         public string ApplicationType { get; set; }
         
         /// <value>
+        /// The JMS assigned name for a well-known application.
+        /// </value>
+        [JsonProperty(PropertyName = "jmsAssignedName")]
+        public string JmsAssignedName { get; set; }
+        
+        /// <value>
+        /// The labels assigned to the application installation, ordered by name.
+        /// </value>
+        [JsonProperty(PropertyName = "labels")]
+        public System.Collections.Generic.List<ApplicationLabel> Labels { get; set; }
+        
+        /// <value>
         /// The full path on which the application installation was detected.
         /// </value>
         [JsonProperty(PropertyName = "installationPath")]
@@ -87,25 +99,25 @@ namespace Oci.JmsService.Models
         public System.Collections.Generic.List<OperatingSystem> OperatingSystems { get; set; }
         
         /// <value>
-        /// The approximate count of installations running this application.
+        /// The approximate count of installations running this application in the last 24 hours.
         /// </value>
         [JsonProperty(PropertyName = "approximateInstallationCount")]
         public System.Nullable<int> ApproximateInstallationCount { get; set; }
         
         /// <value>
-        /// The approximate count of Java Runtimes running this application.
+        /// The approximate count of Java Runtimes running this application in the last 24 hours.
         /// </value>
         [JsonProperty(PropertyName = "approximateJreCount")]
         public System.Nullable<int> ApproximateJreCount { get; set; }
         
         /// <value>
-        /// The approximate count of managed instances reporting this application.
+        /// The approximate count of managed instances reporting this application in the last 24 hours.
         /// </value>
         [JsonProperty(PropertyName = "approximateManagedInstanceCount")]
         public System.Nullable<int> ApproximateManagedInstanceCount { get; set; }
         
         /// <value>
-        /// The approximate count of libraries in this application.
+        /// The approximate count of libraries in this application in the last 24 hours.
         /// </value>
         [JsonProperty(PropertyName = "approximateLibraryCount")]
         public System.Nullable<int> ApproximateLibraryCount { get; set; }

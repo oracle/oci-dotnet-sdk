@@ -24,6 +24,10 @@ namespace Oci.JmsService.Models
       [EnumMember(Value = "LOG_RESOURCE_POLICY")]
       LogResourcePolicy,
       [EnumMember(Value = "NO_FLEET")]
-      NoFleet
+      NoFleet,
+      [EnumMember(Value = "UPDATE_PROBLEM")]
+      UpdateProblem,
+      [EnumMember(Value = "GENERIC_ERROR")]
+      GenericError
   }
 }
