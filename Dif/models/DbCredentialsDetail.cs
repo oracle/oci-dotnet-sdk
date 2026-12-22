@@ -16,13 +16,13 @@ using Newtonsoft.Json.Converters;
 namespace Oci.DifService.Models
 {
     /// <summary>
-    /// DB credentials for ADB connection.
+    /// Database credentials for ADB and PostgreSQL artifact deployment connections.
     /// </summary>
     public class DbCredentialsDetail 
     {
         
         /// <value>
-        /// Username for ADB to be created or updated.
+        /// Database username associated with the Vault secret.
         /// </value>
         /// <remarks>
         /// Required

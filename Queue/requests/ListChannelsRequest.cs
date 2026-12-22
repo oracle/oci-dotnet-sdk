@@ -31,6 +31,8 @@ namespace Oci.QueueService.Requests
         
         /// <value>
         /// Optional parameter to specify a consumer group.
+        /// FIFO queues do not support consumer groups. Supplying this parameter for a FIFO queue is invalid.
+        /// 
         /// </value>
         [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Query, "consumerGroupId")]
         public string ConsumerGroupId { get; set; }
@@ -55,6 +57,8 @@ namespace Oci.QueueService.Requests
         
         /// <value>
         /// Optional parameter to filter the channels.
+        /// For FIFO GetMessages, this value selects exactly one channel by its channel ID. If omitted, the service selects a random channel with deliverable messages and no in-flight messages.
+        /// 
         /// </value>
         [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Query, "channelFilter")]
         public string ChannelFilter { get; set; }

@@ -30,6 +30,14 @@ namespace Oci.DifService.Models
       [EnumMember(Value = "DEPLOY_ARTIFACTS")]
       DeployArtifacts,
       [EnumMember(Value = "ADD_SERVICE_IN_STACK")]
-      AddServiceInStack
+      AddServiceInStack,
+      [EnumMember(Value = "CREATE_ADD_RETRY_STACK")]
+      CreateAddRetryStack,
+      [EnumMember(Value = "CP_HEALTH_WORKFLOW")]
+      CpHealthWorkflow,
+      [EnumMember(Value = "AD_HEALTH_WORKFLOW")]
+      AdHealthWorkflow,
+      [EnumMember(Value = "DELETE_HEALTH_WORKFLOW")]
+      DeleteHealthWorkflow
   }
 }

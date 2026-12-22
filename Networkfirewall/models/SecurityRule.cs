@@ -69,6 +69,9 @@ namespace Oci.NetworkfirewallService.Models
         [JsonConverter(typeof(Oci.Common.Utils.ResponseEnumConverter))]
         public System.Nullable<TrafficInspectionType> Inspection { get; set; }
         
+        [JsonProperty(PropertyName = "inspectionProfiles")]
+        public SecurityRuleInspectionProfiles InspectionProfiles { get; set; }
+        
         [JsonProperty(PropertyName = "position")]
         public RulePosition Position { get; set; }
         

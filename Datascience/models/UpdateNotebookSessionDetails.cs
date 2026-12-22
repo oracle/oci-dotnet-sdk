@@ -50,6 +50,9 @@ namespace Oci.DatascienceService.Models
         [JsonProperty(PropertyName = "notebookSessionRuntimeConfigDetails")]
         public NotebookSessionRuntimeConfigDetails NotebookSessionRuntimeConfigDetails { get; set; }
         
+        [JsonProperty(PropertyName = "notebookSessionIngressConfigDetails")]
+        public NotebookSessionIngressConfigDetails NotebookSessionIngressConfigDetails { get; set; }
+        
         /// <value>
         /// Collection of NotebookSessionStorageMountConfigurationDetails.
         /// </value>

@@ -25,6 +25,13 @@ namespace Oci.NetworkfirewallService.Models
     {
         
         /// <value>
+        /// Type of URL list. Individual URL list operations return CUSTOM; PREDEFINED entries are available only through ListUrlLists.
+        /// </value>
+        [JsonProperty(PropertyName = "type")]
+        [JsonConverter(typeof(Oci.Common.Utils.ResponseEnumConverter))]
+        public System.Nullable<UrlListType> Type { get; set; }
+        
+        /// <value>
         /// Unique name identifier for the URL list.
         /// </value>
         /// <remarks>

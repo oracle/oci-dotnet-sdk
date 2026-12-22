@@ -263,33 +263,6 @@ namespace Oci.LoadbalancerService.Models
     {
         
         /// <value>
-        /// A friendly name for the SSL cipher suite. It must be unique and it cannot be changed.
-        /// <br/>
-        /// **Note:** The name of your user-defined cipher suite must not be the same as any of Oracle's predefined or
-        ///           reserved SSL cipher suite names:
-        /// <br/>
-        /// * oci-default-ssl-cipher-suite-v1
-        /// * oci-modern-ssl-cipher-suite-v1
-        /// * oci-compatible-ssl-cipher-suite-v1
-        /// * oci-wider-compatible-ssl-cipher-suite-v1
-        /// * oci-customized-ssl-cipher-suite
-        /// * oci-default-http2-ssl-cipher-suite-v1
-        /// * oci-default-http2-tls-13-ssl-cipher-suite-v1
-        /// * oci-default-http2-tls-12-13-ssl-cipher-suite-v1
-        /// * oci-tls-13-recommended-ssl-cipher-suite-v1
-        /// * oci-tls-12-13-wider-ssl-cipher-suite-v1
-        /// * oci-tls-11-12-13-wider-ssl-cipher-suite-v1
-        /// <br/>
-        /// Example: example_cipher_suite
-        /// </value>
-        /// <remarks>
-        /// Required
-        /// </remarks>
-        [Required(ErrorMessage = "Name is required.")]
-        [JsonProperty(PropertyName = "name")]
-        public string Name { get; set; }
-        
-        /// <value>
         /// A list of SSL ciphers the load balancer must support for HTTPS or SSL connections.
         /// <br/>
         /// The following ciphers are valid values for this property:
@@ -411,6 +384,33 @@ namespace Oci.LoadbalancerService.Models
         [Required(ErrorMessage = "Ciphers is required.")]
         [JsonProperty(PropertyName = "ciphers")]
         public System.Collections.Generic.List<string> Ciphers { get; set; }
+        
+        /// <value>
+        /// A friendly name for the SSL cipher suite. It must be unique and it cannot be changed.
+        /// <br/>
+        /// **Note:** The name of your user-defined cipher suite must not be the same as any of Oracle's predefined or
+        ///           reserved SSL cipher suite names:
+        /// <br/>
+        /// * oci-default-ssl-cipher-suite-v1
+        /// * oci-modern-ssl-cipher-suite-v1
+        /// * oci-compatible-ssl-cipher-suite-v1
+        /// * oci-wider-compatible-ssl-cipher-suite-v1
+        /// * oci-customized-ssl-cipher-suite
+        /// * oci-default-http2-ssl-cipher-suite-v1
+        /// * oci-default-http2-tls-13-ssl-cipher-suite-v1
+        /// * oci-default-http2-tls-12-13-ssl-cipher-suite-v1
+        /// * oci-tls-13-recommended-ssl-cipher-suite-v1
+        /// * oci-tls-12-13-wider-ssl-cipher-suite-v1
+        /// * oci-tls-11-12-13-wider-ssl-cipher-suite-v1
+        /// <br/>
+        /// Example: example_cipher_suite
+        /// </value>
+        /// <remarks>
+        /// Required
+        /// </remarks>
+        [Required(ErrorMessage = "Name is required.")]
+        [JsonProperty(PropertyName = "name")]
+        public string Name { get; set; }
         
     }
 }

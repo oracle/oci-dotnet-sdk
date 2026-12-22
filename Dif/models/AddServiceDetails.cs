@@ -89,5 +89,41 @@ namespace Oci.DifService.Models
         [JsonProperty(PropertyName = "oke")]
         public System.Collections.Generic.List<OkeDetail> Oke { get; set; }
         
+        /// <value>
+        /// Managed Kafka cluster details if managedkafka is included in the services to be added.
+        /// </value>
+        [JsonProperty(PropertyName = "managedkafka")]
+        public System.Collections.Generic.List<ManagedKafkaDetail> Managedkafka { get; set; }
+        
+        /// <value>
+        /// Data Integration Details if Data Integration is included in services to be added.
+        /// </value>
+        [JsonProperty(PropertyName = "dataintegration")]
+        public System.Collections.Generic.List<DataIntegrationDetail> Dataintegration { get; set; }
+        
+        /// <value>
+        /// Enterprise AI details if enterpriseai is included in services to be added.
+        /// </value>
+        [JsonProperty(PropertyName = "enterpriseai")]
+        public System.Collections.Generic.List<EnterpriseAiDetail> Enterpriseai { get; set; }
+        
+        /// <value>
+        /// OpenSearch details if opensearch is included in services to be added.
+        /// </value>
+        [JsonProperty(PropertyName = "opensearch")]
+        public System.Collections.Generic.List<OpenSearchDetail> Opensearch { get; set; }
+        
+        /// <value>
+        /// PostgreSql DB System details if postgresql is included in the services to be added.
+        /// </value>
+        [JsonProperty(PropertyName = "postgresql")]
+        public System.Collections.Generic.List<PostgreSqlDbSystemDetail> Postgresql { get; set; }
+        
+        /// <value>
+        /// OCI Cache details if CACHE is included in services to be added.
+        /// </value>
+        [JsonProperty(PropertyName = "cache")]
+        public System.Collections.Generic.List<CacheServiceDetail> Cache { get; set; }
+        
     }
 }

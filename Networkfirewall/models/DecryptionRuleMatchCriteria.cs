@@ -33,5 +33,25 @@ namespace Oci.NetworkfirewallService.Models
         [JsonProperty(PropertyName = "destinationAddress")]
         public System.Collections.Generic.List<string> DestinationAddress { get; set; }
         
+        /// <value>
+        /// An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+        /// </value>
+        [JsonProperty(PropertyName = "services")]
+        public System.Collections.Generic.List<string> Services { get; set; }
+        
+        /// <value>
+        /// An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "url")]
+        public System.Collections.Generic.List<string> Url { get; set; }
+        
+        /// <value>
+        /// An array of predefined URL category names to be evaluated against the request URL.
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "predefinedUrlCategory")]
+        public System.Collections.Generic.List<string> PredefinedUrlCategory { get; set; }
+        
     }
 }

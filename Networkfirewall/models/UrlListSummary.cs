@@ -22,7 +22,14 @@ namespace Oci.NetworkfirewallService.Models
     {
         
         /// <value>
-        /// Name of URL List
+        /// Identifies a customer-managed URL list (CUSTOM) or a read-only predefined URL category (PREDEFINED).
+        /// </value>
+        [JsonProperty(PropertyName = "type")]
+        [JsonConverter(typeof(Oci.Common.Utils.ResponseEnumConverter))]
+        public System.Nullable<UrlListType> Type { get; set; }
+        
+        /// <value>
+        /// Name of the custom URL list (2 to 28 characters) or, only when urlListType is PREDEFINED, the predefined category (2 to 128 characters).
         /// </value>
         /// <remarks>
         /// Required
@@ -32,17 +39,15 @@ namespace Oci.NetworkfirewallService.Models
         public string Name { get; set; }
         
         /// <value>
-        /// Total count of URLs in the URL List
+        /// Total count of URLs in the custom URL list. Always returned for CUSTOM, including when urlListType is omitted.
+        /// Omitted only for PREDEFINED catalog entries, whose URL pattern counts are not exposed.
+        /// 
         /// </value>
-        /// <remarks>
-        /// Required
-        /// </remarks>
-        [Required(ErrorMessage = "TotalUrls is required.")]
         [JsonProperty(PropertyName = "totalUrls")]
         public System.Nullable<int> TotalUrls { get; set; }
         
         /// <value>
-        /// OCID of the Network Firewall Policy this mapped secret belongs to.
+        /// OCID of the Network Firewall Policy used to list this entry.
         /// </value>
         /// <remarks>
         /// Required

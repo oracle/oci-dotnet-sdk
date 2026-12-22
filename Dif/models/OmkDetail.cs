@@ -16,7 +16,7 @@ using Newtonsoft.Json.Converters;
 namespace Oci.DifService.Models
 {
     /// <summary>
-    /// Details to reference an existing Oracle Managed Kubernetes environment.
+    /// Details to reference an existing Oracle Managed Kubernetes environment or provide details to create a new OMK cluster namespace.
     /// </summary>
     public class OmkDetail 
     {
@@ -32,34 +32,25 @@ namespace Oci.DifService.Models
         public string InstanceId { get; set; }
         
         /// <value>
-        /// OCID of existing OMK cluster-namespace.
+        /// OCID of existing OMK cluster-namespace. Required when newOmkDetails is not provided.
         /// </value>
-        /// <remarks>
-        /// Required
-        /// </remarks>
-        [Required(ErrorMessage = "ClusterNamespaceId is required.")]
         [JsonProperty(PropertyName = "clusterNamespaceId")]
         public string ClusterNamespaceId { get; set; }
         
         /// <value>
-        /// OCID of cluster assigned to OMK cluster-namespace.
+        /// OCID of cluster assigned to OMK cluster-namespace. Required when newOmkDetails is not provided.
         /// </value>
-        /// <remarks>
-        /// Required
-        /// </remarks>
-        [Required(ErrorMessage = "ClusterId is required.")]
         [JsonProperty(PropertyName = "clusterId")]
         public string ClusterId { get; set; }
         
         /// <value>
-        /// Kubernetes namespace-name of OMK cluster-namespace.
+        /// Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
         /// </value>
-        /// <remarks>
-        /// Required
-        /// </remarks>
-        [Required(ErrorMessage = "NamespaceName is required.")]
         [JsonProperty(PropertyName = "namespaceName")]
         public string NamespaceName { get; set; }
+        
+        [JsonProperty(PropertyName = "newOmkDetails")]
+        public NewOmkDetails NewOmkDetails { get; set; }
         
     }
 }

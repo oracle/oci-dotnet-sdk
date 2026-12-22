@@ -36,6 +36,12 @@ namespace Oci.EmailService.Requests
         public string OpcRequestId { get; set; }
         
         /// <value>
+        /// A filter to only return resources that match the given email domain resource exactly.
+        /// </value>
+        [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Query, "emailDomainId")]
+        public string EmailDomainId { get; set; }
+        
+        /// <value>
         /// The current state of a sender.
         /// </value>
         [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Query, "lifecycleState")]

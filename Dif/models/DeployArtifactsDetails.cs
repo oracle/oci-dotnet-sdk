@@ -48,10 +48,22 @@ namespace Oci.DifService.Models
         public string SubnetId { get; set; }
         
         /// <value>
+        /// Object Storage bucket instance id for archiving artifacts required for AIDP.
+        /// </value>
+        [JsonProperty(PropertyName = "archiveBucketInstanceId")]
+        public string ArchiveBucketInstanceId { get; set; }
+        
+        /// <value>
         /// ADB artifact details if adb is included in the services.
         /// </value>
         [JsonProperty(PropertyName = "adb")]
         public System.Collections.Generic.List<AdbArtifactsDetail> Adb { get; set; }
+        
+        /// <value>
+        /// PostgreSQL artifact details if postgresql is included in the services.
+        /// </value>
+        [JsonProperty(PropertyName = "postgresql")]
+        public System.Collections.Generic.List<PostgresqlArtifactsDetail> Postgresql { get; set; }
         
         /// <value>
         /// GGCS artifact details if ggcs is included in the services.
@@ -76,6 +88,30 @@ namespace Oci.DifService.Models
         /// </value>
         [JsonProperty(PropertyName = "oke")]
         public System.Collections.Generic.List<OkeArtifactsDetail> Oke { get; set; }
+        
+        /// <value>
+        /// Managed Kafka artifact details if managed kafka is included in the services.
+        /// </value>
+        [JsonProperty(PropertyName = "managedkafka")]
+        public System.Collections.Generic.List<ManagedKafkaArtifactsDetail> Managedkafka { get; set; }
+        
+        /// <value>
+        /// DataIntegration artifact details if DataIntegration is included in the services.
+        /// </value>
+        [JsonProperty(PropertyName = "dataintegration")]
+        public System.Collections.Generic.List<DataIntegrationArtifactsDetail> Dataintegration { get; set; }
+        
+        /// <value>
+        /// Enterprise AI artifact details if enterpriseai is included in the services.
+        /// </value>
+        [JsonProperty(PropertyName = "enterpriseai")]
+        public System.Collections.Generic.List<EnterpriseAiArtifactsDetail> Enterpriseai { get; set; }
+        
+        /// <value>
+        /// AIDP artifact details if aidataplatform is included in the services.
+        /// </value>
+        [JsonProperty(PropertyName = "aidataplatform")]
+        public System.Collections.Generic.List<AidpArtifactsDetail> Aidataplatform { get; set; }
         
     }
 }

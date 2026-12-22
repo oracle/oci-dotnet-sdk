@@ -107,6 +107,12 @@ namespace Oci.DifService.Models
         public System.Collections.Generic.List<ObjectStorageDetail> Objectstorage { get; set; }
         
         /// <value>
+        /// DataIntegration Details if DataIntegration is included in services.
+        /// </value>
+        [JsonProperty(PropertyName = "dataintegration")]
+        public System.Collections.Generic.List<DataIntegrationDetail> Dataintegration { get; set; }
+        
+        /// <value>
         /// GenAI Details if genai is included in services.
         /// </value>
         [JsonProperty(PropertyName = "genai")]
@@ -129,6 +135,36 @@ namespace Oci.DifService.Models
         /// </value>
         [JsonProperty(PropertyName = "oke")]
         public System.Collections.Generic.List<OkeDetail> Oke { get; set; }
+        
+        /// <value>
+        /// Managed Kafka cluster details if managedkafka is included in the services.
+        /// </value>
+        [JsonProperty(PropertyName = "managedkafka")]
+        public System.Collections.Generic.List<ManagedKafkaDetail> Managedkafka { get; set; }
+        
+        /// <value>
+        /// Enterprise AI application details if enterpriseai is included in services.
+        /// </value>
+        [JsonProperty(PropertyName = "enterpriseai")]
+        public System.Collections.Generic.List<EnterpriseAiDetail> Enterpriseai { get; set; }
+        
+        /// <value>
+        /// OpenSearch cluster details if opensearch is included in services.
+        /// </value>
+        [JsonProperty(PropertyName = "opensearch")]
+        public System.Collections.Generic.List<OpenSearchDetail> Opensearch { get; set; }
+        
+        /// <value>
+        /// PostgreSql DB System details if postgresql is included in the services.
+        /// </value>
+        [JsonProperty(PropertyName = "postgresql")]
+        public System.Collections.Generic.List<PostgreSqlDbSystemDetail> Postgresql { get; set; }
+        
+        /// <value>
+        /// OCI Cache details if CACHE is included in services.
+        /// </value>
+        [JsonProperty(PropertyName = "cache")]
+        public System.Collections.Generic.List<CacheServiceDetail> Cache { get; set; }
         
         /// <value>
         /// Details of the service onboarded for the data intelligence stack.
