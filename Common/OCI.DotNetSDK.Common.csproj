@@ -19,6 +19,7 @@
     <PackageReference Include="System.ComponentModel.Annotations" Version="4.7.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
   </ItemGroup>
   <ItemGroup>
@@ -26,4 +27,11 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
+  <Target Name="ValidateNewtonsoftJsonReference" BeforeTargets="CoreCompile" DependsOnTargets="ResolveAssemblyReferences">
+    <GetAssemblyIdentity AssemblyFiles="@(ReferencePath->WithMetadataValue('Filename', 'Newtonsoft.Json'))">
+      <Output TaskParameter="Assemblies" ItemName="_NewtonsoftJsonIdentity" />
+    </GetAssemblyIdentity>
+    <Error Condition="'@(_NewtonsoftJsonIdentity->'%(Version)')' != '13.0.0.0' Or '@(_NewtonsoftJsonIdentity->'%(PublicKeyToken)')' != '30ad4fe6b2a6aeed'"
+           Text="OCI.DotNetSDK.Common requires the signed Newtonsoft.Json 13.0.4 package (assembly version 13.0.0.0). Resolved: @(_NewtonsoftJsonIdentity)." />
+  </Target>
 </Project>

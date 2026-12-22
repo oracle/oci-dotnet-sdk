@@ -17,6 +17,8 @@ namespace Oci.QueueService.Models
 {
     /// <summary>
     /// A list of messages from a queue.
+    /// For FIFO queues, all messages in a response belong to one channel, identified by metadata.channelId, and are returned in channel order.
+    /// 
     /// </summary>
     public class GetMessages 
     {

@@ -69,6 +69,10 @@ namespace Oci.FusionappsService.Models
             AnalyticsWarehouse,
             [EnumMember(Value = "FUSION_DATA_INTELLIGENCE")]
             FusionDataIntelligence,
+            [EnumMember(Value = "EPM")]
+            Epm,
+            [EnumMember(Value = "EPM_APPMAN")]
+            EpmAppman,
             [EnumMember(Value = "VBCS")]
             Vbcs,
             [EnumMember(Value = "VISUAL_BUILDER_STUDIO")]

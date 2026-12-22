@@ -34,6 +34,18 @@ namespace Oci.DifService.Models
       [EnumMember(Value = "OMK")]
       Omk,
       [EnumMember(Value = "OKE")]
-      Oke
+      Oke,
+      [EnumMember(Value = "MANAGEDKAFKA")]
+      Managedkafka,
+      [EnumMember(Value = "CACHE")]
+      Cache,
+      [EnumMember(Value = "DATAINTEGRATION")]
+      Dataintegration,
+      [EnumMember(Value = "ENTERPRISEAI")]
+      Enterpriseai,
+      [EnumMember(Value = "OPENSEARCH")]
+      Opensearch,
+      [EnumMember(Value = "POSTGRESQL")]
+      Postgresql
   }
 }

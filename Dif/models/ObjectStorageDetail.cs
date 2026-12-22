@@ -60,5 +60,8 @@ namespace Oci.DifService.Models
         [JsonConverter(typeof(Oci.Common.Utils.ResponseEnumConverter))]
         public System.Nullable<AutoTiering> AutoTiering { get; set; }
         
+        [JsonProperty(PropertyName = "externalDataLake")]
+        public BucketReference ExternalDataLake { get; set; }
+        
     }
 }

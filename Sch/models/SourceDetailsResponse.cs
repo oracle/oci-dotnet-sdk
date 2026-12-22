@@ -27,9 +27,6 @@ namespace Oci.SchService.Models
     [JsonConverter(typeof(SourceDetailsResponseModelConverter))]
     public class SourceDetailsResponse 
     {
-        
-        [JsonProperty(PropertyName = "privateEndpointMetadata")]
-        public PrivateEndpointMetadata PrivateEndpointMetadata { get; set; }
                 ///
         /// <value>
         /// The type discriminator.
@@ -47,6 +44,9 @@ namespace Oci.SchService.Models
             Plugin
         };
 
+        
+        [JsonProperty(PropertyName = "privateEndpointMetadata")]
+        public PrivateEndpointMetadata PrivateEndpointMetadata { get; set; }
         
     }
 

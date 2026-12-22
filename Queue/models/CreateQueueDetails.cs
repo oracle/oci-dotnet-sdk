@@ -42,6 +42,16 @@ namespace Oci.QueueService.Models
         public string CompartmentId { get; set; }
         
         /// <value>
+        /// The queue type. The default is `STANDARD`.
+        /// </value>
+        [JsonProperty(PropertyName = "queueType")]
+        [JsonConverter(typeof(StringEnumConverter))]
+        public System.Nullable<QueueType> QueueType { get; set; }
+        
+        [JsonProperty(PropertyName = "fifoConfig")]
+        public FifoQueueConfig FifoConfig { get; set; }
+        
+        /// <value>
         /// The retention period of messages in the queue, in seconds.
         /// </value>
         [JsonProperty(PropertyName = "retentionInSeconds")]
@@ -78,7 +88,9 @@ namespace Oci.QueueService.Models
         public string CustomEncryptionKeyId { get; set; }
         
         /// <value>
-        /// The capability to add on the queue
+        /// The capability to add on the queue.
+        /// FIFO queues do not support the CONSUMER_GROUPS capability.
+        /// 
         /// </value>
         [JsonProperty(PropertyName = "capabilities")]
         public System.Collections.Generic.List<CapabilityDetails> Capabilities { get; set; }

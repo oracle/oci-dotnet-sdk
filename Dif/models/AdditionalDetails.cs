@@ -58,6 +58,24 @@ namespace Oci.DifService.Models
         public string PrivateEndpointId { get; set; }
         
         /// <value>
+        /// OCID of Enterprise AI private endpoint.
+        /// </value>
+        [JsonProperty(PropertyName = "enterpriseAiPrivateEndpointId")]
+        public string EnterpriseAiPrivateEndpointId { get; set; }
+        
+        /// <value>
+        /// Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured vector stores use vs_* identifiers.
+        /// </value>
+        [JsonProperty(PropertyName = "vectorStoreId")]
+        public string VectorStoreId { get; set; }
+        
+        /// <value>
+        /// OCID of Enterprise AI project.
+        /// </value>
+        [JsonProperty(PropertyName = "projectId")]
+        public string ProjectId { get; set; }
+        
+        /// <value>
         /// OCID of cluster assigned to OMK cluster-namespace.
         /// </value>
         [JsonProperty(PropertyName = "clusterId")]
@@ -68,6 +86,39 @@ namespace Oci.DifService.Models
         /// </value>
         [JsonProperty(PropertyName = "namespaceName")]
         public string NamespaceName { get; set; }
+        
+        /// <value>
+        /// OKE node pools created for the cluster.
+        /// </value>
+        [JsonProperty(PropertyName = "nodePools")]
+        public System.Collections.Generic.List<OkeNodePoolAdditionalDetails> NodePools { get; set; }
+        
+        /// <value>
+        /// Helm releases deployed to the OKE cluster.
+        /// </value>
+        [JsonProperty(PropertyName = "helmReleases")]
+        public System.Collections.Generic.List<HelmReleaseDetails> HelmReleases { get; set; }
+        
+        /// <value>
+        /// OCID of Cluster Config for the Kafka Cluster
+        /// </value>
+        [JsonProperty(PropertyName = "kafkaClusterConfigId")]
+        public string KafkaClusterConfigId { get; set; }
+        
+        /// <value>
+        /// Owner of the lifecycle management.
+        /// </value>
+        [JsonProperty(PropertyName = "managedBy")]
+        public string ManagedBy { get; set; }
+        
+        [JsonProperty(PropertyName = "configSet")]
+        public CacheConfigSetAdditionalDetails ConfigSet { get; set; }
+        
+        /// <value>
+        /// OCI Cache Users attached to the Cache Cluster.
+        /// </value>
+        [JsonProperty(PropertyName = "usersAttached")]
+        public System.Collections.Generic.List<CacheUserAttachmentDetails> UsersAttached { get; set; }
         
     }
 }

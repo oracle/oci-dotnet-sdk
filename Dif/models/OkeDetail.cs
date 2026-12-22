@@ -16,13 +16,13 @@ using Newtonsoft.Json.Converters;
 namespace Oci.DifService.Models
 {
     /// <summary>
-    /// Details to reference an existing Oracle Kubernetes Engine cluster.
+    /// Details to reference an existing Oracle Kubernetes Engine cluster or provide details to create a new OKE cluster.
     /// </summary>
     public class OkeDetail 
     {
         
         /// <value>
-        /// Unique identifier for an oke instance.
+        /// Unique identifier for an oke instance. Must not exceed 11 characters.
         /// </value>
         /// <remarks>
         /// Required
@@ -32,12 +32,8 @@ namespace Oci.DifService.Models
         public string InstanceId { get; set; }
         
         /// <value>
-        /// OCID of existing OKE cluster.
+        /// OCID of existing OKE cluster. Required when newOkeDetails is not provided.
         /// </value>
-        /// <remarks>
-        /// Required
-        /// </remarks>
-        [Required(ErrorMessage = "ClusterId is required.")]
         [JsonProperty(PropertyName = "clusterId")]
         public string ClusterId { get; set; }
         
@@ -50,6 +46,9 @@ namespace Oci.DifService.Models
         [Required(ErrorMessage = "NamespaceName is required.")]
         [JsonProperty(PropertyName = "namespaceName")]
         public string NamespaceName { get; set; }
+        
+        [JsonProperty(PropertyName = "newOkeDetails")]
+        public NewOkeDetails NewOkeDetails { get; set; }
         
     }
 }

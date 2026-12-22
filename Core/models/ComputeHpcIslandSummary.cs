@@ -22,6 +22,9 @@ namespace Oci.CoreService.Models
     public class ComputeHpcIslandSummary 
     {
         
+        [JsonProperty(PropertyName = "fabricDetails")]
+        public ComputeHpcIslandFabricDetails FabricDetails { get; set; }
+        
         /// <value>
         /// The [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compute capacity topology.
         /// </value>

@@ -22,7 +22,7 @@ namespace Oci.DifService.Models
     {
         
         /// <value>
-        /// Instance id of the exisitng GGCS instance.
+        /// Instance id of the existing GGCS instance.
         /// </value>
         /// <remarks>
         /// Required

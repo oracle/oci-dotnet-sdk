@@ -70,6 +70,48 @@ namespace Oci.DifService.Models
         public System.Collections.Generic.List<GenAiUpdateDetail> Genai { get; set; }
         
         /// <value>
+        /// Managed Kafka cluster details if managedkafka is included in the services to be updated.
+        /// </value>
+        [JsonProperty(PropertyName = "managedkafka")]
+        public System.Collections.Generic.List<ManagedKafkaUpdateDetail> Managedkafka { get; set; }
+        
+        /// <value>
+        /// OpenSearch Details if opensearch is included in services to be updated.
+        /// </value>
+        [JsonProperty(PropertyName = "opensearch")]
+        public System.Collections.Generic.List<OpenSearchUpdateDetail> Opensearch { get; set; }
+        
+        /// <value>
+        /// Enterprise AI details if enterpriseai is included in services to be updated.
+        /// </value>
+        [JsonProperty(PropertyName = "enterpriseai")]
+        public System.Collections.Generic.List<EnterpriseAiUpdateDetail> Enterpriseai { get; set; }
+        
+        /// <value>
+        /// PostgreSql DB System details if postgresql is included in the services to be updated.
+        /// </value>
+        [JsonProperty(PropertyName = "postgresql")]
+        public System.Collections.Generic.List<PostgreSqlDbSystemUpdateDetail> Postgresql { get; set; }
+        
+        /// <value>
+        /// OMK details if omk is included in services to be updated.
+        /// </value>
+        [JsonProperty(PropertyName = "omk")]
+        public System.Collections.Generic.List<OmkUpdateDetail> Omk { get; set; }
+        
+        /// <value>
+        /// OKE details if oke is included in services to be updated.
+        /// </value>
+        [JsonProperty(PropertyName = "oke")]
+        public System.Collections.Generic.List<OkeUpdateDetail> Oke { get; set; }
+        
+        /// <value>
+        /// OCI Cache details if CACHE is included in services to be updated.
+        /// </value>
+        [JsonProperty(PropertyName = "cache")]
+        public System.Collections.Generic.List<CacheServiceUpdateDetail> Cache { get; set; }
+        
+        /// <value>
         /// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace.
         /// For more information, see [Resource Tags](https://docs.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).
         /// <br/>

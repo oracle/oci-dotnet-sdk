@@ -99,6 +99,14 @@ namespace Oci.QueueService.Models
         [JsonProperty(PropertyName = "createdAt")]
         public System.Nullable<System.DateTime> CreatedAt { get; set; }
         
+        /// <value>
+        /// For FIFO queues, the sequence number assigned to this message within its channel.
+        /// The sequence number is stable for the lifetime of the message. Sequence numbers can be compared only within the same queue and channel; they do not define an order across channels.
+        /// 
+        /// </value>
+        [JsonProperty(PropertyName = "sequenceNumber")]
+        public System.Nullable<long> SequenceNumber { get; set; }
+        
         [JsonProperty(PropertyName = "metadata")]
         public MessageMetadata Metadata { get; set; }
         

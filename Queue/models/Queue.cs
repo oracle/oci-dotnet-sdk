@@ -163,6 +163,16 @@ namespace Oci.QueueService.Models
         public System.Nullable<int> DeadLetterQueueDeliveryCount { get; set; }
         
         /// <value>
+        /// The queue type. Queue type is immutable after creation.
+        /// </value>
+        [JsonProperty(PropertyName = "queueType")]
+        [JsonConverter(typeof(Oci.Common.Utils.ResponseEnumConverter))]
+        public System.Nullable<QueueType> QueueType { get; set; }
+        
+        [JsonProperty(PropertyName = "fifoConfig")]
+        public FifoQueueConfig FifoConfig { get; set; }
+        
+        /// <value>
         /// The [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the custom encryption key to be used to encrypt messages content.
         /// </value>
         [JsonProperty(PropertyName = "customEncryptionKeyId")]
@@ -196,7 +206,9 @@ namespace Oci.QueueService.Models
         public System.Nullable<int> ChannelConsumptionLimit { get; set; }
         
         /// <value>
-        /// The list of capabilities enabled on the queue
+        /// The list of capabilities enabled on the queue.
+        /// FIFO queues do not support the CONSUMER_GROUPS capability.
+        /// 
         /// </value>
         [JsonProperty(PropertyName = "capabilities")]
         public System.Collections.Generic.List<CapabilityDetails> Capabilities { get; set; }

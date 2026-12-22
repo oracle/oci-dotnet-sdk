@@ -47,6 +47,8 @@ namespace Oci.QueueService.Requests
         
         /// <value>
         /// Optional parameter to specify a consumer group.
+        /// FIFO queues do not support consumer groups. Supplying this parameter for a FIFO queue is invalid.
+        /// 
         /// </value>
         [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Query, "consumerGroupId")]
         public string ConsumerGroupId { get; set; }

@@ -44,6 +44,19 @@ namespace Oci.DifService.Models
         public string ManifestObjectStoragePath { get; set; }
         
         /// <value>
+        /// Helm chart action for this OKE artifact deployment. This field is required when helmChartDetails is provided, and helmChartDetails is required when this field is provided. Omit both fields for a non-Helm OKE artifact deployment.
+        /// </value>
+        [JsonProperty(PropertyName = "action")]
+        [JsonConverter(typeof(StringEnumConverter))]
+        public System.Nullable<OkeArtifactAction> Action { get; set; }
+        
+        /// <value>
+        /// Helm charts to create or delete as independent Helm releases. This field is required when action is provided, and action is required when this field is provided. Omit both fields for a non-Helm OKE artifact deployment. Each releaseName must be unique within this list. The releaseName is used as the Helm release name. Helm charts may be deployed in parallel.
+        /// </value>
+        [JsonProperty(PropertyName = "helmChartDetails")]
+        public System.Collections.Generic.List<HelmChartDetails> HelmChartDetails { get; set; }
+        
+        /// <value>
         /// Component overrides for stack specific parameters applied during artifact template rendering.
         /// </value>
         [JsonProperty(PropertyName = "componentValueOverrides")]

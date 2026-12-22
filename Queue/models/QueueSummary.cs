@@ -99,6 +99,16 @@ namespace Oci.QueueService.Models
         public string MessagesEndpoint { get; set; }
         
         /// <value>
+        /// The queue type.
+        /// </value>
+        [JsonProperty(PropertyName = "queueType")]
+        [JsonConverter(typeof(Oci.Common.Utils.ResponseEnumConverter))]
+        public System.Nullable<QueueType> QueueType { get; set; }
+        
+        [JsonProperty(PropertyName = "fifoConfig")]
+        public FifoQueueConfig FifoConfig { get; set; }
+        
+        /// <value>
         /// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only.
         /// Example: {&quot;bar-key&quot;: &quot;value&quot;}
         /// </value>
@@ -120,7 +130,9 @@ namespace Oci.QueueService.Models
         public System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, System.Object>> SystemTags { get; set; }
         
         /// <value>
-        /// The list of capabilities enabled on the queue
+        /// The list of capabilities enabled on the queue.
+        /// FIFO queues do not support the CONSUMER_GROUPS capability.
+        /// 
         /// </value>
         [JsonProperty(PropertyName = "capabilities", ItemConverterType = typeof(Oci.Common.Utils.ResponseEnumConverter))]
         public System.Collections.Generic.List<QueueCapability> Capabilities { get; set; }

@@ -117,6 +117,42 @@ namespace Oci.DifService.Models
         public System.Collections.Generic.List<OkeDetail> Oke { get; set; }
         
         /// <value>
+        /// Managed Kafka cluster details if managedkafka is included in the services.
+        /// </value>
+        [JsonProperty(PropertyName = "managedkafka")]
+        public System.Collections.Generic.List<ManagedKafkaDetail> Managedkafka { get; set; }
+        
+        /// <value>
+        /// DataIntegration Details if DataIntegration is included in services.
+        /// </value>
+        [JsonProperty(PropertyName = "dataintegration")]
+        public System.Collections.Generic.List<DataIntegrationDetail> Dataintegration { get; set; }
+        
+        /// <value>
+        /// Enterprise AI details if enterpriseai is included in services.
+        /// </value>
+        [JsonProperty(PropertyName = "enterpriseai")]
+        public System.Collections.Generic.List<EnterpriseAiDetail> Enterpriseai { get; set; }
+        
+        /// <value>
+        /// OpenSearch details if opensearch is included in services.
+        /// </value>
+        [JsonProperty(PropertyName = "opensearch")]
+        public System.Collections.Generic.List<OpenSearchDetail> Opensearch { get; set; }
+        
+        /// <value>
+        /// PostgreSql DB System details if postgresql is included in the services.
+        /// </value>
+        [JsonProperty(PropertyName = "postgresql")]
+        public System.Collections.Generic.List<PostgreSqlDbSystemDetail> Postgresql { get; set; }
+        
+        /// <value>
+        /// OCI Cache details if CACHE is included in services.
+        /// </value>
+        [JsonProperty(PropertyName = "cache")]
+        public System.Collections.Generic.List<CacheServiceDetail> Cache { get; set; }
+        
+        /// <value>
         /// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace.
         /// For more information, see [Resource Tags](https://docs.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).
         /// <br/>

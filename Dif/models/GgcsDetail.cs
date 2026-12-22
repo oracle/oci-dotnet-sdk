@@ -74,6 +74,13 @@ namespace Oci.DifService.Models
         public string OggVersion { get; set; }
         
         /// <value>
+        /// The type of GGCS Deployment.
+        /// </value>
+        [JsonProperty(PropertyName = "deploymentType")]
+        [JsonConverter(typeof(Oci.Common.Utils.ResponseEnumConverter))]
+        public System.Nullable<DeploymentType> DeploymentType { get; set; }
+        
+        /// <value>
         /// Connection details to be associated with the Goldengate deployment.
         /// </value>
         [JsonProperty(PropertyName = "connections")]

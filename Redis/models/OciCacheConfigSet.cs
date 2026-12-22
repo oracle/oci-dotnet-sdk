@@ -119,7 +119,9 @@ namespace Oci.RedisService.Models
             [EnumMember(Value = "VALKEY_7_2")]
             Valkey72,
             [EnumMember(Value = "VALKEY_8_1")]
-            Valkey81
+            Valkey81,
+            [EnumMember(Value = "VALKEY_9_2")]
+            Valkey92
         };
 
         /// <value>

@@ -41,5 +41,8 @@ namespace Oci.DifService.Models
         [JsonProperty(PropertyName = "defaultWorkspaceName")]
         public string DefaultWorkspaceName { get; set; }
         
+        [JsonProperty(PropertyName = "alhConfiguration")]
+        public AidpAlhConfigurationDetails AlhConfiguration { get; set; }
+        
     }
 }

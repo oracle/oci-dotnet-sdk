@@ -49,7 +49,9 @@ namespace Oci.NetworkfirewallService.Requests
         
         ///
         /// <value>
-        /// The field to sort by. Only one sort order may be provided. Default order for timeCreated is descending. Default order for displayName is ascending.
+        /// The field to sort by. For CUSTOM, omitting sortBy uses timeCreated, with descending order by default.
+        /// For PREDEFINED, only displayName is supported and is used when sortBy is omitted, with ascending order by default.
+        /// Sorting by displayName uses ascending order by default for either list type.
         /// 
         /// </value>
         ///
@@ -61,7 +63,9 @@ namespace Oci.NetworkfirewallService.Requests
         };
 
         /// <value>
-        /// The field to sort by. Only one sort order may be provided. Default order for timeCreated is descending. Default order for displayName is ascending.
+        /// The field to sort by. For CUSTOM, omitting sortBy uses timeCreated, with descending order by default.
+        /// For PREDEFINED, only displayName is supported and is used when sortBy is omitted, with ascending order by default.
+        /// Sorting by displayName uses ascending order by default for either list type.
         /// 
         /// </value>
         [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Query, "sortBy")]
@@ -78,5 +82,14 @@ namespace Oci.NetworkfirewallService.Requests
         /// </value>
         [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Query, "displayName")]
         public string DisplayName { get; set; }
+        
+        /// <value>
+        /// The type of entries to return. CUSTOM returns customer-managed URL lists in the policy.
+        /// PREDEFINED returns the currently active, read-only predefined URL category catalog in the context of the policy.
+        /// Omitting this parameter retains the existing custom URL list behavior.
+        /// 
+        /// </value>
+        [Oci.Common.Http.HttpConverter(Oci.Common.Http.TargetEnum.Query, "urlListType")]
+        public System.Nullable<UrlListType> UrlListType { get; set; }
     }
 }

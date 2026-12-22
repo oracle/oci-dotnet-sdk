@@ -17,6 +17,8 @@ namespace Oci.QueueService.Models
 {
     /// <summary>
     /// The information to be updated.
+    /// FIFO configuration is immutable after creation. Supplied fields must match the existing values; identical partial or complete values are accepted without changing the policy.
+    /// 
     /// </summary>
     public class UpdateQueueDetails 
     {
@@ -26,6 +28,16 @@ namespace Oci.QueueService.Models
         /// </value>
         [JsonProperty(PropertyName = "displayName")]
         public string DisplayName { get; set; }
+        
+        /// <value>
+        /// The queue type. Queue type is immutable after creation.
+        /// </value>
+        [JsonProperty(PropertyName = "queueType")]
+        [JsonConverter(typeof(StringEnumConverter))]
+        public System.Nullable<QueueType> QueueType { get; set; }
+        
+        [JsonProperty(PropertyName = "fifoConfig")]
+        public FifoQueueConfig FifoConfig { get; set; }
         
         /// <value>
         /// The default visibility timeout of the messages consumed from the queue, in seconds.
@@ -61,7 +73,9 @@ namespace Oci.QueueService.Models
         public string CustomEncryptionKeyId { get; set; }
         
         /// <value>
-        /// The list of capabilities enabled on the queue
+        /// The list of capabilities enabled on the queue.
+        /// FIFO queues do not support the CONSUMER_GROUPS capability.
+        /// 
         /// </value>
         [JsonProperty(PropertyName = "capabilities")]
         public System.Collections.Generic.List<CapabilityDetails> Capabilities { get; set; }

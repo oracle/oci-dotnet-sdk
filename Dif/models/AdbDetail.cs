@@ -106,5 +106,8 @@ namespace Oci.DifService.Models
         [JsonProperty(PropertyName = "isPublic")]
         public System.Nullable<bool> IsPublic { get; set; }
         
+        [JsonProperty(PropertyName = "externalDataLake")]
+        public AdbReference ExternalDataLake { get; set; }
+        
     }
 }

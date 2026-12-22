@@ -58,6 +58,12 @@ namespace Oci.EmailService.Models
         public string EmailIpPoolId { get; set; }
         
         /// <value>
+        /// The email domain [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+        /// </value>
+        [JsonProperty(PropertyName = "emailDomainId")]
+        public string EmailDomainId { get; set; }
+        
+        /// <value>
         /// The current status of the approved sender.
         /// </value>
         [JsonProperty(PropertyName = "lifecycleState")]

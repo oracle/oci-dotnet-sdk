@@ -70,12 +70,6 @@ namespace Oci.MarketplacepublisherService.Models
         public string TermId { get; set; }
         
         /// <value>
-        /// Custom link to the listing
-        /// </value>
-        [JsonProperty(PropertyName = "vanityUrl")]
-        public string VanityUrl { get; set; }
-        
-        /// <value>
         /// OCIDs of service listings attached to lead gen listing
         /// </value>
         [JsonProperty(PropertyName = "recommendedServiceProviderListingIds")]
@@ -92,6 +86,12 @@ namespace Oci.MarketplacepublisherService.Models
         /// </value>
         [JsonProperty(PropertyName = "isRoverExportable")]
         public System.Nullable<bool> IsRoverExportable { get; set; }
+        
+        /// <value>
+        /// Custom link to the listing
+        /// </value>
+        [JsonProperty(PropertyName = "vanityUrl")]
+        public string VanityUrl { get; set; }
         
         /// <value>
         /// Url to demo of the listing
